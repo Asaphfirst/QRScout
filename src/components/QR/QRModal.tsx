@@ -29,7 +29,7 @@ export interface QRModalProps {
 export function QRModal(props: QRModalProps) {
   const fieldValues = useQRScoutState(state => state.fieldValues);
   const formData = useQRScoutState(state => state.formData);
-  const robotValue = getFieldValue('robot');
+  const robotValue = getFieldValue('teamNumber');
   const title = `${fieldValueToQrString(robotValue)} - M${getFieldValue(
     'matchNumber',
   )}`.toUpperCase();

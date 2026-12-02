@@ -1,0 +1,59 @@
+{
+  "title": "FTC Scout",
+  "page_title": "Thin version",
+  "delimiter": "\t",
+  "teamNumber": 6510,
+  "sections": [
+    {
+      "name": "Match",
+      "fields": [
+        {
+          "title": "Match Number",
+          "description": "The qualification match number. Goes up by one after each commit.",
+          "type": "number",
+          "required": true,
+          "code": "matchNumber",
+          "formResetBehavior": "increment",
+          "min": 1,
+          "defaultValue": 1
+        },
+        {
+          "title": "Team Number",
+          "description": "The team number of the robot you are scouting. 0 means not entered yet.",
+          "type": "number",
+          "required": true,
+          "code": "teamNumber",
+          "formResetBehavior": "reset",
+          "min": 1,
+          "defaultValue": 0
+        },
+        {
+          "title": "Scouter ID",
+          "description": "Your scouter ID. Pick it once. It is remembered until the app is closed.",
+          "type": "select",
+          "required": true,
+          "code": "scouter",
+          "formResetBehavior": "preserve",
+          "defaultValue": "",
+          "choices": {
+            "S1": "S1",
+            "S2": "S2",
+            "S3": "S3",
+            "S4": "S4"
+          }
+        },
+        {
+          "title": "HIVE TIPs in TELEOP",
+          "description": "How many times this robot caused a HIVE TIP during TELEOP.",
+          "type": "counter",
+          "required": true,
+          "code": "hiveTipsTeleop",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        }
+      ]
+    }
+  ]
+}
