@@ -9,10 +9,10 @@ import {
 import {
   replaceInSheet,
   runQueue,
-  savePasscode,
   startSender,
   useSenderState,
 } from '../store/send';
+import { PasscodeBox } from './PasscodeBox';
 import { QrPicture } from './QR/QRModal';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from './ui/dialog';
@@ -32,44 +32,6 @@ const STATUS_STYLE: Record<string, string> = {
   ignored: 'bg-secondary text-secondary-foreground',
   none: 'bg-muted text-muted-foreground',
 };
-
-function PasscodeBox() {
-  const [value, setValue] = useState('');
-  const message = useSenderState(state => state.passcodeMessage);
-  // Not a <form>: this box sits inside the app's own form, and a form inside
-  // a form is not allowed. A native submit reloaded the page.
-  const submit = () => {
-    if (value.trim()) {
-      savePasscode(value);
-      setValue('');
-    }
-  };
-  return (
-    <div className="flex flex-col gap-2 rounded-md border border-input bg-secondary p-2">
-      <p className="text-sm">
-        {message ||
-          'Enter the scouting passcode so matches can be sent. You only need to do this once on this phone.'}
-      </p>
-      <input
-        type="password"
-        autoComplete="off"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-        onKeyDown={e => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            submit();
-          }
-        }}
-        className="w-full rounded-md border border-input bg-background px-3 py-2"
-        aria-label="Scouting passcode"
-      />
-      <Button type="button" disabled={!value.trim()} onClick={submit}>
-        Save passcode
-      </Button>
-    </div>
-  );
-}
 
 function Row({
   record,

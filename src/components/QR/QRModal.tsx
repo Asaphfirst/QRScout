@@ -11,6 +11,7 @@ import {
 } from '../../store/records';
 import { runQueue } from '../../store/send';
 import { useQRScoutState } from '../../store/store';
+import { SendStatusLine } from '../SendStatusLine';
 import { Button } from '../ui/button';
 import {
   Dialog,
@@ -205,6 +206,7 @@ export function QRModal(props: QRModalProps) {
                   {record.correction ? ' (replaces the earlier record)' : ''}
                 </p>
               )}
+              <SendStatusLine recordId={record.recordId} />
               <QrPicture
                 text={record.qrText}
                 caption={recordCaption(record)}

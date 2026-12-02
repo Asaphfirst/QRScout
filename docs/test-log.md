@@ -188,3 +188,17 @@ Not tested:
 - Text size and tap size on a phone screen.
 
 Test rows to delete from the Raw tab: every row (all are tests). Two use the event "FTC National": match 901 and match 920. Also delete the ProofTest tab. The throwaway test passcode is still set in the script and must be replaced before real scouting.
+
+## Step 3 fix: send status and passcode box on the QR screen (2026-12-02), run by Claude in the local build
+
+Why: Asaph tested on an iPhone (Safari and Chrome) and a laptop and saw no passcode prompt and no Sheet update. Two causes. First, the passcode box was only on the main screen, hidden behind the QR dialog that opens at Commit. Second, devices that had visited before were still showing an old cached copy (finding F3).
+
+| # | Test | Result |
+|---|------|--------|
+| 1 | Clean phone state (no passcode saved), commit match 960, team 99960 | Pass. The QR screen shows "Saved on this phone", "Waiting to send to the Sheet" and the passcode box |
+| 2 | Enter the test passcode and press Enter | Pass. The box goes, the banner changes to "Sent to the Sheet" on the same screen |
+| 3 | Records saved before step 3 | Pass. Still labelled "Saved before sending existed" and not sent |
+
+Not tested: real phones, and the other statuses on the QR screen (already in the Sheet, not accepted).
+
+Extra test row for the Raw tab clean-up: match 960, team 99960.
