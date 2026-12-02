@@ -168,3 +168,7 @@ Scope note: the Pymble design system skill says tools that store data should use
 ## F4. A phone's saved config also blocks any config change (more than colours)
 
 The theme finding above is one case of a wider problem. A phone that has already run the app keeps its saved config (D7) and ignores a newer one, so new or changed form fields in Milestone 4 would also not appear on phones that ran an older version. Milestone 4 needs a config version check: when the app's config version differs from the saved one, replace the saved config, and keep the saved records list untouched.
+
+## D26. Send happens automatically after Commit once there is internet (2026-12-02)
+
+Asaph chose automatic sending. Claude had recommended a tap on a Send button, because automatic sending can hide failures when the signal is patchy. So the design keeps failures visible: a saved matches list shows Sent, Waiting or Not accepted for every record, and a Send now button retries on demand. The QR code stays as the backup.
