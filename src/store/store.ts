@@ -75,11 +75,39 @@ const initialState: QRScoutState = {
   showQR: false,
 };
 
+/**
+ * Runs when the saved data on the phone was written by a different store
+ * version. Without this function the library throws the saved data away
+ * (zustand 4.5.7, middleware.mjs lines 498 to 515).
+ *
+ * Rule for this project: never wipe saved data on an update. So this keeps
+ * the saved state as it is, and first writes a backup copy under
+ * `qrScout.backup.v<old version>` so nothing can be lost.
+ *
+ * If a future version changes the shape of the saved data, convert it here
+ * (by `fromVersion`) and keep the backup line.
+ */
+function migrateSavedState(
+  persistedState: unknown,
+  fromVersion: number,
+): QRScoutState {
+  try {
+    localStorage.setItem(
+      `qrScout.backup.v${fromVersion}`,
+      JSON.stringify(persistedState),
+    );
+  } catch (e) {
+    console.error('Could not write a backup of the saved data', e);
+  }
+  return persistedState as QRScoutState;
+}
+
 export const useQRScoutState = createStore<QRScoutState>(
   initialState,
   'qrScout',
   {
     version: 4,
+    migrate: migrateSavedState,
   },
 );
 
