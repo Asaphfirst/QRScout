@@ -81,11 +81,27 @@ The connector can create files but not edit them (no Google Sheets editor connec
 Open question: whether scouting data should live in a school account. Scouter IDs are S1 to S4, with no student names, but Asaph is checking with IT about scouter IDs and should include this.
 Decided by: Asaph asked for the Sheet. Account choice was not discussed.
 
+## D17. Phones send records to the Sheet over the internet (new milestone 1B)
+Asked for by Asaph on 2026-12-02: records go to the Sheet over the internet, the QR code stays as a backup, and the captain's scanner comes later using the same Sheet entry point.
+Agreed order: finish Milestone 1 first, then Milestone 1B, then the captain scanner (Milestone 2, which still needs Asaph's camera test).
+How it works, agreed by Asaph:
+- Commit saves the record on the phone. The scout cannot close that screen without the match being saved. A separate Send button sends it. (Claude's reading of "don't allow them to close it without saving the match". Asaph to correct if it meant something else.)
+- Unsent records wait on the phone and are retried when there is internet.
+Why Apps Script: a web page cannot write into a Google Sheet on its own, so something must sit in between. Apps Script is Google's own tool inside the Sheet, so no third party sees the data, and it can check a passcode, stop duplicates and reject bad rows. A Google Form was rejected as the main route (no duplicate or passcode checks, anyone with the link can add rows). A third-party service was rejected because of the "nothing goes to anyone else" rule (D6). Direct Sheets access from each phone was rejected (every phone would need a Google login).
+Risks recorded: the app is public, so a password inside it would not be secret (so a team passcode is typed once per phone and never stored in the repository). The school Google account may block an Apps Script web address (to be tested first with one fake row). Confirmation from Google may not be readable by the browser (general knowledge, unverified), so every record needs a unique ID and the phone retries until sure. The Sheets editor connector is not available in this chat, so Asaph pastes and deploys the script by hand with Claude's steps.
+Decided by: Asaph.
+
 ## F1. Finding to fix in Milestone 3: the offline download is about 1,500 files
 The build precaches 1527 files (1.7 MB), mostly tiny icon files that the app loads on demand (DynamicIcon). On the live site the service worker downloaded about 4 files a second, so "offline ready" takes minutes, and the app is not offline-capable until it finishes. On slow venue Wi-Fi it could take much longer, and an interrupted install may start again. The two font files are also not in the cache list. Candidate fixes: cache only the icons the config uses, or the fonts and main files only. Not fixed now, because the Milestone 1 brief says to report offline behaviour only.
 Source: Claude's measurements on the live site, see docs/test-log.md.
 
+## D18. First event
+Asaph said the first event is "FTC National" on 2026-12-02. The exact event name as it should appear in records, and the date, are still needed.
+Decided by: Asaph (name only, date still open).
+
 ## Open questions (not decided yet)
+- If the same record arrives twice (same event, match, team and scouter), should the repeat be ignored or should it update the row? Not answered yet.
+- The date of the first event, and the exact event name for records.
 - First event name and date.
 - Which Android phones will scouts use (D13)?
 - Which event type applies for the ranking point thresholds?

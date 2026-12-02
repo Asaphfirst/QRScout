@@ -15,7 +15,14 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
   - [x] README credit: dropped by Asaph, footer logo stays, see D14
   - [x] Push, enable GitHub Actions and Pages on the fork, check the live address (https://asaphfirst.github.io/QRScout/)
   - [ ] Asaph's iPhone test (checklist in docs/google-sheet-setup.md)
-- [ ] Milestone 2: Captain scanner (starts only after the camera test)
+- [ ] Milestone 1B: Phone sends to the Sheet over the internet (added at Asaph's request on 2026-12-02; starts only after Milestone 1 is approved)
+  - Proof first: one fake row from the live app to the Sheet, to find out whether the school Google account allows an Apps Script web address
+  - Commit saves the record on the phone and the screen cannot be closed until it is saved. A separate Send button sends it. The QR code stays as a backup.
+  - Records wait in a queue on the phone and are retried when there is internet
+  - Passcode typed once on each phone, never stored in the repository
+  - Duplicate protection by record key, and rejection of bad rows
+  - Each record also carries a record ID, event, time and app version
+- [ ] Milestone 2: Captain scanner (starts only after the camera test; it will use the same Sheet entry point as Milestone 1B, and the old Milestone 5 work is now part of 1B)
 - [ ] Milestone 3: Offline and iPhone hardening
 - [ ] Milestone 4: Real match scouting form (match screen first, then full fields, history, export)
 - [ ] Milestone 5: Google Sheet pipeline (Apps Script, shared secret, lock, duplicate protection)
