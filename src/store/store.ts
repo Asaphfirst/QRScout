@@ -74,6 +74,13 @@ const initialState: QRScoutState = {
 };
 
 /**
+ * The colours that ship with this version of the app. The theme uses these
+ * and ignores the copy saved inside a phone's saved config, otherwise a phone
+ * that already ran the app would keep its old colours after every update.
+ */
+export const bundledTheme = initialState.formData.theme;
+
+/**
  * Runs when the saved data on the phone was written by a different store
  * version. Without this function the library throws the saved data away
  * (zustand 4.5.7, middleware.mjs lines 498 to 515).

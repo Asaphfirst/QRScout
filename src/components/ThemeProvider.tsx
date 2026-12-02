@@ -1,4 +1,4 @@
-import { useQRScoutState } from '@/store/store';
+import { bundledTheme } from '@/store/store';
 import { setColorScheme } from '@/util/theme';
 import { createContext, useContext, useEffect, useState } from 'react';
 
@@ -33,7 +33,7 @@ export function ThemeProvider({
   );
   const [resolvedTheme, setResolvedTheme] = useState<Theme>(theme);
 
-  const appTheme = useQRScoutState(state => state.formData.theme);
+  const appTheme = bundledTheme;
 
   useEffect(() => {
     if (!appTheme || !appTheme.light || !appTheme.dark) return;

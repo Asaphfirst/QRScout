@@ -1,8 +1,8 @@
 {
   "name": "QR Scout",
   "short_name": "QR Scout",
-  "theme_color": "#ffffff",
-  "background_color": "#f03d41",
+  "theme_color": "#002F67",
+  "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait",
   "scope": "/QRScout/",
