@@ -79,3 +79,24 @@ Proof script deployed by Asaph in the school Google account (Web app, Execute as
 | Rows in the ProofTest tab | Pass | 3 rows, no row for the wrong passcode |
 | Time zone | Found | Script stamped 12/1/2026 21:17 for what was 2 Dec in Sydney. The script's time zone is not Sydney. Fix in step 1: set the script time zone, or use the phone's time. |
 | Tested from a phone | NOT TESTED | Browser pane only. Phone test comes with step 3. |
+
+## Milestone 1B, step 1: real Apps Script (2026-12-02), run by Claude
+
+Same web address as the proof (new version deployed by Asaph). Tests sent from the laptop with a test passcode, results read back from the Raw tab.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Setup wrote the headings | Pass | Raw row 1 has 13 headings, the last three are Received At, Status, Source |
+| Good record | Pass | {"status":"ok"}, row added |
+| Same record sent again (retry) | Pass | {"status":"ok","note":"already saved"}, no second row |
+| Same match, team, scouter with a new record ID, not marked correction | Pass | {"status":"ignored"}, no row added |
+| Same key marked as correction | Pass | New row added as Current, old row changed to Replaced, old row kept |
+| Same match and team, different scouter | Pass | Added as its own row |
+| Wrong passcode | Pass | {"status":"error","reason":"wrong passcode"}, no row |
+| Bad scouter (S9), team 0, tips -1, tips "abc", short record ID | Pass | Each refused with a reason, no row |
+| No record at all | Pass | Refused with "no record" |
+| Event text starting with "=" | Pass | Stored as the text =1+1, not calculated |
+| Time zone | Pass | Received At is Sydney time (16:30 on 2 Dec) |
+| Two phones writing at the same moment | NOT TESTED | The lock is in the code, but a simultaneous test has not been run |
+
+Note: the first run of the tests had a mistake in Claude's test helper (a name clash with a PowerShell command), so tests 1 to 11 were rerun. Only the formula test and the "no record" test ran the first time. Four test rows now sit in Raw (event text "TEST FTC National" and a "=1+1" row). Delete them before real scouting. Setup will refuse to run while data rows exist, which is intended.
