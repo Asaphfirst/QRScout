@@ -9,6 +9,7 @@ import {
   saveRecord,
   SavedRecord,
 } from '../../store/records';
+import { runQueue } from '../../store/send';
 import { useQRScoutState } from '../../store/store';
 import { Button } from '../ui/button';
 import {
@@ -151,6 +152,9 @@ export function QRModal(props: QRModalProps) {
     const ok = saveRecord(candidate);
     setRecord(candidate);
     setMode(ok ? 'saved' : 'failed');
+    // Saved first, then sent in the background. If there is no internet the
+    // record just waits and the sender tries again later.
+    if (ok) void runQueue();
   }
 
   function replaceEarlier() {

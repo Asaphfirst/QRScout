@@ -1,5 +1,5 @@
 import { Copy } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   recordCaption,
   recordFileName,
@@ -10,6 +10,7 @@ import {
   replaceInSheet,
   runQueue,
   savePasscode,
+  startSender,
   useSenderState,
 } from '../store/send';
 import { QrPicture } from './QR/QRModal';
@@ -129,6 +130,11 @@ export function SavedMatches() {
   const needPasscode = useSenderState(state => state.needPasscode);
   const sending = useSenderState(state => state.sending);
   const [openId, setOpenId] = useState<string | null>(null);
+
+  // Start the background sending once, when the app opens.
+  useEffect(() => {
+    startSender();
+  }, []);
 
   const waiting = records.filter(r => r.status === 'waiting').length;
   const opened = records.find(r => r.recordId === openId) ?? null;
