@@ -2,11 +2,11 @@
 
 Boxes are ticked only when Asaph says "approved" at the gate. Full detail for each milestone is in CLAUDE.md.
 
-- [ ] Milestone 0: Set up and understand. Work done, waiting for approval.
-  - Clean-up requested by Asaph after the Milestone 0 report, all done and tested, waiting for approval:
-    - [ ] Remove Statsig analytics (commit b4023150)
-    - [ ] Keep saved data on version changes (commit e9dfd1f0)
-    - [ ] Remove FRC and Blue Alliance features (commit 8287668a)
+- [x] Milestone 0: Set up and understand. Approved by Asaph on 2026-12-02.
+  - Clean-up requested by Asaph after the Milestone 0 report, approved with it:
+    - [x] Remove Statsig analytics (commit b4023150)
+    - [x] Keep saved data on version changes (commit e9dfd1f0)
+    - [x] Remove FRC and Blue Alliance features (commit 8287668a)
     - Later, by choice: app icon for the iPhone Home Screen (D10)
 - [ ] Milestone 1: Thin version (four fields, QR to a Google Sheet row, iPhone over HTTPS)
 - [ ] Milestone 2: Captain scanner (starts only after the camera test)
