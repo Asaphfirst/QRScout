@@ -118,3 +118,15 @@ Note: the first run of the tests had a mistake in Claude's test helper (a name c
 | All storage blocked | Known gap | Whole page crashes when a field changes. Existing QRScout behaviour, see F2 |
 | Save QR to Photos (share sheet) | NOT TESTED | The browser pane has no share sheet. Needs a real iPhone and Android phone |
 | Layout on a phone | NOT TESTED | Checked in a wide window only |
+
+## Step 2 follow-up: match and team number in the QR picture (2026-12-02)
+
+Requested by Asaph. The picture (shown on screen, shared and saved to Photos) now has "MATCH <n>   TEAM <n>" in bold text above the QR code, on a white background. The text shrinks to fit.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Build | Pass | Built with no errors |
+| Picture with the largest numbers (match 999, team 99999) | Pass | Screenshot shows MATCH 999 TEAM 99999 above the QR, fully inside the picture, 768 by 864 pixels PNG |
+| QR content unchanged | Pass | Still the same ten values |
+| Saved to Photos with the caption on a real phone | NOT TESTED | Asaph to check |
+| Camera still reads the QR with the caption present | NOT TESTED | The QR itself is unchanged and the same size, but not scanned |
