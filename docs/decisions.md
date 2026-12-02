@@ -172,3 +172,13 @@ The theme finding above is one case of a wider problem. A phone that has already
 ## D26. Send happens automatically after Commit once there is internet (2026-12-02)
 
 Asaph chose automatic sending. Claude had recommended a tap on a Send button, because automatic sending can hide failures when the signal is patchy. So the design keeps failures visible: a saved matches list shows Sent, Waiting or Not accepted for every record, and a Send now button retries on demand. The QR code stays as the backup.
+
+## D27. How sending works on the phone (Milestone 1B, step 3)
+
+- Commit saves first (D22), then sends in the background. Nothing is ever deleted from the phone's list.
+- Only records with status "waiting" are sent. Records saved before sending existed have no status and are never sent.
+- The Sheet's answers: ok means Sent. A repeat of a match the Sheet has means "Already in the Sheet", with a button that sends a correction. A bad record means Not accepted, never retried. No internet, a busy Sheet or a Sheet-side problem means the record stays Waiting.
+- Sending is tried after Commit, when the phone reports it is back online, when the app returns to the front, when the app opens, and every 30 seconds while anything is waiting. Send now does the same on demand.
+- The passcode is typed once per phone and kept in that phone's storage under qrScout.passcode. It is not in the code. The Apps Script address is in the code (src/store/send.ts). It is not a secret, the passcode protects the Sheet.
+- Risk accepted: anyone who finds the address can still send junk requests, but cannot add rows without the passcode.
+- The passcode sits in plain text in the phone's storage. Anyone with the unlocked phone and the browser tools could read it. Fine for this use, but change it after the event.

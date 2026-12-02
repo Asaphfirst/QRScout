@@ -18,6 +18,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
 - [ ] Milestone 1B: Phone sends to the Sheet over the internet (added at Asaph's request on 2026-12-02; starts only after Milestone 1 is approved)
   - Proof first: one fake row from the live app to the Sheet, to find out whether the school Google account allows an Apps Script web address
   - [x] Step 2, save on the phone (Commit saves first, repeat warning, QR picture with match and team, Save QR to Photos). Approved by Asaph on 2026-12-02 after a phone test in Chrome. Send button and queue come in step 3 (D22, D23).
+  - [ ] Step 3, automatic sending, saved matches list, passcode, replace in Sheet. BUILT and tested locally, waiting for Asaph's phone test (D26, D27).
   - Records wait in a queue on the phone and are retried when there is internet
   - Passcode typed once on each phone, never stored in the repository
   - Duplicate protection by record key, and rejection of bad rows

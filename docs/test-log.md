@@ -151,3 +151,40 @@ Asaph first tried a private Safari tab (new version showed, but a closed private
 Result as reported: "It worked". Asaph did not itemise it. Not confirmed one by one: new colours and no logo, green Saved banner, caption on the picture, Save to Photos, repeat warning, count surviving a reopen. Claude asked for confirmation of each.
 
 Safari normal tab: still serving the old copy. Not fixed, belongs to Milestone 3.
+
+## Milestone 1B, step 3: automatic sending to the Sheet (2026-12-02), run by Claude in the local build
+
+Tested against the real Sheet script from the browser pane, with a throwaway test passcode (not recorded here). Test rows use the event "TEST 3A", except two (see the end).
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Type check and build | Pass | No errors |
+| Commit sends by itself | Pass | Through the real screens: match 920 went Waiting to Sent in about 3 seconds |
+| No passcode saved | Pass | Match stays Waiting, passcode box appears |
+| Wrong passcode | Pass | Box returns with "That passcode was not accepted", match stays Waiting, stored passcode removed |
+| Right passcode | Pass | Waiting matches sent, box gone |
+| Repeat of a match the Sheet has | Pass | Row shows "Already in the Sheet", nothing added |
+| Replace button on that row | Pass | Correction record saved and sent, old Sheet row marked Replaced and kept |
+| Bad record (scouter S9) | Pass | Marked Not accepted with the reason, not retried |
+| No internet | Pass | Match stays Waiting with "No internet or no answer yet", nothing lost |
+| Back online signal | Pass | Waiting match sent within 8 seconds of the online event |
+| Retry timer | Pass | With no signal at all, the waiting match was sent by the 30 second timer |
+| Reply lost after the Sheet saved the record | Pass | Retry answered "already saved", exactly one row in the Sheet |
+| Tap a row to reopen its QR | Pass | QR picture with match and team caption, Save QR to Photos and Copy Data present |
+| Records saved before sending existed | By design | No status, never sent (not tested on a phone) |
+| Sheet contents | Pass | 17 test rows, 17 different record IDs, no duplicates |
+
+Bugs found by testing and fixed before the commit:
+1. A correction used the current event name, not the earlier record's, so the Sheet added it as a new row instead of replacing. Fixed in records.ts. One row from this (match 901, event FTC National) is still in the Sheet.
+2. After one failed send, the "skip list" from that run was never cleared, so later runs found nothing to send. A phone that lost signal once would never have retried by itself. Fixed in send.ts and retested (a stuck record was sent, and a record that failed twice was sent when the internet came back).
+3. The passcode box was a form inside the app's own form, which is not allowed, and saving reloaded the page. Replaced with a plain box and button.
+4. The Replace button text was cut off. Shortened and allowed to wrap.
+
+Not tested:
+- Two phones sending at the same moment (the lock is in the script, not tried).
+- A real phone, any phone browser, and Android.
+- A very long list of matches (the list scrolls, tested with about 17).
+- A request that hangs for 20 seconds (the time limit is in the code, not tried).
+- Text size and tap size on a phone screen.
+
+Test rows to delete from the Raw tab: every row (all are tests). Two use the event "FTC National": match 901 and match 920. Also delete the ProofTest tab. The throwaway test passcode is still set in the script and must be replaced before real scouting.
