@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import {
   buildRecord,
   findEarlier,
+  recordCaption,
+  recordFileName,
   saveRecord,
   SavedRecord,
 } from '../../store/records';
@@ -32,7 +34,7 @@ const HOLD_MESSAGE =
  * that opens the phone's share sheet (a web page cannot save to Photos on
  * its own).
  */
-function QrPicture({
+export function QrPicture({
   text,
   caption,
   fileName,
@@ -158,9 +160,7 @@ export function QRModal(props: QRModalProps) {
   const title = record
     ? `${record.values.teamNumber} - M${record.values.matchNumber}`.toUpperCase()
     : 'ALREADY SAVED';
-  const fileName = record
-    ? `qr_m${record.values.matchNumber}_team${record.values.teamNumber}_${record.values.scouter}.png`
-    : 'qr.png';
+  const fileName = record ? recordFileName(record) : 'qr.png';
 
   return (
     <>
@@ -203,7 +203,7 @@ export function QRModal(props: QRModalProps) {
               )}
               <QrPicture
                 text={record.qrText}
-                caption={`MATCH ${record.values.matchNumber}   TEAM ${record.values.teamNumber}`}
+                caption={recordCaption(record)}
                 fileName={fileName}
               />
               <PreviewText data={record.qrText} />

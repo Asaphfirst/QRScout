@@ -1,6 +1,6 @@
 import { QRModal } from '@/components/QR';
 import { useMemo } from 'react';
-import { useRecordsState } from '../../../store/records';
+import { SavedMatches } from '../../SavedMatches';
 import { useQRScoutState } from '../../../store/store';
 import { Section } from '../../core/Section';
 import { ResetButton } from './ResetButton';
@@ -8,7 +8,6 @@ import { ResetButton } from './ResetButton';
 export function CommitAndResetSection() {
   const formData = useQRScoutState(state => state.formData);
   const fieldValues = useQRScoutState(state => state.fieldValues);
-  const savedCount = useRecordsState(state => state.records.length);
 
   const requiredFields = useMemo(() => {
     return formData.sections
@@ -28,9 +27,7 @@ export function CommitAndResetSection() {
     <Section>
       <QRModal disabled={missingRequiredFields} />
       <ResetButton />
-      <p className="w-full text-center text-sm text-muted-foreground">
-        Matches saved on this phone: {savedCount}
-      </p>
+      <SavedMatches />
     </Section>
   );
 }
