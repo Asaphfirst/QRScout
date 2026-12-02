@@ -93,7 +93,8 @@ Decided by: Asaph.
 
 ## F1. Finding to fix in Milestone 3: the offline download is about 1,500 files
 The build precaches 1527 files (1.7 MB), mostly tiny icon files that the app loads on demand (DynamicIcon). On the live site the service worker downloaded about 4 files a second, so "offline ready" takes minutes, and the app is not offline-capable until it finishes. On slow venue Wi-Fi it could take much longer, and an interrupted install may start again. The two font files are also not in the cache list. Candidate fixes: cache only the icons the config uses, or the fonts and main files only. Not fixed now, because the Milestone 1 brief says to report offline behaviour only.
-Source: Claude's measurements on the live site, see docs/test-log.md.
+Update after Asaph's iPhone test: reloading the page offline fails, so the offline install is not completing in practice. In Claude's check no service worker was active, and the cache stopped at 1237 of 1529 files, with the missing ones all downloadable. So this is no longer just "slow": it is not working. Must be fixed in Milestone 3, and any later milestone that depends on offline use should not assume the app works offline until then.
+Source: Claude's measurements on the live site, and Asaph's iPhone report, see docs/test-log.md.
 
 ## D18. First event
 Asaph said the first event is "FTC National" and that it runs on 5 and 6 December 2026 (a Saturday and Sunday). The exact event name as it should appear in records is still needed.

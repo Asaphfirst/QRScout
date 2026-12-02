@@ -56,9 +56,11 @@ Phone: iPhone 16 Pro, latest iOS (version number not given).
 | 1. Fill four fields, Commit, QR appears | Pass (reported) | Asaph had the QR open on the phone |
 | 2. Camera or reader decodes it, four values in order | Pass (reported) | Decoded from a QR code. Text reported as: 1, 6510, S1, 5 (match, team, scouter, TIPs), in the right order. Whether the camera offered a Copy option was not reported. |
 | 3. Paste into the Sheet fills four columns | Pass (reported, then confirmed by Claude) | Asaph reported four cells. Claude read the Sheet: range A1:D2, row 2 holds 1, 6510, S1, 5 in separate cells, so the tab separators survived. Which way the text was copied (camera banner or Copy Data button) was not reported. Row 2 is a test row, delete it before real scouting. |
-| 4. Offline in airplane mode | NOT TESTED | |
+| 4. Offline in airplane mode | Partly works, reload fails (reported) | With the page already open, Asaph could still fill the form and make a QR showing the entered data while offline. That only needs the page already running, not the offline cache. After refreshing the page while offline, "everything is gone". What exactly appeared (browser error page, or an empty form) and whether the 10 minute wait was done were not yet reported. |
 | One-handed use | Not reported | |
 
-Still open for Milestone 1: step 4 (offline), and one-handed comments. Tabs survive (step 3), so tab-separated output stays.
+Still open for Milestone 1: one-handed comments. Tabs survive (step 3), so tab-separated output stays. Step 4 is report only, per the brief, and is not fixed here.
+
+Claude's check of the live site (2026-12-02, after Asaph's offline report), in the embedded browser: the precache holds 1237 of 1529 listed files and there is no service worker registered, so no worker ever became active. 40 of the 292 missing files were fetched on purpose and all returned HTTP 200, so no single file is broken. The install appears to stop partway. The cause is not known (could be the browser stopping a long install, or a limit of that browser pane). This matches Asaph's iPhone result and supports finding F1 (decisions.md): about 1,500 files is too many to install reliably. Fix belongs to Milestone 3.
 
 Not yet tested by Asaph, for Milestone 0: nothing outstanding. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".
