@@ -23,10 +23,38 @@ Decided by: Asaph.
 GitHub CLI (gh) is signed in as Asaphfirst using a browser login, not a pasted token. Scopes granted: gist, read:org, repo, workflow.
 Decided by: Asaph.
 
+## D6. No data goes to anyone else: Statsig analytics removed
+The upstream app sends usage analytics to Team 2713's Statsig account, using a key hardcoded in the deploy workflows. Asaph's rule: nothing goes to anyone else. Removed the three Statsig libraries, the start-up code in src/app.tsx, and the key from both workflows. Commit b4023150. Checked: no "statsig" text remains in the source or the built files.
+Decided by: Asaph.
+
+## D7. Saved data must never be wiped by an update
+Found in the installed zustand 4.5.7 (middleware.mjs lines 498 to 515): if the stored version differs and there is no migrate function, saved data is discarded. Added a migrate function in src/store/store.ts that keeps the data and first writes a backup under `qrScout.backup.v<old version>`. Commit e9dfd1f0. Tested with a control: old code lost a planted custom config and made no backup; new code kept it and backed it up.
+Limits, found while testing:
+- Typed form values were never really saved. Each input resets to its default on page load (see StringInput.tsx lines 40 to 42). This is how the upstream app already behaved. The saved-records list in Milestone 4 must be built to survive reloads and must follow rule D7.
+- A saved config in the browser overrides a newly deployed config. A phone that has already run an older version keeps showing the older form until "Reset to default config" is used. Needs a plan before Milestone 1 is deployed to phones.
+Decided by: Asaph.
+
+## D8. FRC-only features removed for this FTC version
+Nothing from The Blue Alliance (FRC only) is used. Removed the TBA fetcher, event picker, the two TBA input types and their types, the match data in the store, the TBA parts of README and CONTRIBUTING, `.env.example`, and the TBA key in the deploy workflow. The two TBA fields in config/2026 became plain number fields (match number keeps "increment" on reset, team number keeps "preserve"). Schema files regenerated with `npm run schema`, then copied by hand because the script's `cp` step does not exist on Windows. Commit 8287668a. This may come back for FRC later (see "Later, not now" in CLAUDE.md), and the commit can be reverted or mined for that.
+The old FRC game configs for 2022 to 2025 are left in the config folder: unused and harmless, and leaving them keeps future upstream updates simple.
+Decided by: Asaph.
+
+## D9. A match is 4 robots with 4 scouts
+Confirmed by Asaph on 2026-12-02. Must still be a setting in the config, because next year is FRC (6 robots).
+Decided by: Asaph.
+
+## D10. App icon on the iPhone Home Screen: later
+The icon link points to a file that does not exist (index.html line 27). Asaph chose to add one later. Revisit in Milestone 3.
+Decided by: Asaph.
+
+## D11. Edit Config screen: not changed
+Claude suspected the code editor on the Edit Config screen loads its files from a public CDN (unverified). Asaph decided not to investigate or change it now. Scouts do not need that screen. If the "nothing goes to anyone else" rule is ever audited, check this first.
+Decided by: Asaph.
+
 ## Open questions (not decided yet)
 - First event name and date.
 - Are all scouts on iPhone, or a mix? Is Android used at all?
-- Is the FTC match really 4 robots, 4 scouts?
 - Which event type applies for the ranking point thresholds?
 - Do scouter IDs need Pymble approval (Asaph is checking with IT)?
-- Statsig analytics: keep or remove (see risks in the Milestone 0 report and docs/test-log.md). Needs Asaph's decision before the first deploy at Milestone 1.
+- README credit wording for Team 2713 and The Open Alliance (see D2). Due at Milestone 1.
+- How a changed config reaches phones that already have the app (see D7).

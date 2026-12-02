@@ -14,4 +14,19 @@ What was tested, by whom, and the result. Only Asaph's approval ticks a mileston
 | Works offline | NOT VERIFIED | Config says it should (see decisions and the report), but no browser test was possible here |
 | Statsig analytics in a local build | No data sent | Console shows "Unable to make request without an SDK key" because no key is set locally |
 
+## Clean-up after Milestone 0 (2026-12-02), run by Claude
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Statsig removed | Pass | Build passes. Search finds no "statsig" in the source or the built files. |
+| Saved config survives a version change | Pass | Planted a version 3 save with a marker in the config. After reload the marker was on screen, the stored version was 4, and a backup key `qrScout.backup.v3` held the marker. |
+| Control: same test on the old code | Wiped, as predicted | Marker gone, heading back to default, no backup made. Confirms the problem was real. |
+| Typed form values saved across reload | No (existing behaviour) | Planted values in a version 4 save were reset on reload, with no version change. Not caused by these changes. See D7. |
+| FRC and Blue Alliance removed | Pass | Build and type check pass. Search finds no TBA, Blue Alliance, matchData, eventData or Statsig text outside the docs. |
+| App with clean browser storage | Pass | Form loads, match and team are plain number inputs, no "Prefill Match Data" button, no "Invalid input" message. |
+| Outside network requests | None seen | Every request in the browser's network list went to localhost. |
+| QR code path | Pass | With a small three-field config: entered AB, match 12, team 6510. Commit opened a QR code titled "6510 - M12" with data AB, 12, 6510. |
+| Full 2026 form, all 9 required fields filled | NOT TESTED | Dropdowns are awkward to fill by script. Asaph can try it. |
+| Service worker and offline | NOT VERIFIED | Same pane limitation as before. |
+
 Not yet tested by Asaph: everything. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".
