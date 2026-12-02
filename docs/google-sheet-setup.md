@@ -4,6 +4,8 @@ This is the simple, manual version. A scanner and automatic sending come in late
 
 ## 1. Make the Sheet and the Raw tab
 
+Claude already made one on 2026-12-02: a Sheet called "FTC Scouting 2026" in Asaph's Google Drive, with a tab named `Raw` and the four headings in A1 to D1. Its link is deliberately not stored in this repository. If you use that one, skip to section 2. To make your own instead, follow the steps below.
+
 1. Go to sheets.google.com and make a new blank spreadsheet. Name it something like "FTC Scouting 2026".
 2. Rename the first tab (bottom left, right-click, Rename) to exactly: `Raw`.
 3. In row 1, type these four headings, one per column, in this order:

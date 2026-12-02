@@ -75,6 +75,12 @@ Address: https://asaphfirst.github.io/QRScout/ (public, HTTPS enforced). On 2026
 Only the app code is public. No scouting data, names or keys are in the repository.
 Decided by: Asaph (approved), set up by Claude.
 
+## D16. The master Sheet was created in Asaph's school Google account
+On 2026-12-02 Claude created "FTC Scouting 2026" through the Google Drive connector: one tab named `Raw`, headings in A1 to D1, no data. The owner is Asaph's Pymble Google account, not a personal one. It is private by default and was not shared with anyone. The link is not stored in this repository.
+The connector can create files but not edit them (no Google Sheets editor connector in this chat), so later changes to the Sheet are done by Asaph, or need that connector turned on.
+Open question: whether scouting data should live in a school account. Scouter IDs are S1 to S4, with no student names, but Asaph is checking with IT about scouter IDs and should include this.
+Decided by: Asaph asked for the Sheet. Account choice was not discussed.
+
 ## F1. Finding to fix in Milestone 3: the offline download is about 1,500 files
 The build precaches 1527 files (1.7 MB), mostly tiny icon files that the app loads on demand (DynamicIcon). On the live site the service worker downloaded about 4 files a second, so "offline ready" takes minutes, and the app is not offline-capable until it finishes. On slow venue Wi-Fi it could take much longer, and an interrupted install may start again. The two font files are also not in the cache list. Candidate fixes: cache only the icons the config uses, or the fonts and main files only. Not fixed now, because the Milestone 1 brief says to report offline behaviour only.
 Source: Claude's measurements on the live site, see docs/test-log.md.
