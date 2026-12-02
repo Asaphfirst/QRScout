@@ -202,3 +202,14 @@ Why: Asaph tested on an iPhone (Safari and Chrome) and a laptop and saw no passc
 Not tested: real phones, and the other statuses on the QR screen (already in the Sheet, not accepted).
 
 Extra test row for the Raw tab clean-up: match 960, team 99960.
+
+## Update reliability (D28) (2026-12-02), run by Claude in the local build
+
+| # | Test | Result |
+|---|------|--------|
+| 1 | Type check and build | Pass |
+| 2 | Download list in the built service worker | Pass. 18 files, 949 KiB (was about 1,528 files) |
+| 3 | Service worker waits for the reload button instead of taking over by itself | Pass in the built file (it only skips waiting on a SKIP_WAITING message) |
+| 4 | Banner shows when a new version is ready, fits a 375 pixel wide phone, no sideways scroll | Pass (state set by hand from the console) |
+
+Not tested (my browser pane cannot register a service worker): the real update flow. Asaph to test on a phone: open the app, wait for the next push, reopen, and the banner should appear within about a minute. Also not tested: tapping the button actually reloads into the new version.

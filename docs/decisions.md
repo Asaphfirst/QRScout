@@ -182,3 +182,13 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - The passcode is typed once per phone and kept in that phone's storage under qrScout.passcode. It is not in the code. The Apps Script address is in the code (src/store/send.ts). It is not a secret, the passcode protects the Sheet.
 - Risk accepted: anyone who finds the address can still send junk requests, but cannot add rows without the passcode.
 - The passcode sits in plain text in the phone's storage. Anyone with the unlocked phone and the browser tools could read it. Fine for this use, but change it after the event.
+
+## D28. Update reliability brought forward from Milestone 3 (Asaph's decision, 2026-12-02)
+
+- Why: finding F3. Every push left phones on the old version, which blocked testing and would hit every scout.
+- Cause (from vite.config.ts and the built sw.js): the app listed about 1,528 files to download before an update could finish, because every icon is its own file. Nothing checked for updates after the page opened, and nothing told the scout.
+- Change 1: the up-front download is now 18 files (about 950 KiB), the app itself. The icon files are no longer downloaded up front. Only the optional action tracker input loads them, and our form does not use it.
+- Change 2: the app checks for a new version every 60 seconds and whenever it returns to the front.
+- Change 3: when a new version is downloaded, a banner says "A new version is ready" with a Tap to reload button. It never reloads by itself, so a scout is never cut off mid form. Saved matches are not touched by a reload.
+- Not changed: the offline-on-first-load work, install to Home Screen checks and the 8-day test stay in Milestone 3.
+- Still true: a device that already holds the OLD copy cannot get this banner until it loads this version once (incognito or clear site data). After that, updates should arrive by themselves.

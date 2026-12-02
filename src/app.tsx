@@ -1,5 +1,6 @@
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { UpdateBanner } from './components/UpdateBanner';
 import { Sections } from './components/Sections';
 import { CommitAndResetSection } from './components/Sections/CommitAndResetSection/CommitAndResetSection';
 import { ConfigSection } from './components/Sections/ConfigSection';
@@ -15,6 +16,7 @@ export function App() {
     <ThemeProvider>
       <div className="min-h-screen py-2">
         <Header />
+        <UpdateBanner />
         <main className="flex flex-1 flex-col items-center justify-center px-4 text-center">
           <h1 className="font-sans text-6xl font-bold">
             <div className={`font-rhr text-primary`}>{pageTitle}</div>

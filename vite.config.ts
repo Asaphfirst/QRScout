@@ -9,7 +9,8 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
+      injectRegister: false,
       manifest: false,
       workbox: {
         // Only the app itself is downloaded up front. The ~1,500 one-per-icon
