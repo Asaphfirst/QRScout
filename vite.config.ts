@@ -12,7 +12,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff,woff2}'],
+        // Only the app itself is downloaded up front. The ~1,500 one-per-icon
+        // files (loaded only by the optional action tracker input) are left
+        // out, so an update is small and finishes quickly on a slow connection.
+        globPatterns: [
+          '**/*.{css,html,ico,png,svg,json,woff,woff2}',
+          'assets/index-*.js',
+          'assets/DynamicIcon-*.js',
+        ],
       },
     }),
   ],
