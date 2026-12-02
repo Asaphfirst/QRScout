@@ -32,20 +32,51 @@ const HOLD_MESSAGE =
  * that opens the phone's share sheet (a web page cannot save to Photos on
  * its own).
  */
-function QrPicture({ text, fileName }: { text: string; fileName: string }) {
+function QrPicture({
+  text,
+  caption,
+  fileName,
+}: {
+  text: string;
+  caption: string;
+  fileName: string;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  // The finished picture: caption (match and team) above the QR code.
+  const finishedRef = useRef<HTMLCanvasElement | null>(null);
   const [dataUrl, setDataUrl] = useState('');
   const [message, setMessage] = useState('');
 
-  const getCanvas = () => wrapRef.current?.querySelector('canvas') ?? null;
-
   useEffect(() => {
-    setDataUrl(getCanvas()?.toDataURL('image/png') ?? '');
-  }, [text]);
+    const qr = wrapRef.current?.querySelector('canvas');
+    if (!qr) return;
+    const headerHeight = 96;
+    const finished = document.createElement('canvas');
+    finished.width = qr.width;
+    finished.height = qr.height + headerHeight;
+    const ctx = finished.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, finished.width, finished.height);
+    ctx.fillStyle = '#000000';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    // Shrink the text until it fits, so long numbers never get cut off.
+    let size = 44;
+    ctx.font = `bold ${size}px Arial, Helvetica, sans-serif`;
+    while (ctx.measureText(caption).width > finished.width - 40 && size > 16) {
+      size -= 2;
+      ctx.font = `bold ${size}px Arial, Helvetica, sans-serif`;
+    }
+    ctx.fillText(caption, finished.width / 2, headerHeight / 2);
+    ctx.drawImage(qr, 0, headerHeight);
+    finishedRef.current = finished;
+    setDataUrl(finished.toDataURL('image/png'));
+  }, [text, caption]);
 
   async function saveToPhotos() {
     setMessage('');
-    const canvas = getCanvas();
+    const canvas = finishedRef.current;
     if (!canvas) {
       setMessage(HOLD_MESSAGE);
       return;
@@ -80,13 +111,7 @@ function QrPicture({ text, fileName }: { text: string; fileName: string }) {
           style={{ display: 'none' }}
         />
         {dataUrl && (
-          <img
-            src={dataUrl}
-            alt="QR code"
-            width={256}
-            height={256}
-            className="size-64"
-          />
+          <img src={dataUrl} alt={`QR code, ${caption}`} className="w-64 h-auto" />
         )}
       </div>
       <Button variant="secondary" onClick={saveToPhotos}>
@@ -176,7 +201,11 @@ export function QRModal(props: QRModalProps) {
                   {record.correction ? ' (replaces the earlier record)' : ''}
                 </p>
               )}
-              <QrPicture text={record.qrText} fileName={fileName} />
+              <QrPicture
+                text={record.qrText}
+                caption={`MATCH ${record.values.matchNumber}   TEAM ${record.values.teamNumber}`}
+                fileName={fileName}
+              />
               <PreviewText data={record.qrText} />
             </div>
           )}
