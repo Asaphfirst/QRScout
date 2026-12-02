@@ -30,7 +30,24 @@ export interface SavedRecord {
   values: Record<string, string>;
   /** The exact text put in the QR code: form values, then the extra columns. */
   qrText: string;
+  /**
+   * Sending state (step 3). 'waiting' records are sent automatically.
+   * No status at all means the record was saved before sending existed. Those
+   * are never sent, so old test records cannot reach the real Sheet.
+   */
+  status?: SendStatus;
+  /** Plain-language note for the list, such as why it is still waiting. */
+  message?: string;
+  attempts?: number;
+  lastTriedAt?: string;
+  sentAt?: string;
 }
+
+export type SendStatus =
+  | 'waiting' // saved, not in the Sheet yet
+  | 'sent' // the Sheet confirmed it
+  | 'rejected' // the Sheet refused it as a bad record, will not retry
+  | 'ignored'; // the Sheet already had this match, team and scouter
 
 interface RecordsState {
   records: SavedRecord[];
@@ -89,6 +106,7 @@ export function buildRecord(
   fieldValues: { code: string; value: unknown }[],
   delimiter: string,
   correction: boolean,
+  event: string = EVENT_NAME,
 ): SavedRecord {
   const values: Record<string, string> = {};
   for (const f of fieldValues) {
@@ -96,13 +114,15 @@ export function buildRecord(
   }
   const record: SavedRecord = {
     recordId: newRecordId(),
-    event: EVENT_NAME,
+    event,
     scoutedAt: new Date().toISOString(),
     appVersion: APP_VERSION,
     configVersion: CONFIG_VERSION,
     correction,
     values,
     qrText: '',
+    status: 'waiting',
+    attempts: 0,
   };
   record.qrText = [
     ...fieldValues.map(f => fieldValueToQrString(f.value)),
@@ -114,6 +134,48 @@ export function buildRecord(
     record.correction ? 'yes' : 'no',
   ].join(delimiter);
   return record;
+}
+
+/** Text shown on the QR picture and the title: which match and team it is. */
+export function recordCaption(record: SavedRecord): string {
+  return `MATCH ${record.values.matchNumber}   TEAM ${record.values.teamNumber}`;
+}
+
+export function recordFileName(record: SavedRecord): string {
+  return `qr_m${record.values.matchNumber}_team${record.values.teamNumber}_${record.values.scouter}.png`;
+}
+
+/**
+ * Changes fields of one saved record (status, message and so on).
+ * Never throws: if the phone refuses the write the record keeps its old state
+ * and will simply be tried again, which the Sheet handles safely.
+ */
+export function updateRecord(recordId: string, patch: Partial<SavedRecord>) {
+  try {
+    useRecordsState.setState(state => ({
+      records: state.records.map(r =>
+        r.recordId === recordId ? { ...r, ...patch } : r,
+      ),
+    }));
+  } catch (e) {
+    console.error('Could not update a saved record', e);
+  }
+}
+
+/**
+ * A new waiting record with the same values as an earlier one, marked as a
+ * correction so the Sheet replaces its row. The earlier record is kept.
+ */
+export function buildCorrectionFrom(
+  earlier: SavedRecord,
+  delimiter: string,
+): SavedRecord {
+  const fieldValues = Object.entries(earlier.values).map(([code, value]) => ({
+    code,
+    value,
+  }));
+  // Keep the earlier record's event, so the Sheet matches it to the same row.
+  return buildRecord(fieldValues, delimiter, true, earlier.event);
 }
 
 /** The most recent saved record with the same key, if any. */
