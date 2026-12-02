@@ -12,7 +12,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
   - [x] Thin config, loaded by the app (commit 34183f62), tested locally
   - [x] Deploy workflow uses Node 22 (commit 985f99b9)
   - [x] Google Sheet guide: docs/google-sheet-setup.md
-  - [ ] README credit: removed from the plan by Asaph, see D14
+  - [x] README credit: dropped by Asaph, footer logo stays, see D14
   - [ ] Push, enable GitHub Actions and Pages on the fork, check the live address
   - [ ] Asaph's iPhone test (checklist in docs/google-sheet-setup.md)
 - [ ] Milestone 2: Captain scanner (starts only after the camera test)

@@ -66,13 +66,13 @@ Decided by: Asaph.
 ## D14. README credit to Team 2713 and The Open Alliance: removed from the plan
 Claude proposed adding a credit paragraph to the README. Asaph answered "remove it" (the question was about the credit wording). Not added. Two things to note:
 - The MIT licence only requires that the copyright notice and permission text stay with copies. The LICENSE file is kept, so the licence is still met (checked in D2).
-- CLAUDE.md still says "give credit to FRC Team 2713 in the README". That ground rule now conflicts with this answer. Asaph to confirm which wins, and whether "it" meant the README credit or the RedHawk logo in the footer (see the open questions).
-Decided by: Asaph (pending confirmation).
+- CLAUDE.md still says "give credit to FRC Team 2713 in the README". Asaph's newer answer wins, so no README credit is added. CLAUDE.md is left as written, because it is Asaph's own brief; Asaph can edit that line if wanted.
+- Confirmed by Asaph on 2026-12-02: "remove it" meant the README credit only. The RedHawk Robotics logo, the heart and 6510 stay in the footer (Footer.tsx lines 10 to 20).
+Decided by: Asaph.
 
 ## Open questions (not decided yet)
 - First event name and date.
 - Which Android phones will scouts use (D13)?
-- Does "remove it" (D14) mean the README credit, or the RedHawk Robotics logo in the footer, or both?
 - Which event type applies for the ranking point thresholds?
 - Do scouter IDs need Pymble approval (Asaph is checking with IT)?
 - How a changed config reaches phones that already have the app (see D7).
