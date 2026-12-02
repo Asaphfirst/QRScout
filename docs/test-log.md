@@ -130,3 +130,16 @@ Requested by Asaph. The picture (shown on screen, shared and saved to Photos) no
 | QR content unchanged | Pass | Still the same ten values |
 | Saved to Photos with the caption on a real phone | NOT TESTED | Asaph to check |
 | Camera still reads the QR with the caption present | NOT TESTED | The QR itself is unchanged and the same size, but not scanned |
+
+## Colours and logo (2026-12-02), run by Claude in the local build
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Build | Pass | No errors |
+| First try showed old red colours | Found a problem | The app applies a theme from the config, and the browser held an old saved config with the red theme. Primary colour on the page stayed 354.44 71.3% 47.9% |
+| After the fix, in the same browser with the old saved config | Pass | Primary colour became navy in light theme and coral in dark theme, while the saved config still held the old red |
+| Light theme look | Pass (screenshot) | Navy headings and buttons, lilac panels, scarlet Reset Form, white ground |
+| Dark theme look | Pass (screenshot) | Deep navy ground, coral buttons and card headers, scarlet Reset Form |
+| Logo removed | Pass | Footer shows only the heart and 6510. No file with RedHawk in its name is in the built output |
+| Text contrast checked with a tool | NOT DONE | Colours follow the design system tokens. Not measured. The disabled Commit button looks pale in both themes, which is how disabled buttons look |
+| Home Screen icon, tab icon, offline cache | NOT TESTED | Icons not reviewed, see D25 |

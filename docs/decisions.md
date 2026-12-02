@@ -150,3 +150,21 @@ The form's field for TIPs has the code hiveTipsTeleop, but the Apps Script expec
 ## F3. A phone that already ran the app keeps showing the OLD version after an update
 
 Found 2026-12-02 after pushing step 2. The live server serves the new code, but a browser that already has the app's offline copy keeps showing the old page. In the browser pane, after a reload, the old version was still active and the new copy was still installing (about 1,500 files). So an update only appears after the new copy has finished installing and the app has been fully closed and reopened. On a phone with patchy internet this could take a long time. This is the same cause as F1 and the fix belongs in Milestone 3 (small first download, and a clear "new version ready, tap to update" message). For testing now: a Private Browsing tab skips the old copy.
+
+## D25. Pymble Ladies' College colours, Red Hawk logo removed (2026-12-02, requested by Asaph)
+
+Colours come from the Pymble design system tokens (navy #002F67 main, coral #FD605B accent used for the focus ring, scarlet #B31217 for Reset Form and warnings, ink #2B3A52 for text, lilac #EEEEFF and #F7F7FB for pale panels). All flat colours, no gradients. The dark theme uses deep navy grounds with coral as the button colour, because navy buttons would vanish on a navy ground. The Home Screen colours in public/manifest.json were changed to match (theme navy, background white).
+
+The colours are set in two places that must stay in step: src/index.css (used before the app loads) and the default theme in src/components/inputs/BaseInputProps.ts (applied by the app).
+
+The app now ignores the theme saved inside a phone's saved config and always uses the theme shipped with the app (bundledTheme in src/store/store.ts). Reason: tested in a browser that had the old saved config, which kept the red theme even after the new colours were built. Without this change, every phone that had already run the app would keep the old colours. Side effect: a theme typed into Edit Config no longer takes effect.
+
+The Red Hawk Robotics logo is removed from the footer, and its file and component are deleted. This replaces the part of D14 that said the footer logo stays. The footer still shows a heart and the team number 6510.
+
+Not changed, for Asaph to decide: the headings use the "SF Sports Night" font, which is the Red Hawk team's font. The Pymble fonts (Libre Caslon Text and Inter) are loaded from Google Fonts in the design system. That would make the app contact an outside server and might not work offline, so it was not done. The Home Screen and tab icons (public/favicon files and the icons folder) were not checked or changed. No Pymble logo was added: only the colours were requested.
+
+Scope note: the Pymble design system skill says tools that store data should use the Pymble app kit (pymble-coders, cc-ui). This app is Asaph's personal fork on his own GitHub account, and only the colour values were borrowed. It does not use the Pymble kit, sign-in or data gateway.
+
+## F4. A phone's saved config also blocks any config change (more than colours)
+
+The theme finding above is one case of a wider problem. A phone that has already run the app keeps its saved config (D7) and ignores a newer one, so new or changed form fields in Milestone 4 would also not appear on phones that ran an older version. Milestone 4 needs a config version check: when the app's config version differs from the saved one, replace the saved config, and keep the saved records list untouched.
