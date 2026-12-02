@@ -192,3 +192,8 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Change 3: when a new version is downloaded, a banner says "A new version is ready" with a Tap to reload button. It never reloads by itself, so a scout is never cut off mid form. Saved matches are not touched by a reload.
 - Not changed: the offline-on-first-load work, install to Home Screen checks and the 8-day test stay in Milestone 3.
 - Still true: a device that already holds the OLD copy cannot get this banner until it loads this version once (incognito or clear site data). After that, updates should arrive by themselves.
+
+## D29. Keep the add-a-row, mark-old-as-Replaced behaviour for corrections (Asaph's decision, 2026-12-02)
+
+- Asaph saw that a correction adds a new row instead of overwriting, and chose to keep it. Reason: nothing is ever deleted, and the later summary tabs count only rows marked Current.
+- Possible later addition: a filter on the Raw tab that hides Replaced rows.

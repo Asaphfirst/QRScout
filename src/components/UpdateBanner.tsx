@@ -13,7 +13,7 @@ export function UpdateBanner() {
         then tap the button.
       </p>
       <Button type="button" onClick={reloadWithUpdate}>
-        Tap to reload
+        Tap to reload now
       </Button>
     </div>
   );
