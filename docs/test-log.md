@@ -100,3 +100,21 @@ Same web address as the proof (new version deployed by Asaph). Tests sent from t
 | Two phones writing at the same moment | NOT TESTED | The lock is in the code, but a simultaneous test has not been run |
 
 Note: the first run of the tests had a mistake in Claude's test helper (a name clash with a PowerShell command), so tests 1 to 11 were rerun. Only the formula test and the "no record" test ran the first time. Four test rows now sit in Raw (event text "TEST FTC National" and a "=1+1" row). Delete them before real scouting. Setup will refuse to run while data rows exist, which is intended.
+
+## Milestone 1B, step 2: save on the phone (2026-12-02), run by Claude in the local build
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Build and type check | Pass | Passed after one fix (the QR library version does not accept a ref on the canvas) |
+| Commit saves before the QR shows | Pass | Count line went from 0 to 1, stored list holds one record, version 1 |
+| QR has all ten values in order | Pass | 1, 6510, S1, 0, FTC National, time, 2.0.0, thin-1, 36 character record ID, no |
+| QR shows as a PNG picture | Pass | The picture source is a PNG data address, so press and hold has a real image |
+| Same match, team, scouter again | Pass | Asks first, nothing saved yet |
+| Replace the earlier record | Pass | Second record saved with correction yes, count 2, banner says it replaces the earlier record |
+| Do not save, go back | Pass | Count stays 2, dialog closed |
+| Reload | Pass | Count line shows 2 after reload |
+| Store version change keeps data | Pass | Planted version 0, reloaded: still 2 records, version now 1, backup key qrScout.records.backup.v0 holds 2 records |
+| Phone refuses to save the record | Pass, after a fix | First try FAILED: cleanup write also threw, so nothing showed. Fixed. Second try: red NOT SAVED warning, QR and Copy Data present, count still 2 |
+| All storage blocked | Known gap | Whole page crashes when a field changes. Existing QRScout behaviour, see F2 |
+| Save QR to Photos (share sheet) | NOT TESTED | The browser pane has no share sheet. Needs a real iPhone and Android phone |
+| Layout on a phone | NOT TESTED | Checked in a wide window only |

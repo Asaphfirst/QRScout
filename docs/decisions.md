@@ -124,3 +124,25 @@ Decided by: Asaph.
 - Which event type applies for the ranking point thresholds?
 - Do scouter IDs need Pymble approval (Asaph is checking with IT)?
 - How a changed config reaches phones that already have the app (see D7).
+
+## D22. Commit saves the record on the phone straight away (Milestone 1B, step 2)
+
+Asaph asked for a screen that cannot be closed until the match is saved. Decision (approved 2026-12-02): save at the moment Commit is pressed, before the QR screen appears. Then closing the screen can never lose anything, and there is no Save button to forget. After saving, the app reads the phone's storage back. If the phone refused the write, a red NOT SAVED warning shows and the QR and Copy Data stay available as backups. The list is stored under its own name (qrScout.records) with the same never-wipe protection as D7.
+
+If the same event, match, team and scouter is already saved on the phone, Commit asks first: "Replace the earlier record" (saved as a correction) or "Do not save, go back". This is the one case where the screen closes without saving, because the scout chose it.
+
+## D23. Save QR to Photos is a button that opens the share sheet
+
+Asaph asked for the QR picture to be saved in the phone's Photos when the data is saved. A web page cannot write to Photos silently (general knowledge, unverified for each phone). So: a "Save QR to Photos" button on the QR screen opens the phone's share sheet (Web Share with a PNG file) and the scout taps Save Image. If the phone does not offer file sharing, the screen says to press and hold the QR picture. The QR is drawn as a normal picture so press and hold works. Known risk from CLAUDE.md sources: iOS 16.2 and later has had share sheet "Save Image" problems (WebKit bug 255544). Not yet tested on a real phone.
+
+## D24. Event, config version and app version are constants for now
+
+They live in src/store/records.ts (EVENT_NAME "FTC National", CONFIG_VERSION "thin-1", app version from package.json). Reason: putting them in the config would mean changing the config format and schema files, which is more than this step needs. Change EVENT_NAME for another competition. Change CONFIG_VERSION whenever the form fields change. Revisit in Milestone 4 when the config grows.
+
+## F2. Existing QRScout behaviour: the page crashes if the phone blocks all storage writes
+
+Found while testing step 2. If every localStorage write fails, changing any form field throws and the page goes blank (the form's own saved settings throw). Not caused by step 2 and not fixed. Blocking only the records list is handled (D22). Real cases are rare (storage completely full). Look at it in Milestone 3.
+
+## Note for step 3: field code mapping
+
+The form's field for TIPs has the code hiveTipsTeleop, but the Apps Script expects hiveTips. Step 3 maps the names when sending. The QR order already matches the Raw tab columns.
