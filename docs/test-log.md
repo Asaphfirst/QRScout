@@ -64,3 +64,18 @@ Still open for Milestone 1: one-handed comments. Tabs survive (step 3), so tab-s
 Claude's check of the live site (2026-12-02, after Asaph's offline report), in the embedded browser: the precache holds 1237 of 1529 listed files and there is no service worker registered, so no worker ever became active. 40 of the 292 missing files were fetched on purpose and all returned HTTP 200, so no single file is broken. The install appears to stop partway. The cause is not known (could be the browser stopping a long install, or a limit of that browser pane). This matches Asaph's iPhone result and supports finding F1 (decisions.md): about 1,500 files is too many to install reliably. Fix belongs to Milestone 3.
 
 Not yet tested by Asaph, for Milestone 0: nothing outstanding. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".
+
+## Milestone 1B, step 0: Apps Script proof (2026-12-02), run by Claude
+
+Proof script deployed by Asaph in the school Google account (Web app, Execute as Me, Anyone). Web address not stored in the repo. Throwaway test passcode used.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| School account allows "Anyone" web app | Pass | Deployment succeeded. Address opened with no sign-in returned {"status":"ok"} |
+| Laptop POST with right passcode | Pass | Reply {"status":"ok"}, row appeared in ProofTest tab |
+| Wrong passcode refused | Pass | Reply {"status":"error","reason":"wrong passcode"}, no row added (from laptop and from the live site) |
+| POST from the live app's address (https://asaphfirst.github.io) | Pass | fetch with text/plain content type: reply was readable (status 200, {"status":"ok"}), row appeared |
+| no-cors send | Pass | Row appeared even though the reply cannot be read, so a send that cannot read the reply still saves |
+| Rows in the ProofTest tab | Pass | 3 rows, no row for the wrong passcode |
+| Time zone | Found | Script stamped 12/1/2026 21:17 for what was 2 Dec in Sydney. The script's time zone is not Sydney. Fix in step 1: set the script time zone, or use the phone's time. |
+| Tested from a phone | NOT TESTED | Browser pane only. Phone test comes with step 3. |
