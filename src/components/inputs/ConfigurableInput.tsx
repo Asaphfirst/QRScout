@@ -11,8 +11,6 @@ import SelectInput from './SelectInput';
 import StringInput from './StringInput';
 import TimerInput from './TimerInput';
 import MultiSelectInput from './MultiSelectInput';
-import TBATeamAndRobotInput from './TBATeamAndRobotInput';
-import TBAMatchNumberInput from './TBAMatchNumberInput';
 export interface ConfigurableInputProps {
   section: string;
   code: string;
@@ -45,9 +43,5 @@ export default function ConfigurableInput(props: ConfigurableInputProps) {
       return <CheckboxSelectInput {...props} key={props.code} />;
     case 'action-tracker':
       return <ActionTrackerInput {...props} key={props.code} />;
-    case 'TBA-team-and-robot':
-      return <TBATeamAndRobotInput {...props} key={props.code} />;
-    case 'TBA-match-number':
-      return <TBAMatchNumberInput {...props} key={props.code} />;
   }
 }

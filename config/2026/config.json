@@ -77,20 +77,20 @@
         {
           "title": "Match Number",
           "description": "Select the match number.",
-          "type": "TBA-match-number",
+          "type": "number",
           "required": true,
           "code": "matchNumber",
           "formResetBehavior": "increment",
           "defaultValue": 1
         },
         {
-          "title": "Team and Robot",
-          "description": "Select the team and robot position you are scouting.",
-          "type": "TBA-team-and-robot",
+          "title": "Team Number",
+          "description": "Enter the team number you are scouting.",
+          "type": "number",
           "required": true,
           "code": "robot",
           "formResetBehavior": "preserve",
-          "defaultValue": null
+          "defaultValue": 0
         },
         {
           "title": "Starting Position",

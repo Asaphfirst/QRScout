@@ -22,29 +22,7 @@ cd QRScout
 npm install
 ```
 
-### 3. Set up environment variables
-
-Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
-
-Then edit `.env` and add your Blue Alliance API key:
-
-```
-VITE_TBA_API_KEY=your_api_key_here
-```
-
-To get a TBA API key:
-1. Go to [The Blue Alliance](https://www.thebluealliance.com/account)
-2. Sign in or create an account
-3. Navigate to **More** > **Account** > **Read API Keys**
-4. Create a new key and copy it to your `.env` file
-
-> **Note:** The API key is only required if you're working on features that use The Blue Alliance integration. Other features will work without it.
-
-### 4. Start the development server
+### 3. Start the development server
 
 ```bash
 npm run dev

@@ -7,7 +7,6 @@ import {
   configSchema,
   InputBase,
 } from '../components/inputs/BaseInputProps';
-import { MatchData } from '../types/matchData';
 import { Result } from '../types/result';
 import { createStore } from './createStore';
 
@@ -66,7 +65,6 @@ export interface QRScoutState {
   formData: Config;
   fieldValues: { code: string; value: any }[];
   showQR: boolean;
-  matchData?: MatchData[];
 }
 
 const initialState: QRScoutState = {
@@ -198,9 +196,4 @@ export function inputSelector<T extends InputBase>(
     }
     return field as T;
   };
-}
-
-
-export function setMatchData(matchData: MatchData[]) {
-  useQRScoutState.setState({ matchData });
 }
