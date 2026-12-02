@@ -8,7 +8,13 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
     - [x] Keep saved data on version changes (commit e9dfd1f0)
     - [x] Remove FRC and Blue Alliance features (commit 8287668a)
     - Later, by choice: app icon for the iPhone Home Screen (D10)
-- [ ] Milestone 1: Thin version (four fields, QR to a Google Sheet row, iPhone over HTTPS)
+- [ ] Milestone 1: Thin version (four fields, QR to a Google Sheet row, iPhone over HTTPS). In progress.
+  - [x] Thin config, loaded by the app (commit 34183f62), tested locally
+  - [x] Deploy workflow uses Node 22 (commit 985f99b9)
+  - [x] Google Sheet guide: docs/google-sheet-setup.md
+  - [ ] README credit: removed from the plan by Asaph, see D14
+  - [ ] Push, enable GitHub Actions and Pages on the fork, check the live address
+  - [ ] Asaph's iPhone test (checklist in docs/google-sheet-setup.md)
 - [ ] Milestone 2: Captain scanner (starts only after the camera test)
 - [ ] Milestone 3: Offline and iPhone hardening
 - [ ] Milestone 4: Real match scouting form (match screen first, then full fields, history, export)

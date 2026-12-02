@@ -29,4 +29,19 @@ What was tested, by whom, and the result. Only Asaph's approval ticks a mileston
 | Full 2026 form, all 9 required fields filled | NOT TESTED | Dropdowns are awkward to fill by script. Asaph can try it. |
 | Service worker and offline | NOT VERIFIED | Same pane limitation as before. |
 
+## Milestone 1, local tests before deploying (2026-12-02), run by Claude
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Build with the thin config | Pass | Build and type check pass |
+| Form shows the four fields | Pass | Match Number 1, Team Number 0, Scouter ID dropdown, HIVE TIPs counter at 0, Commit button |
+| Scouter dropdown | Pass | Options S1 to S4, S2 selected |
+| Counter | Pass | Three taps on plus gave 3 |
+| Commit makes a QR | Pass | QR shown, title "6510 - M1", preview lines 1, 6510, S2, 3 in that order |
+| QR payload and tabs | Partly checked | Saved delimiter is a real tab and the payload is built in QRModal.tsx lines 41 to 47. The QR image itself was NOT decoded, because this browser has no QR decoder and no library was added. Needs the iPhone scan. |
+| Reset Form | Pass | Asks "Are you sure?". After Yes: match 1 became 2, team back to 0, counter back to 0, scouter S3 kept |
+| Reload (stands in for closing the app) | Pass | Scouter blank again, match 1, team 0, counter 0 |
+| Offline | NOT VERIFIED | Same pane limitation. Asaph's iPhone test step 4 reports this. |
+| Live address over HTTPS | NOT DONE YET | Waiting on the deploy |
+
 Not yet tested by Asaph: everything. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".

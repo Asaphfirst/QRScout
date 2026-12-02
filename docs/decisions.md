@@ -51,10 +51,28 @@ Decided by: Asaph.
 Claude suspected the code editor on the Edit Config screen loads its files from a public CDN (unverified). Asaph decided not to investigate or change it now. Scouts do not need that screen. If the "nothing goes to anyone else" rule is ever audited, check this first.
 Decided by: Asaph.
 
+## D12. Milestone 1 thin config
+File: config/ftc/config.json (the app loads it from src/store/store.ts line 3). Four fields in this order: Match Number (number, goes up by one on reset), Team Number (number, 0 means not entered, clears on reset), Scouter ID (dropdown S1 to S4), HIVE TIPs in TELEOP (counter from 0). Tab-separated output. Team number 6510 is in the config and shows in the footer.
+Scouter ID is asked once and kept when the form is reset, but forgotten when the app is closed or reloaded. Asaph asked for exactly this. It needs no new code, because a dropdown set to "preserve" behaves this way (SelectInput.tsx lines 40 to 42, and inputs reset to their default on page load, see D7). If the phone is only put in the background, the app is not closed, so the scouter ID stays.
+The QR title reads the field code `teamNumber` (QRModal.tsx), so field codes in later configs must keep `teamNumber` and `matchNumber`.
+Known gap: a team number of 0 still lets Commit work, because 0 counts as filled in. Fix with real validation in Milestone 4.
+Known gap for Milestone 4: after Commit, the scout must tap Reset Form and then Yes to start the next record. That is extra taps for a one-handed match screen.
+Decided by: Asaph (fields, 6510, dropdown, remember rule). The file layout is Claude's choice.
+
+## D13. Scouts use a mix of iPhone and Android
+Said by Asaph on 2026-12-02. Milestone 1 is tested on iPhone only. Android needs its own test of the QR scan, the Home Screen install and offline use (Milestones 1 to 3). The iPhone 7 day storage rule applies to iPhone only. Android devices still need to be listed once Asaph knows them.
+Decided by: Asaph.
+
+## D14. README credit to Team 2713 and The Open Alliance: removed from the plan
+Claude proposed adding a credit paragraph to the README. Asaph answered "remove it" (the question was about the credit wording). Not added. Two things to note:
+- The MIT licence only requires that the copyright notice and permission text stay with copies. The LICENSE file is kept, so the licence is still met (checked in D2).
+- CLAUDE.md still says "give credit to FRC Team 2713 in the README". That ground rule now conflicts with this answer. Asaph to confirm which wins, and whether "it" meant the README credit or the RedHawk logo in the footer (see the open questions).
+Decided by: Asaph (pending confirmation).
+
 ## Open questions (not decided yet)
 - First event name and date.
-- Are all scouts on iPhone, or a mix? Is Android used at all?
+- Which Android phones will scouts use (D13)?
+- Does "remove it" (D14) mean the README credit, or the RedHawk Robotics logo in the footer, or both?
 - Which event type applies for the ranking point thresholds?
 - Do scouter IDs need Pymble approval (Asaph is checking with IT)?
-- README credit wording for Team 2713 and The Open Alliance (see D2). Due at Milestone 1.
 - How a changed config reaches phones that already have the app (see D7).
