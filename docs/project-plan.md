@@ -14,7 +14,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
   - [x] Google Sheet guide: docs/google-sheet-setup.md
   - [x] README credit: dropped by Asaph, footer logo stays, see D14
   - [x] Push, enable GitHub Actions and Pages on the fork, check the live address (https://asaphfirst.github.io/QRScout/)
-  - [ ] Asaph's iPhone test (checklist in docs/google-sheet-setup.md)
+  - [ ] Asaph's iPhone test (checklist in docs/google-sheet-setup.md): steps 1 to 3 passed, step 4 (offline) still to report
 - [ ] Milestone 1B: Phone sends to the Sheet over the internet (added at Asaph's request on 2026-12-02; starts only after Milestone 1 is approved)
   - Proof first: one fake row from the live app to the Sheet, to find out whether the school Google account allows an Apps Script web address
   - Commit saves the record on the phone and the screen cannot be closed until it is saved. A separate Send button sends it. The QR code stays as a backup.

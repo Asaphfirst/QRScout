@@ -55,10 +55,10 @@ Phone: iPhone 16 Pro, latest iOS (version number not given).
 | --- | --- | --- |
 | 1. Fill four fields, Commit, QR appears | Pass (reported) | Asaph had the QR open on the phone |
 | 2. Camera or reader decodes it, four values in order | Pass (reported) | Decoded from a QR code. Text reported as: 1, 6510, S1, 5 (match, team, scouter, TIPs), in the right order. Whether the camera offered a Copy option was not reported. |
-| 3. Paste into the Sheet fills four columns | NOT TESTED | The text was typed into chat, which flattens tabs, so it says nothing about tabs. The Sheet was checked by Claude at the time and held only the headings. |
+| 3. Paste into the Sheet fills four columns | Pass (reported, then confirmed by Claude) | Asaph reported four cells. Claude read the Sheet: range A1:D2, row 2 holds 1, 6510, S1, 5 in separate cells, so the tab separators survived. Which way the text was copied (camera banner or Copy Data button) was not reported. Row 2 is a test row, delete it before real scouting. |
 | 4. Offline in airplane mode | NOT TESTED | |
 | One-handed use | Not reported | |
 
-Still open for Milestone 1: step 3 (paste into cell A2 of the Raw tab), step 4, and whether the tabs survive.
+Still open for Milestone 1: step 4 (offline), and one-handed comments. Tabs survive (step 3), so tab-separated output stays.
 
 Not yet tested by Asaph, for Milestone 0: nothing outstanding. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".
