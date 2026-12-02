@@ -213,3 +213,9 @@ Extra test row for the Raw tab clean-up: match 960, team 99960.
 | 4 | Banner shows when a new version is ready, fits a 375 pixel wide phone, no sideways scroll | Pass (state set by hand from the console) |
 
 Not tested (my browser pane cannot register a service worker): the real update flow. Asaph to test on a phone: open the app, wait for the next push, reopen, and the banner should appear within about a minute. Also not tested: tapping the button actually reloads into the new version.
+
+## Step 3, Asaph's phone test after the QR-screen fix (2026-12-02), reported in chat
+
+- "From my phone it works in a private tab." Not itemised: which steps (passcode box, Sent message, row in the Raw tab, repeat or replace, reopening the QR) were checked is not recorded.
+- The Raw tab screenshots show a repeat sent as a correction adds a new row and marks the older one Replaced (as designed, see D27). Asaph expected an overwrite in place. Open question: keep (recommended) or overwrite.
+- Not yet reported: laptop, normal (non-private) tab, banner test, wrong passcode, Android.
