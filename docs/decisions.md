@@ -104,10 +104,13 @@ Decided by: Asaph.
 Asaph's rule on 2026-12-02: if the same record (same event, match, team and scouter) arrives twice, the repeat is ignored, unless they need to overwrite it. So there must be a deliberate way to overwrite, for example a "this is a correction" action. How that works, and who may use it, is still to be designed.
 Decided by: Asaph.
 
+## D20. The plan does not change because of the event date
+On 2026-12-02 Claude pointed out the event is 3 days away and suggested a smaller event-ready path first. Asaph decided against it: the milestone order stays as written (finish Milestone 1, then 1B, then the rest in order), and the date does not change it. Whatever is not finished and approved by the event will not be in use at the event. Claude does not reorder or cut milestones to meet the date unless Asaph asks.
+Decided by: Asaph.
+
 ## Open questions (not decided yet)
 - The exact event name for records (the date is 5 and 6 December 2026).
 - How a scout marks a record as a correction that overwrites an earlier one (D19).
-- What is the minimum the app must do by 5 December (D20).
 - First event name and date.
 - Which Android phones will scouts use (D13)?
 - Which event type applies for the ranking point thresholds?
