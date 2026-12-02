@@ -143,3 +143,11 @@ Requested by Asaph. The picture (shown on screen, shared and saved to Photos) no
 | Logo removed | Pass | Footer shows only the heart and 6510. No file with RedHawk in its name is in the built output |
 | Text contrast checked with a tool | NOT DONE | Colours follow the design system tokens. Not measured. The disabled Commit button looks pale in both themes, which is how disabled buttons look |
 | Home Screen icon, tab icon, offline cache | NOT TESTED | Icons not reviewed, see D25 |
+
+## Step 2, Asaph's phone test in Chrome on an iPhone (2026-12-02), reported in chat
+
+Asaph first tried a private Safari tab (new version showed, but a closed private tab forgets saved matches, so no repeat warning, as expected) and the normal Safari tab (still showed the old red version, finding F3). Asaph did not want to clear Safari's website data, so tested in Chrome on the iPhone instead, which had no old copy.
+
+Result as reported: "It worked". Asaph did not itemise it. Not confirmed one by one: new colours and no logo, green Saved banner, caption on the picture, Save to Photos, repeat warning, count surviving a reopen. Claude asked for confirmation of each.
+
+Safari normal tab: still serving the old copy. Not fixed, belongs to Milestone 3.
