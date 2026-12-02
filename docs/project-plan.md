@@ -8,13 +8,13 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
     - [x] Keep saved data on version changes (commit e9dfd1f0)
     - [x] Remove FRC and Blue Alliance features (commit 8287668a)
     - Later, by choice: app icon for the iPhone Home Screen (D10)
-- [ ] Milestone 1: Thin version (four fields, QR to a Google Sheet row, iPhone over HTTPS). In progress.
+- [x] Milestone 1: Thin version (four fields, QR to a Google Sheet row, iPhone over HTTPS). Approved by Asaph on 2026-12-02, with offline noted as failing (fix in Milestone 3).
   - [x] Thin config, loaded by the app (commit 34183f62), tested locally
   - [x] Deploy workflow uses Node 22 (commit 985f99b9)
   - [x] Google Sheet guide: docs/google-sheet-setup.md
   - [x] README credit: dropped by Asaph, footer logo stays, see D14
   - [x] Push, enable GitHub Actions and Pages on the fork, check the live address (https://asaphfirst.github.io/QRScout/)
-  - [ ] Asaph's iPhone test (checklist in docs/google-sheet-setup.md): steps 1 to 3 passed, step 4 (offline) still to report
+  - [x] Asaph's iPhone test (checklist in docs/google-sheet-setup.md): steps 1 to 3 passed, step 4 (offline) reported as failing on reload
 - [ ] Milestone 1B: Phone sends to the Sheet over the internet (added at Asaph's request on 2026-12-02; starts only after Milestone 1 is approved)
   - Proof first: one fake row from the live app to the Sheet, to find out whether the school Google account allows an Apps Script web address
   - Commit saves the record on the phone and the screen cannot be closed until it is saved. A separate Send button sends it. The QR code stays as a backup.
