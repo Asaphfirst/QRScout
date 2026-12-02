@@ -47,4 +47,18 @@ What was tested, by whom, and the result. Only Asaph's approval ticks a mileston
 | Service worker on the live site | Registers, but slow to finish | Registered with scope /QRScout/. Still installing after about 1 minute: 92 files cached, then about 4 more per second (134 at 5 s, 278 at 40 s). The build lists 1527 files, so a full install is likely 6 to 7 minutes on this connection (extrapolated, not watched to the end). Until it finishes, the app cannot work offline. |
 | Offline | NOT VERIFIED | Needs Asaph's iPhone test. Wait for the install to finish first (see docs/google-sheet-setup.md). |
 
-Not yet tested by Asaph: everything. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".
+## Milestone 1, Asaph's iPhone test (2026-12-02), reported by Asaph in chat
+
+Phone: iPhone 16 Pro, latest iOS (version number not given).
+
+| Step | Result | Notes |
+| --- | --- | --- |
+| 1. Fill four fields, Commit, QR appears | Pass (reported) | Asaph had the QR open on the phone |
+| 2. Camera or reader decodes it, four values in order | Pass (reported) | Decoded from a QR code. Text reported as: 1, 6510, S1, 5 (match, team, scouter, TIPs), in the right order. Whether the camera offered a Copy option was not reported. |
+| 3. Paste into the Sheet fills four columns | NOT TESTED | The text was typed into chat, which flattens tabs, so it says nothing about tabs. The Sheet was checked by Claude at the time and held only the headings. |
+| 4. Offline in airplane mode | NOT TESTED | |
+| One-handed use | Not reported | |
+
+Still open for Milestone 1: step 3 (paste into cell A2 of the Raw tab), step 4, and whether the tabs survive.
+
+Not yet tested by Asaph, for Milestone 0: nothing outstanding. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".
