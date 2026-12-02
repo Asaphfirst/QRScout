@@ -44,6 +44,10 @@ How each phone passes the text on is not verified yet. This is what to try, and 
 
 Run these on an iPhone, then tell Claude the result of each.
 
+Address: https://asaphfirst.github.io/QRScout/
+
+Before step 4: the first load downloads about 1,500 small files so the app can work offline. Claude measured about 4 files a second, so this likely takes 6 to 7 minutes or more. Stay on the page with the screen on, on Wi-Fi, for at least 10 minutes before you turn on airplane mode. Otherwise a failure at step 4 only tells us the download was not finished.
+
 1. Open the app address. Fill in Match Number, Team Number, Scouter ID and HIVE TIPs, then press Commit. A QR code appears.
 2. A phone camera or QR reader decodes it and shows the four values in order.
 3. Pasting the decoded text into A2 of the Raw tab fills four columns.

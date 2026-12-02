@@ -13,7 +13,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
   - [x] Deploy workflow uses Node 22 (commit 985f99b9)
   - [x] Google Sheet guide: docs/google-sheet-setup.md
   - [x] README credit: dropped by Asaph, footer logo stays, see D14
-  - [ ] Push, enable GitHub Actions and Pages on the fork, check the live address
+  - [x] Push, enable GitHub Actions and Pages on the fork, check the live address (https://asaphfirst.github.io/QRScout/)
   - [ ] Asaph's iPhone test (checklist in docs/google-sheet-setup.md)
 - [ ] Milestone 2: Captain scanner (starts only after the camera test)
 - [ ] Milestone 3: Offline and iPhone hardening

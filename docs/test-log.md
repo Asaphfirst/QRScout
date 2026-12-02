@@ -41,7 +41,10 @@ What was tested, by whom, and the result. Only Asaph's approval ticks a mileston
 | QR payload and tabs | Partly checked | Saved delimiter is a real tab and the payload is built in QRModal.tsx lines 41 to 47. The QR image itself was NOT decoded, because this browser has no QR decoder and no library was added. Needs the iPhone scan. |
 | Reset Form | Pass | Asks "Are you sure?". After Yes: match 1 became 2, team back to 0, counter back to 0, scouter S3 kept |
 | Reload (stands in for closing the app) | Pass | Scouter blank again, match 1, team 0, counter 0 |
-| Offline | NOT VERIFIED | Same pane limitation. Asaph's iPhone test step 4 reports this. |
-| Live address over HTTPS | NOT DONE YET | Waiting on the deploy |
+| Deploy to GitHub Pages | Pass | Workflow run 46809942787 succeeded (Node 22, build, upload, deploy) |
+| Live address over HTTPS | Pass | https://asaphfirst.github.io/QRScout/ loads the thin form over HTTPS. Footer shows the RedHawk logo and 6510. |
+| Outside requests on the live site | None seen | The only host contacted was asaphfirst.github.io |
+| Service worker on the live site | Registers, but slow to finish | Registered with scope /QRScout/. Still installing after about 1 minute: 92 files cached, then about 4 more per second (134 at 5 s, 278 at 40 s). The build lists 1527 files, so a full install is likely 6 to 7 minutes on this connection (extrapolated, not watched to the end). Until it finishes, the app cannot work offline. |
+| Offline | NOT VERIFIED | Needs Asaph's iPhone test. Wait for the install to finish first (see docs/google-sheet-setup.md). |
 
 Not yet tested by Asaph: everything. Milestone 0 acceptance: "the app runs locally, and I have a plain-language map of the code plus a yes or no on offline".

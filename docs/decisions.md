@@ -70,6 +70,15 @@ Claude proposed adding a credit paragraph to the README. Asaph answered "remove 
 - Confirmed by Asaph on 2026-12-02: "remove it" meant the README credit only. The RedHawk Robotics logo, the heart and 6510 stay in the footer (Footer.tsx lines 10 to 20).
 Decided by: Asaph.
 
+## D15. Where the app lives, and how it deploys
+Address: https://asaphfirst.github.io/QRScout/ (public, HTTPS enforced). On 2026-12-02, with Asaph's OK, Claude enabled GitHub Actions on the fork and turned on Pages with "GitHub Actions" as the source. Every push to `main` runs the deploy workflow and republishes the site, so only push when it is meant to go live. The deploy shows a harmless warning that some GitHub Actions steps use an older runtime.
+Only the app code is public. No scouting data, names or keys are in the repository.
+Decided by: Asaph (approved), set up by Claude.
+
+## F1. Finding to fix in Milestone 3: the offline download is about 1,500 files
+The build precaches 1527 files (1.7 MB), mostly tiny icon files that the app loads on demand (DynamicIcon). On the live site the service worker downloaded about 4 files a second, so "offline ready" takes minutes, and the app is not offline-capable until it finishes. On slow venue Wi-Fi it could take much longer, and an interrupted install may start again. The two font files are also not in the cache list. Candidate fixes: cache only the icons the config uses, or the fonts and main files only. Not fixed now, because the Milestone 1 brief says to report offline behaviour only.
+Source: Claude's measurements on the live site, see docs/test-log.md.
+
 ## Open questions (not decided yet)
 - First event name and date.
 - Which Android phones will scouts use (D13)?
