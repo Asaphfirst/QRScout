@@ -146,3 +146,7 @@ Found while testing step 2. If every localStorage write fails, changing any form
 ## Note for step 3: field code mapping
 
 The form's field for TIPs has the code hiveTipsTeleop, but the Apps Script expects hiveTips. Step 3 maps the names when sending. The QR order already matches the Raw tab columns.
+
+## F3. A phone that already ran the app keeps showing the OLD version after an update
+
+Found 2026-12-02 after pushing step 2. The live server serves the new code, but a browser that already has the app's offline copy keeps showing the old page. In the browser pane, after a reload, the old version was still active and the new copy was still installing (about 1,500 files). So an update only appears after the new copy has finished installing and the app has been fully closed and reopened. On a phone with patchy internet this could take a long time. This is the same cause as F1 and the fix belongs in Milestone 3 (small first download, and a clear "new version ready, tap to update" message). For testing now: a Private Browsing tab skips the old copy.
