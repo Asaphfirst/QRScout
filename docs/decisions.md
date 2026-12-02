@@ -96,12 +96,18 @@ The build precaches 1527 files (1.7 MB), mostly tiny icon files that the app loa
 Source: Claude's measurements on the live site, see docs/test-log.md.
 
 ## D18. First event
-Asaph said the first event is "FTC National" on 2026-12-02. The exact event name as it should appear in records, and the date, are still needed.
-Decided by: Asaph (name only, date still open).
+Asaph said the first event is "FTC National" and that it runs on 5 and 6 December 2026 (a Saturday and Sunday). The exact event name as it should appear in records is still needed.
+Today is 2026-12-02, so the event is 3 days away. See D20.
+Decided by: Asaph.
+
+## D19. Repeat records are ignored, unless the scout marks it as a correction
+Asaph's rule on 2026-12-02: if the same record (same event, match, team and scouter) arrives twice, the repeat is ignored, unless they need to overwrite it. So there must be a deliberate way to overwrite, for example a "this is a correction" action. How that works, and who may use it, is still to be designed.
+Decided by: Asaph.
 
 ## Open questions (not decided yet)
-- If the same record arrives twice (same event, match, team and scouter), should the repeat be ignored or should it update the row? Not answered yet.
-- The date of the first event, and the exact event name for records.
+- The exact event name for records (the date is 5 and 6 December 2026).
+- How a scout marks a record as a correction that overwrites an earlier one (D19).
+- What is the minimum the app must do by 5 December (D20).
 - First event name and date.
 - Which Android phones will scouts use (D13)?
 - Which event type applies for the ranking point thresholds?
