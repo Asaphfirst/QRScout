@@ -21,6 +21,10 @@ export default defineConfig({
           'assets/index-*.js',
           'assets/DynamicIcon-*.js',
         ],
+        // The design mock-up page lives beside the app. Keep it out of the
+        // offline cache and stop the app's own page replacing it.
+        globIgnores: ['mockup/**'],
+        navigateFallbackDenylist: [/\/mockup\//],
       },
     }),
   ],

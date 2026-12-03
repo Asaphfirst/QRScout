@@ -197,3 +197,11 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 
 - Asaph saw that a correction adds a new row instead of overwriting, and chose to keep it. Reason: nothing is ever deleted, and the later summary tabs count only rows marked Current.
 - Possible later addition: a filter on the Raw tab that hides Replaced rows.
+
+## D30. Match screen design mock-up published beside the app (Asaph's request, 2026-12-03)
+
+- The mock-up (public/mockup/index.html) is plain HTML with no app code, no data and no names. It is served at /QRScout/mockup/ on the same GitHub Pages site so Asaph can share it with a student for feedback. Anyone with the link can open it.
+- vite.config.ts keeps it out of the offline cache and stops the app's own page replacing it on phones that have the service worker.
+- Design agreed so far (not built yet): sections Match, Auto, Teleop, End game. Alliance colour changes the app colour (Red = scarlet #B31217, Blue = navy #002F67). Starting position choices depend on the alliance, from the scouting team's view. Selections are dark grey with a tick. Launched is every launch and Missed is the launches that missed (accuracy worked out in the Sheet). Fouls are counters. FLOWER and GARDEN placement are left out for now, a reminder to review once the app is final.
+- Open: Blue's "Bottom" (maybe "Bottom left"), breakdown pick and comment box, and a check that refuses Commit when missed is higher than launched.
+- Remove public/mockup once the real screen is built.
