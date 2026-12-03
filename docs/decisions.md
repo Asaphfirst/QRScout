@@ -347,3 +347,10 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Pit scouting lives in its own repository (Asaphfirst/pit-scouting) and web address. It uses this Sheet script through new actions (pit, pitPhoto, pitTeams), a separate passcode (Script property PIT_PASSCODE) and the Pit Scouting tab. Match scouting and the coach page are unchanged.
 - Code.gs gained a "Pit scouting" section at the bottom, and validate_ now takes the list of fields to check (it still defaults to the match list). The new actions need Drive permission for photos, which Google asks for when the new version is deployed.
 - Full decisions and tests are in the pit-scouting repository docs.
+
+## D51. Pit scouting on the coach page, in the Auto view (Asaph, 2026-12-03)
+In the Auto view of each team box, under the Auto numbers, the coach sees what the team told the pit scout about its auto (leave, park, launches claimed), buttons for each auto path (with the pit scout's label) and each robot photo, and the picture itself when tapped. The All, Teleop and Fouls views are unchanged.
+- The pictures are in the private "Pit photos" Drive folder, so the Sheet script reads one picture at a time and hands it to the coach page (actions pitView and pitPicture, read only). Nobody needs access to the Drive folder.
+- These use the scouts' passcode, the same as the coach stats, so anyone who can open the coach page can see pit answers and pictures. The scout's name is never sent. Only the Current record for a team is shown.
+- The script only hands out files named team<number>_..., that are JPEG, for the team asked for.
+- Pictures load when tapped, so nothing heavy loads for teams nobody opens. Nothing is kept after the page closes.

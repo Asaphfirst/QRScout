@@ -5,6 +5,7 @@ import { useCoachState, useStatsState } from '../../store/stats';
 import type { CoachView, Expandable, TeamStats } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Button } from '../ui/button';
+import { PitAuto } from './PitAuto';
 import {
   Select,
   SelectContent,
@@ -553,6 +554,7 @@ export function TeamQuadrant({ index }: { index: number }) {
           </div>
         </>
       )}
+      {view === 'auto' && <PitAuto team={team} />}
     </section>
   );
 }

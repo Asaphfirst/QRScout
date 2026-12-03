@@ -105,6 +105,14 @@ function doPost(e) {
     return reply_(readTeams_());
   }
 
+  // The coach page asking for one team's pit answers, or one of its pit pictures (read only).
+  if (body.action === 'pitView') {
+    return reply_(readPitView_(body.team));
+  }
+  if (body.action === 'pitPicture') {
+    return reply_(readPitPicture_(body.team, body.which, body.n));
+  }
+
   // The coach page asking for the totals of every team (read only).
   if (body.action === 'stats') {
     return reply_(readStats_());
@@ -201,6 +209,117 @@ function readTeams_() {
     return a.number - b.number;
   });
   return { status: 'ok', teams: teams };
+}
+
+// ---- Coach page: pit answers and pictures for one team (read only) ----------------
+// Uses the scouts' passcode, like the coach stats. The scouter's name is never sent.
+// Pictures stay in the private Drive folder. The script reads one picture at a time and
+// hands it to the coach page, so nobody needs access to the folder.
+var PIT_VIEW_SKIP = ['teamNumber', 'scouter', 'event', 'scoutedAt', 'appVersion', 'configVersion', 'recordId', 'comment'];
+
+// The newest Current row for a team, as a list of cell values. Null if there is none.
+function pitCurrentRow_(team) {
+  var n = Number(team);
+  if (!Number.isInteger(n) || n < 1 || n > 99999) {
+    return { error: 'team is not valid' };
+  }
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PIT_SHEET_NAME);
+  if (!sheet || sheet.getLastRow() < 2) {
+    return { row: null };
+  }
+  var width = PIT_FIELDS.length + PIT_EXTRA_HEADINGS.length;
+  var data = sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues();
+  var found = null;
+  for (var i = 0; i < data.length; i++) {
+    if (Number(data[i][PCOL.teamNumber]) === n && data[i][PCOL.status] === 'Current') {
+      found = data[i];
+    }
+  }
+  return { row: found, team: n };
+}
+
+// The links in a Photos or Auto Paths cell, one per line. Paths also carry a label.
+function pitLinks_(text, isPath) {
+  var out = [];
+  String(text || '')
+    .split('\n')
+    .forEach(function (line) {
+      var m = /https:\/\/drive\.google\.com\/[^\s]+/.exec(line);
+      if (!m) {
+        return;
+      }
+      var label = '';
+      if (isPath) {
+        var head = /^Path \d+(?:: (.*?))? https:/.exec(line);
+        label = head && head[1] ? head[1] : '';
+      }
+      out.push({ url: m[0], label: label });
+    });
+  return out;
+}
+
+function readPitView_(team) {
+  var found = pitCurrentRow_(team);
+  if (found.error) {
+    return { status: 'error', reason: found.error };
+  }
+  if (!found.row) {
+    return { status: 'ok', found: false, team: found.team };
+  }
+  var row = found.row;
+  var answers = [];
+  PIT_FIELDS.forEach(function (f) {
+    if (PIT_VIEW_SKIP.indexOf(f.key) === -1) {
+      answers.push({ label: f.heading, value: row[PCOL[f.key]] === '' ? '' : String(row[PCOL[f.key]]) });
+    }
+  });
+  var photos = pitLinks_(row[PCOL.photos], false);
+  var paths = pitLinks_(row[PCOL.paths], true);
+  return {
+    status: 'ok',
+    found: true,
+    team: found.team,
+    answers: answers,
+    comment: String(row[PCOL.comment] || ''),
+    photos: photos.length,
+    paths: paths.map(function (p) {
+      return { label: p.label };
+    }),
+    updatedAt: String(row[PCOL.receivedAt] || ''),
+  };
+}
+
+// which: 'photo' or 'path'. n: 1 for the first one listed in that cell.
+function readPitPicture_(team, which, n) {
+  var found = pitCurrentRow_(team);
+  if (found.error) {
+    return { status: 'error', reason: found.error };
+  }
+  if (!found.row) {
+    return { status: 'error', reason: 'no pit record for this team' };
+  }
+  if (which !== 'photo' && which !== 'path') {
+    return { status: 'error', reason: 'which must be photo or path' };
+  }
+  var links = which === 'path' ? pitLinks_(found.row[PCOL.paths], true) : pitLinks_(found.row[PCOL.photos], false);
+  if (!Number.isInteger(n) || n < 1 || n > links.length) {
+    return { status: 'error', reason: 'no such picture' };
+  }
+  var id = /\/d\/([A-Za-z0-9_-]+)/.exec(links[n - 1].url);
+  if (!id) {
+    return { status: 'error', reason: 'picture link is not usable' };
+  }
+  var file;
+  try {
+    file = DriveApp.getFileById(id[1]);
+  } catch (err) {
+    return { status: 'error', reason: 'the picture is not in Drive any more' };
+  }
+  // Only pictures this script made (team<number>_...) are ever handed out.
+  if (file.getName().indexOf('team' + found.team + '_') !== 0 || file.getBlob().getContentType() !== 'image/jpeg') {
+    return { status: 'error', reason: 'that file is not a pit picture' };
+  }
+  return { status: 'ok', data: Utilities.base64Encode(file.getBlob().getBytes()) };
 }
 
 // ---- Coach page: totals per team (read only) ----------------------------------
