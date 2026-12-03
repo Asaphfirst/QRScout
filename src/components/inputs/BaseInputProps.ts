@@ -8,6 +8,7 @@ export const inputTypeSchema = z
     'range',
     'select',
     'team-select',
+    'button-select',
     'counter',
     'multi-counter',
     'timer',
@@ -53,6 +54,23 @@ export const selectInputSchema = inputBaseSchema.extend({
     .string()
     .default('')
     .describe('The default value. Must be one of the choices'),
+});
+
+export const buttonSelectInputSchema = inputBaseSchema.extend({
+  type: z.literal('button-select'),
+  choices: z.record(z.string()).optional().describe('The choices'),
+  choicesByAlliance: z
+    .record(z.record(z.string()))
+    .optional()
+    .describe(
+      'Choices that depend on the alliance field. The key is the alliance value, for example Red.',
+    ),
+  choiceColours: z
+    .record(z.string())
+    .optional()
+    .describe('Optional colour (hex) for a choice, by choice name'),
+  columns: z.number().optional().default(2).describe('Buttons per row'),
+  defaultValue: z.string().default('').describe('Leave empty so a choice must be made'),
 });
 
 export const teamSelectInputSchema = inputBaseSchema.extend({
@@ -174,6 +192,7 @@ export const sectionSchema = z.object({
       numberInputSchema,
       selectInputSchema,
       teamSelectInputSchema,
+      buttonSelectInputSchema,
       multiSelectInputSchema,
       checkboxSelectInputSchema,
       rangeInputSchema,
@@ -329,6 +348,7 @@ export type InputTypes = z.infer<typeof inputTypeSchema>;
 
 export type InputBase = z.infer<typeof inputBaseSchema>;
 export type SelectInputData = z.infer<typeof selectInputSchema>;
+export type ButtonSelectInputData = z.infer<typeof buttonSelectInputSchema>;
 export type TeamSelectInputData = z.infer<typeof teamSelectInputSchema>;
 export type MultiSelectInputData = z.infer<typeof multiSelectInputSchema>;
 export type CheckboxSelectInputData = z.infer<typeof checkboxSelectInputSchema>;

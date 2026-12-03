@@ -120,7 +120,7 @@ export const useQRScoutState = createStore<QRScoutState>(
   initialState,
   'qrScout',
   {
-    version: 6,
+    version: 7,
     migrate: migrateSavedState,
   },
 );

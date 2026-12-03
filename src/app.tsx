@@ -4,6 +4,7 @@ import { PasscodeBox } from './components/PasscodeBox';
 import { UpdateBanner } from './components/UpdateBanner';
 import { Sections } from './components/Sections';
 import { CommitAndResetSection } from './components/Sections/CommitAndResetSection/CommitAndResetSection';
+import { useEffect } from 'react';
 import { ConfigSection } from './components/Sections/ConfigSection';
 import { ThemeProvider } from './components/ThemeProvider';
 import { useSenderState } from './store/send';
@@ -14,6 +15,17 @@ import { FloatingFormValue } from './components/FloatingFormValue';
 export function App() {
   const pageTitle = useQRScoutState(state => state.formData.page_title);
   const needPasscode = useSenderState(state => state.needPasscode);
+  const alliance = useQRScoutState(
+    state => state.fieldValues.find(f => f.code === 'alliance')?.value,
+  );
+
+  // Tell the page which alliance is chosen, so the colours follow (index.css).
+  useEffect(() => {
+    const root = document.documentElement;
+    if (alliance === 'Red') root.dataset.alliance = 'red';
+    else if (alliance === 'Blue') root.dataset.alliance = 'blue';
+    else delete root.dataset.alliance;
+  }, [alliance]);
 
   return (
     <ThemeProvider>
@@ -31,7 +43,7 @@ export function App() {
           </h1>
           <FloatingFormValue />
           <form className="w-full px-4" onSubmit={e => e.preventDefault()}>
-            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="mx-auto mt-4 grid max-w-md grid-cols-1 gap-4">
               <Sections />
               <CommitAndResetSection />
               <ConfigSection />

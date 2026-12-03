@@ -21,6 +21,25 @@ body {
   font-style: normal;
 }
 
+/* Alliance colour: the whole app takes the colour of the alliance chosen on the
+   form. !important is needed because the theme sets its colours directly on the
+   page, and those would otherwise win. Scarlet #B31217 and navy #002F67 are
+   the Pymble colours. */
+:root[data-alliance="red"] {
+  --primary: 358 82% 38.6% !important;
+  --secondary-foreground: 358 82% 30% !important;
+}
+:root[data-alliance="blue"] {
+  --primary: 212.6 100% 20.2% !important;
+}
+:root.dark[data-alliance="red"] {
+  --primary: 358 82% 55% !important;
+  --secondary-foreground: 240 100% 96.7% !important;
+}
+:root.dark[data-alliance="blue"] {
+  --primary: 212.6 100% 55% !important;
+}
+
 @layer base {
   @layer base {
     :root {

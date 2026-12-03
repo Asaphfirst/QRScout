@@ -29,7 +29,7 @@
         {
           "title": "Scouter ID",
           "description": "Your scouter ID. Pick it once. It is remembered until the app is closed.",
-          "type": "select",
+          "type": "button-select",
           "required": true,
           "code": "scouter",
           "formResetBehavior": "preserve",
@@ -39,12 +39,13 @@
             "S2": "S2",
             "S3": "S3",
             "S4": "S4"
-          }
+          },
+          "columns": 4
         },
         {
           "title": "Alliance colour",
           "description": "The alliance of the robot you are scouting.",
-          "type": "select",
+          "type": "button-select",
           "required": true,
           "code": "alliance",
           "formResetBehavior": "reset",
@@ -52,12 +53,17 @@
           "choices": {
             "Red": "Red",
             "Blue": "Blue"
+          },
+          "columns": 2,
+          "choiceColours": {
+            "Red": "#B31217",
+            "Blue": "#002F67"
           }
         },
         {
           "title": "Starting position",
-          "description": "Where the robot started, from the scouting team view. Red: Top, Top left, Bottom left, Bottom right. Blue: Top, Top right, Bottom right, Bottom.",
-          "type": "select",
+          "description": "Where the robot started, from the scouting team view. The choices follow the alliance colour, so choose that first.",
+          "type": "button-select",
           "required": true,
           "code": "startPos",
           "formResetBehavior": "reset",
@@ -69,6 +75,21 @@
             "Bottom right": "Bottom right",
             "Top right": "Top right",
             "Bottom": "Bottom"
+          },
+          "columns": 2,
+          "choicesByAlliance": {
+            "Red": {
+              "Top": "Top",
+              "Top left": "Top left",
+              "Bottom left": "Bottom left",
+              "Bottom right": "Bottom right"
+            },
+            "Blue": {
+              "Top": "Top",
+              "Top right": "Top right",
+              "Bottom right": "Bottom right",
+              "Bottom": "Bottom"
+            }
           }
         }
       ]

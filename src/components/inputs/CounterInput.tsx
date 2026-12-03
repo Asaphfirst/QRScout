@@ -62,13 +62,27 @@ export default function CounterInput(props: ConfigurableInputProps) {
   }, [value]);
 
   return (
-    <div className="my-2 flex flex-row items-center justify-center">
-      <Button variant="outline" onClick={() => handleChange(-(data.step || 1))}>
-        <Minus />
+    <div className="flex flex-row items-center justify-between gap-1 p-2">
+      <Button
+        type="button"
+        variant="outline"
+        aria-label="Less"
+        className="h-14 w-16 flex-none border-2 border-primary text-primary"
+        onClick={() => handleChange(-(data.step || 1))}
+      >
+        <Minus className="size-7" />
       </Button>
-      <h2 className="px-4 text-2xl dark:text-white">{value}</h2>
-      <Button variant="outline" onClick={() => handleChange(data.step || 1)}>
-        <Plus />
+      <h2 className="min-w-11 text-center text-[28px] font-semibold tabular-nums">
+        {value}
+      </h2>
+      <Button
+        type="button"
+        variant="outline"
+        aria-label="More"
+        className="h-14 w-16 flex-none border-2 border-primary text-primary"
+        onClick={() => handleChange(data.step || 1)}
+      >
+        <Plus className="size-7" />
       </Button>
     </div>
   );

@@ -1,10 +1,14 @@
 import { useEvent } from '@/hooks';
 import { inputSelector, updateValue, useQRScoutState } from '@/store/store';
+import { Check } from 'lucide-react';
 import React, { useEffect } from 'react';
-import { Switch } from '../ui/switch';
 import { BooleanInputData } from './BaseInputProps';
 import { ConfigurableInputProps } from './ConfigurableInput';
 
+/**
+ * A big tick button. Off: outlined box. On: grey with a white tick, so the
+ * scout can see the choice was recorded.
+ */
 export default function CheckboxInput(props: ConfigurableInputProps) {
   const data = useQRScoutState(
     inputSelector<BooleanInputData>(props.section, props.code),
@@ -37,11 +41,24 @@ export default function CheckboxInput(props: ConfigurableInputProps) {
   }, [checked]);
 
   return (
-    <Switch
-      checked={checked}
-      onCheckedChange={setChecked}
-      id={data.title}
-      className="m-2"
-    />
+    <div className="p-2">
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={checked}
+        id={data.title}
+        onClick={() => setChecked(!checked)}
+        className={`flex min-h-[56px] w-full items-center gap-3 rounded-[10px] border-2 px-3 text-left text-[15px] font-medium ${
+          checked
+            ? 'border-[#4A4A4A] bg-[#4A4A4A] text-white'
+            : 'border-primary bg-card text-primary'
+        }`}
+      >
+        <span className="flex size-[22px] flex-none items-center justify-center rounded-[5px] border-2 border-current">
+          {checked && <Check className="size-[18px] stroke-[3.5]" aria-hidden />}
+        </span>
+        {checked ? 'Yes' : 'No'}
+      </button>
+    </div>
   );
 }

@@ -274,3 +274,18 @@ Note found while testing: the form inputs start again from their defaults every 
 | Every Sheet column has a matching value in what the app sends, in the same order as the form | Pass (checked by script) |
 
 Not tested: sending to the real Sheet (needs the new Code.gs deployed and `setup` run), a real phone, Android.
+
+## Milestone 4, Steps B and C: alliance colour and look (local test on a 375 px wide screen, 2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| Type check and build | Pass |
+| Pick Red | Pass. Section bars, headings and buttons turn scarlet, Blue stays navy outline |
+| Starting position before an alliance is chosen | Pass. Shows "Pick the alliance colour first" |
+| Red positions | Pass. Top, Top left, Bottom left, Bottom right |
+| Pick Bottom left, then Blue | Pass. Positions become Top, Top right, Bottom right, Bottom and the old choice is cleared |
+| Selected buttons and ticks | Pass. Grey with a white tick |
+| Commit a Blue match (team 18359, Top right, leave ticked, auto launched) | Pass. Saved with config full-2, values correct, backup v6 written, QR opens |
+| Old saved matches kept after store version 7 | Pass |
+
+Not tested: a real iPhone or Android phone, dark mode colours, sending the new version to the Sheet (the columns did not change since Step A).

@@ -229,3 +229,12 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Config version is now full-1 and the store version is 6. The migration keeps saved matches and writes a backup first (D28 rules unchanged).
 - A tab in a comment is turned into a space, because a tab separates the QR cells.
 - Apps Script: 21 form columns plus the existing ones (27 in all), and a new optional text type for the comment. Yes or no fields are sent as true or false and shown as yes or no in the Sheet.
+
+## D34. Full match form, Steps B and C: alliance colour and the mock-up look (Asaph approved building them together, 2026-12-03)
+
+- Choosing Red or Blue sets a page attribute (data-alliance). index.css then replaces the main colour with Pymble scarlet (#B31217) or navy (#002F67). The colour rules use !important because the theme writes its colours directly onto the page and would otherwise win.
+- Scouter, alliance and starting position are now a new input type, "button-select": big buttons, one chosen, shown grey (#4A4A4A) with a white tick. Starting position lists Red: Top, Top left, Bottom left, Bottom right; Blue: Top, Top right, Bottom right, Bottom. When the alliance changes, a starting position that is no longer on offer is cleared, so Commit is blocked until a new one is chosen.
+- Tick fields (switch before) are now big tick buttons that show Yes or No, grey with a tick when on. Counters have big minus and plus buttons.
+- The form is one column, at most about 28 rem wide, on every screen, because scouts use phones. This is my choice, not Asaph's. It makes a laptop show a narrow column.
+- Config version full-2, store version 7 (saved matches kept, backup v6 written).
+- Not done yet (Step D): the Commit checks (missed more than launched), and removing the mock-up page.
