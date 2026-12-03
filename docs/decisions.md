@@ -205,3 +205,19 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Design agreed so far (not built yet): sections Match, Auto, Teleop, End game. Alliance colour changes the app colour (Red = scarlet #B31217, Blue = navy #002F67). Starting position choices depend on the alliance, from the scouting team's view. Selections are dark grey with a tick. Launched is every launch and Missed is the launches that missed (accuracy worked out in the Sheet). Fouls are counters. FLOWER and GARDEN placement are left out for now, a reminder to review once the app is final.
 - Open: Blue's "Bottom" (maybe "Bottom left"), breakdown pick and comment box, and a check that refuses Commit when missed is higher than launched.
 - Remove public/mockup once the real screen is built.
+
+## D31. Team dropdown fed by the master Sheet (Asaph's decision, 2026-12-03)
+
+- The Team field is a dropdown. The teams come from the "List of teams" tab of the master Sheet (team number in column A, name in column B, no heading). To take a team out, Asaph deletes its row.
+- The Apps Script has a new job, "teams", behind the same passcode as sending. It only reads the tab. The phone downloads the list when the app opens, when it comes back online, when it returns to the front, and every 5 minutes. It keeps the last good copy, so the dropdown works offline.
+- Passcode first: a phone with no passcode shows the passcode box at the top of the main screen, because it cannot download the list without it.
+- Typed fallback: if a phone has never loaded the list, a typed team number box shows instead so a scout is never stuck. Once the list is there, only listed teams can be picked.
+- The saved value is just the team number, so the Sheet columns are unchanged. The Team field now starts empty (it used to start at 0), so Commit stays off until a team is chosen.
+- Config version is now thin-2. Store version is 5. A phone with an older saved form now switches to the new form on update, and a backup of its old saved data is written first (this fixes finding F4 for this change). To change the form again: change config/ftc/config.json, CONFIG_VERSION in records.ts, and raise the store version in store.ts.
+- Risks: a phone that stays offline keeps the old list until it reconnects. The tab must keep the name "List of teams". The first load needs internet and the passcode.
+- Asaph still has to paste the new Code.gs into Apps Script and redeploy (docs/apps-script/step-teams-steps.md). Until then phones show the typed fallback.
+
+## D32. Comment box at the end of the match form (student feedback, Asaph's request, 2026-12-03)
+
+- Added to the design mock-up after a student's feedback: an optional comment box at the end, shown with a counter. The 140 character limit is my suggestion and Asaph has not confirmed it.
+- Not built in the real app yet. It belongs with the full match form (Milestone 4). A comment must be stored safely: a QR code has a size limit, and the Sheet must treat it as text, not a formula (the script already does that for text).

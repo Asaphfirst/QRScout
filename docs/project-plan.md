@@ -23,6 +23,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
   - Passcode typed once on each phone, never stored in the repository
   - Duplicate protection by record key, and rejection of bad rows
   - Each record also carries a record ID, event, time and app version
+- [ ] Milestone 1C (added 2026-12-03 at Asaph request): team dropdown from the Sheet. Built and tested locally (D31). Waiting for Asaph to paste the new Code.gs, redeploy, and test on a phone.
 - [ ] Milestone 2: Captain scanner (starts only after the camera test; it will use the same Sheet entry point as Milestone 1B, and the old Milestone 5 work is now part of 1B)
 - [ ] Milestone 3: Offline and iPhone hardening
 - [ ] Milestone 4: Real match scouting form (match screen first, then full fields, history, export)

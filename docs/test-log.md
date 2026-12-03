@@ -244,3 +244,21 @@ Step B (the app downloads and keeps the list), tested against a fake Sheet and a
 | 9 | Reload the page | Pass. List still there (kept in the phone's storage) |
 
 Not tested: the real Sheet (needs Asaph's redeploy), a real phone, the dropdown (step C).
+
+## Team dropdown, step C (2026-12-03), run by Claude in the local build
+
+Tested in a browser with a fake Sheet (a stand-in answered, nothing went to the real Sheet) and a made-up passcode.
+
+| # | Test | Result |
+|---|------|--------|
+| 1 | A phone holding the OLD saved form (typed team number, store version 4) opens the new app | Pass. It switches to the new form (dropdown), saved store version becomes 5, a backup of the old data is written, and all 19 saved matches are untouched (F4 fixed for this change) |
+| 2 | No passcode saved | Pass. Passcode box at the top of the main screen with a message |
+| 3 | Enter a passcode | Pass. The box goes away and the team list loads |
+| 4 | Dropdown | Pass. Teams shown as number and name, sorted by number |
+| 5 | Commit stays off until a team is chosen | Pass (Commit is greyed out with the team empty) |
+| 6 | Pick a team, scouter, Commit | Pass. Record saved with team 18359 and config version thin-2, the QR shows MATCH 1 TEAM 18359, and the sent record carried team 18359 |
+| 7 | No list on the phone | Pass. A typed number box shows with a message, so a scout is never stuck |
+
+Not tested: the real Sheet and the redeployed script (waiting for Asaph), a real phone, a dropdown of 42 teams (tested with 3), and what a scout sees if the list loads while the dropdown is open.
+
+Note found while testing: the form inputs start again from their defaults every time the app opens (match number back to 1, scouter empty). This was already so and is not caused by this change. Matches are saved at Commit, so nothing committed is lost.

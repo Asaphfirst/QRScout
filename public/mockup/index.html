@@ -33,7 +33,7 @@ body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-sys
 .cn button{font:inherit;width:64px;height:56px;font-size:28px;border:2px solid var(--ac);color:var(--ac);border-radius:10px;background:#fff;cursor:pointer;flex:none}
 .cn .nm{font-size:14px;flex:1;min-width:0;padding-left:4px}
 .cm{font:inherit;width:100%;height:60px;font-size:20px;font-weight:600;background:var(--ac);color:#fff;border:none;border-radius:12px;cursor:pointer}
-input.t{font:inherit;width:100%;height:48px;font-size:18px;border:1px solid #C9CFDB;border-radius:8px;padding:0 10px;background:#fff;color:#2B3A52}
+select.t,textarea.t,input.t{font:inherit;width:100%;height:48px;font-size:18px;border:1px solid #C9CFDB;border-radius:8px;padding:0 10px;background:#fff;color:#2B3A52}
 .hint{font-size:14px;color:#5A6678;border:1.5px dashed #C9CFDB;border-radius:10px;padding:14px;text-align:center}
 .stk{display:flex;flex-direction:column;gap:8px}
 button:focus-visible,input:focus-visible{outline:3px solid #FD605B;outline-offset:2px}
@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #FD605B;outline-offse
 
 <div class="sec">MATCH</div>
 <div class="blk">
-<div class="row c2"><div><p class="lb">Match number</p><input id="mn" class="t" type="number" inputmode="numeric" value="12"></div><div><p class="lb">Team number</p><input id="tn" class="t" type="number" inputmode="numeric" value="0"></div></div>
+<div class="row c2"><div><p class="lb">Match number</p><input id="mn" class="t" type="number" inputmode="numeric" value="12"></div><div><p class="lb">Team</p><select id="tn" class="t"><option value="">Choose a team</option><option>10517  EMU Robotics</option><option>18359  Pymble Kids</option><option>18360  Pymble Pride</option><option>23636  Pymble Bees</option><option>36666  Blueshift</option><option>37615  Hive Tide</option></select></div></div>
 <div><p class="lb">Scouter ID</p><div class="row c4" data-single><button class="tg">S1</button><button class="tg">S2</button><button class="tg">S3</button><button class="tg">S4</button></div></div>
 <div><p class="lb">Alliance colour (changes the app colour)</p><div class="row c2" id="al"><button class="tg red" data-c="#B31217" data-a="red">Red</button><button class="tg blue" data-c="#002F67" data-a="blue">Blue</button></div></div>
 <div><p class="lb">Starting position (scouting team's view)</p><div id="pos"><div class="hint">Pick the alliance colour first</div></div></div>
@@ -68,7 +68,7 @@ function counter(t){return '<div class="cn"><span class="nm">'+t+'</span><button
 function tick(t){return '<button type="button" class="tick" aria-pressed="false"><span class="bx">'+CK+'</span>'+t+'</button>'}
 document.getElementById('auto').innerHTML=counter('Launched (every launch)')+counter('Missed (launches that missed)')+tick('Left the wall (LEAVE)')+tick('Parked in LOADING ZONE')+'<div><p class="lb">Intake from FLOWER (tick all that apply)</p><div class="stk">'+tick('Left')+tick('Bottom')+tick('Right')+'</div></div>';
 document.getElementById('tele').innerHTML=counter('Launched (every launch)')+counter('Missed (launches that missed)')+counter('Missed because of defence')+tick('Played defence (main part of their game)')+'<div><p class="lb">Fouls (tap + each time)</p><div class="stk">'+counter('Over-possession')+counter('Pinning')+counter('Other major foul')+'</div></div>';
-document.getElementById('end').innerHTML=tick('Parked in LOADING ZONE')+'<button type="button" class="cm">Commit (mock-up, does nothing)</button>';
+document.getElementById('end').innerHTML=tick('Parked in LOADING ZONE')+'<div><p class="lb">Comments (optional, up to 140 characters)</p><textarea id="cmt" class="t" maxlength="140" rows="3" style="height:auto;padding:8px 10px" placeholder="Anything the numbers do not show"></textarea><p class="lb" id="cc" style="text-align:right;margin-top:2px">0 / 140</p></div><button type="button" class="cm">Commit (mock-up, does nothing)</button>';
 function single(g,cb){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(cb)cb(b)}})}
 function mk(b){b.insertAdjacentHTML('afterbegin',CK)}
 document.querySelectorAll('[data-single] .tg').forEach(mk);
@@ -80,6 +80,7 @@ var p=document.getElementById('pos');p.innerHTML='';
 var g=document.createElement('div');g.className='row c2';
 POS[b.dataset.a].forEach(function(t){var x=document.createElement('button');x.type='button';x.className='tg';x.textContent=t;mk(x);g.appendChild(x)});
 p.appendChild(g);single(g)});
+document.getElementById('cmt').oninput=function(){document.getElementById('cc').textContent=this.value.length+' / 140'};
 document.querySelectorAll('.tick').forEach(function(b){b.onclick=function(){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))}});
 document.querySelectorAll('.cn').forEach(function(c){var n=c.querySelector('.n');var bs=c.querySelectorAll('button');bs[0].onclick=function(){n.textContent=Math.max(0,+n.textContent-1)};bs[1].onclick=function(){n.textContent=+n.textContent+1}});
 </script>
