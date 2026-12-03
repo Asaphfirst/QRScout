@@ -148,17 +148,22 @@ export function PitPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const scoutedList = useStatsState(s => s.data?.pitScouted);
+
   const options = useMemo(() => {
+    const done = new Set((scoutedList ?? []).map(String));
     if (teams.length > 0) {
       return teams.map(t => ({
         value: String(t.number),
         label: t.name ? `${t.number}  ${t.name}` : String(t.number),
+        scouted: done.has(String(t.number)),
       }));
     }
     return Object.keys(statsTeams ?? {})
       .sort((a, b) => Number(a) - Number(b))
-      .map(k => ({ value: k, label: k }));
-  }, [teams, statsTeams]);
+      .map(k => ({ value: k, label: k, scouted: done.has(k) }));
+  }, [teams, statsTeams, scoutedList]);
+  const scoutedCount = options.filter(o => o.scouted).length;
 
   const teamName = teams.find(t => String(t.number) === team)?.name ?? '';
 
@@ -205,8 +210,18 @@ export function PitPage() {
             </SelectTrigger>
             <SelectContent>
               {options.map(o => (
-                <SelectItem key={o.value} value={o.value}>
+                <SelectItem
+                  key={o.value}
+                  value={o.value}
+                  data-scouted={o.scouted ? 'yes' : undefined}
+                  style={
+                    o.scouted
+                      ? { backgroundColor: 'rgba(22,163,74,0.18)', color: '#166534' }
+                      : undefined
+                  }
+                >
                   {o.label}
+                  {o.scouted ? '  (scouted)' : ''}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -225,6 +240,12 @@ export function PitPage() {
         )}
       </div>
 
+      {options.length > 0 && (
+        <p className="text-xs text-muted-foreground">
+          <span style={{ color: '#166534' }}>Green</span> teams are already pit
+          scouted ({scoutedCount} of {options.length}).
+        </p>
+      )}
       {!team && (
         <p className="text-sm text-muted-foreground">
           Choose a team to see everything the pit scout collected.

@@ -426,6 +426,13 @@ function readStats_() {
   var result = aggregateStats_(rows);
   result.status = 'ok';
   result.generatedAt = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss');
+  // Team numbers that already have a Current pit record, for the coach page's Pit scouting
+  // tab. If the pit tab cannot be read, the match stats are still sent.
+  try {
+    result.pitScouted = pitScoutedTeams_();
+  } catch (err) {
+    result.pitScouted = [];
+  }
   return result;
 }
 

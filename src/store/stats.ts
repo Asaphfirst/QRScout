@@ -60,6 +60,8 @@ export interface StatsData {
   teams: Record<string, TeamStats>;
   /** The Sheet's own clock when it answered. */
   generatedAt: string;
+  /** Team numbers that already have a pit scouting record. Empty if the script is older. */
+  pitScouted: number[];
 }
 
 interface StatsState {
@@ -177,6 +179,9 @@ export function parseStats(reply: unknown): StatsData | null {
     latest,
     teams,
     generatedAt: typeof r.generatedAt === 'string' ? r.generatedAt : '',
+    pitScouted: Array.isArray(r.pitScouted)
+      ? (r.pitScouted as unknown[]).filter(isNumber)
+      : [],
   };
 }
 

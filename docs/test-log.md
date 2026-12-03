@@ -420,3 +420,8 @@ Not tested: the real Sheet and Drive, a real laptop with real pictures, how larg
 ## Pit scouting tab on the coach page (2026-12-03)
 Browser pane, coach page, pretend script and fake passcode, nothing sent to the real Sheet: the Pit scouting tab appears, the chosen team loads, the answers show in six groups with yes in green and an empty "other" description hidden, the comment shows, and the auto paths and robot photos are listed folded (no picture fetched). Opening Path 1 fetches only that picture and shows it with its label, minimising hides it, opening again does not fetch again. Type check and build pass. No script change.
 Not tested: the real Sheet and Drive with real pictures, a laptop screen at real size with five pictures open.
+
+## Green pit scouted teams in the coach list (2026-12-03)
+Sheet script, node with a pretend Sheet: 64 pit checks pass (new: the stats reply carries pitScouted, lists each team with a Current pit record once, and has no scouter name). 17 match stats checks pass.
+Browser pane, coach page, pretend script and fake passcode, nothing sent to the real Sheet: with two of three teams in pitScouted, the dropdown shows those two in green with "(scouted)" and the third plain, and the line says 2 of 3. Type check and build pass.
+Not tested: the real Sheet, a long real team list.
