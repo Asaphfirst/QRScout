@@ -1,4 +1,6 @@
-import { useMemo } from 'react';
+import { createContext, useContext, useMemo } from 'react';
+import { rowWinner } from '../../store/compare';
+import type { Side } from '../../store/compare';
 import { useCoachState, useStatsState } from '../../store/stats';
 import type { CoachView, Expandable, TeamStats } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
@@ -23,12 +25,47 @@ function percent(part: number, whole: number): string {
 
 type Totals = { sum: number; max: number };
 
+/** Which side (if any) is ahead in each row, and which side this quadrant is on. */
+const WinnerContext = createContext<{
+  mine: Side;
+  winner: (id: string) => Side | null;
+}>({ mine: 'red', winner: () => null });
+
+/** A number cell. The side that is ahead in the row gets a solid alliance colour. */
+function Cell({
+  id,
+  colSpan,
+  className,
+  children,
+}: {
+  id: string;
+  colSpan?: number;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const { mine, winner } = useContext(WinnerContext);
+  const ahead = winner(id) === mine;
+  return (
+    <td
+      colSpan={colSpan}
+      className={className + (ahead ? ' font-bold text-white' : '')}
+      style={
+        ahead ? { backgroundColor: mine === 'red' ? RED : BLUE } : undefined
+      }
+    >
+      {children}
+    </td>
+  );
+}
+
 /** A table row with an average and a best (or most, for fouls) in one match. */
 function NumberRow({
+  id,
   label,
   total,
   matches,
 }: {
+  id: string;
   label: string;
   total: Totals;
   matches: number;
@@ -38,29 +75,38 @@ function NumberRow({
       <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
         {label}
       </th>
-      <td className="px-1 text-right text-sm tabular-nums">
+      <Cell id={id} className="px-1 text-right text-sm tabular-nums">
         <strong>{oneDecimal(total.sum / matches)}</strong>
-      </td>
-      <td className="py-1 pl-1 pr-2 text-right text-sm tabular-nums">
+      </Cell>
+      <Cell id={id} className="py-1 pl-1 pr-2 text-right text-sm tabular-nums">
         <strong>{total.max}</strong>
-      </td>
+      </Cell>
     </tr>
   );
 }
 
 /** A table row with a single value, such as an accuracy or "2 of 3". */
-function ValueRow({ label, value }: { label: string; value: string }) {
+function ValueRow({
+  id,
+  label,
+  value,
+}: {
+  id?: string;
+  label: string;
+  value: string;
+}) {
   return (
     <tr className="border-b border-border/60 last:border-0">
       <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
         {label}
       </th>
-      <td
+      <Cell
+        id={id ?? ''}
         colSpan={2}
         className="py-1 pl-1 pr-2 text-right text-sm tabular-nums"
       >
         <strong>{value}</strong>
-      </td>
+      </Cell>
     </tr>
   );
 }
@@ -158,18 +204,36 @@ function Tables({
       key_={
         <>
           <NumberRow
+            id="autoSuccessful"
             label="Successful launches"
             total={t.autoSuccessful}
             matches={n}
           />
-          <ValueRow label="Accuracy" value={percent(autoS, autoS + autoF)} />
-          <ValueRow label="Left the wall" value={outOf(team.ticks.autoLeave)} />
+          <ValueRow
+            id="autoAccuracy"
+            label="Accuracy"
+            value={percent(autoS, autoS + autoF)}
+          />
+          <ValueRow
+            id="autoLeave"
+            label="Left the wall"
+            value={outOf(team.ticks.autoLeave)}
+          />
         </>
       }
       more={
         <>
-          <NumberRow label="Failed launches" total={t.autoFailed} matches={n} />
-          <ValueRow label="Parked" value={outOf(team.ticks.autoPark)} />
+          <NumberRow
+            id="autoFailed"
+            label="Failed launches"
+            total={t.autoFailed}
+            matches={n}
+          />
+          <ValueRow
+            id="autoPark"
+            label="Parked"
+            value={outOf(team.ticks.autoPark)}
+          />
           <ValueRow
             label="Intake from FLOWER: Left"
             value={outOf(team.ticks.autoIntakeLeft)}
@@ -199,15 +263,18 @@ function Tables({
       key_={
         <>
           <NumberRow
+            id="teleSuccessful"
             label="Successful launches"
             total={t.teleSuccessful}
             matches={n}
           />
           <ValueRow
+            id="teleAccuracyOut"
             label="Accuracy (defence failures left out)"
             value={percent(teleS, teleS + teleF)}
           />
           <ValueRow
+            id="endPark"
             label="Parked at the end"
             value={outOf(team.ticks.endPark)}
           />
@@ -215,13 +282,20 @@ function Tables({
       }
       more={
         <>
-          <NumberRow label="Failed launches" total={t.teleFailed} matches={n} />
           <NumberRow
+            id="teleFailed"
+            label="Failed launches"
+            total={t.teleFailed}
+            matches={n}
+          />
+          <NumberRow
+            id="teleFailedDefence"
             label="Failed because of defence"
             total={t.teleFailedDefence}
             matches={n}
           />
           <ValueRow
+            id="teleAccuracyIn"
             label="Accuracy (defence failures counted)"
             value={percent(teleS, teleS + teleF + teleD)}
           />
@@ -242,6 +316,7 @@ function Tables({
       worst
       key_={
         <ValueRow
+          id="foulsTotal"
           label="Fouls in total (all matches)"
           value={String(
             t.foulOverPossession.sum + t.foulPinning.sum + t.foulOther.sum,
@@ -251,12 +326,23 @@ function Tables({
       more={
         <>
           <NumberRow
+            id="foulOverPossession"
             label="Over-possession"
             total={t.foulOverPossession}
             matches={n}
           />
-          <NumberRow label="Pinning" total={t.foulPinning} matches={n} />
-          <NumberRow label="Other major" total={t.foulOther} matches={n} />
+          <NumberRow
+            id="foulPinning"
+            label="Pinning"
+            total={t.foulPinning}
+            matches={n}
+          />
+          <NumberRow
+            id="foulOther"
+            label="Other major"
+            total={t.foulOther}
+            matches={n}
+          />
         </>
       }
     />
@@ -376,7 +462,14 @@ export function TeamQuadrant({ index }: { index: number }) {
   }
 
   const stats = data?.teams[team];
-  const label = options.find(o => o.value === team)?.label ?? team;
+  // Each alliance is the picked teams in its column that have data.
+  const withData = (i: number) => {
+    const t = picks[i] ? data?.teams[picks[i]] : undefined;
+    return t && t.matches > 0 ? [t] : [];
+  };
+  const redTeams = [...withData(0), ...withData(2)];
+  const blueTeams = [...withData(1), ...withData(3)];
+  const winner = (id: string) => rowWinner(id, redTeams, blueTeams);
 
   return (
     <section
@@ -398,7 +491,6 @@ export function TeamQuadrant({ index }: { index: number }) {
           Clear
         </Button>
       </div>
-      <h2 className="text-lg font-semibold">{label}</h2>
       {!data ? (
         <p className="text-sm text-muted-foreground">
           The stats have not loaded yet.
@@ -413,7 +505,11 @@ export function TeamQuadrant({ index }: { index: number }) {
             Matches scouted: <strong>{stats.matches}</strong>
           </p>
           <div>
-            <Tables view={view} team={stats} colour={colour} />
+            <WinnerContext.Provider
+              value={{ mine: red ? 'red' : 'blue', winner }}
+            >
+              <Tables view={view} team={stats} colour={colour} />
+            </WinnerContext.Provider>
           </div>
         </>
       )}

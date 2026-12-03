@@ -300,3 +300,9 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Estimate bar at the top: red against blue, worked out from averages only. Per team: average successful launches (Auto plus Teleop) x 2.5, plus leave rate x 3, plus auto park rate x 5, plus end park rate x 5. An alliance adds its teams. Sources: BIOBUZZ manual TU11 Table 10-2 p91 for 3 and 5, and Asaph's rule that 8 successful launches tip a HIVE worth 20 points, so 20 / 8 = 2.5 points per launch. HIVE TIPs are not recorded separately, so this proportion is used.
 - Too close to call when the two totals differ by less than 10% of the combined total. This 10% is my choice, not from the manual, and is one constant (TOO_CLOSE_SHARE) to change.
 - Left out of the estimate: FLOWER and GARDEN points, defence, penalties, how the alliances affect each other. It is a rough guide. The page says so, and notes teams with no data or one match.
+
+## D43. Coach page: winner highlight and no repeated team name (Asaph, 2026-12-03)
+
+- The team name under the picker is removed. The picker already shows number and name.
+- In each row, the alliance that is ahead gets solid alliance-colour cells (red or blue) with white bold numbers in every quadrant on that side. Option A of the two offered. The per-period mini bar was not built.
+- The comparison is alliance against alliance, not team against team. Counts and rates are added across the side's picked teams that have data. Accuracy is pooled (all successful over all launches). Lower is better for failed launches, failed because of defence and fouls (fouls compared per match). Equal values, and rows with no clear better (FLOWER intake, played defence), get no highlight. Nothing is highlighted unless both sides have a team with data.

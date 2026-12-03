@@ -377,3 +377,13 @@ Not tested: the real Sheet (needs the new Code.gs pasted and a new version deplo
 | No console errors. Type check and build pass | Pass |
 
 Not tested: both sides with two teams each on screen, the real Sheet, a phone.
+
+## Winner highlight (2026-12-03, made-up data, 1280x900)
+
+| Check | Result |
+| --- | --- |
+| Team name no longer shown twice | Pass |
+| Four teams: the better side's cells fill red or blue in Auto and Teleop rows (accuracy, launches, left the wall, parked) | Pass |
+| Type check and build | Pass |
+
+Not tested: lower-is-better rows in the browser (failed launches and fouls under Show more), one-sided picks, real Sheet.
