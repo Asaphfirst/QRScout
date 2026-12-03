@@ -113,6 +113,11 @@ function doPost(e) {
     return reply_(readPitPicture_(body.team, body.which, body.n));
   }
 
+  // The coach page's Defence tab asking for one team's defence matches (read only).
+  if (body.action === 'defenceView') {
+    return reply_(readDefence_(body.team));
+  }
+
   // The coach page asking for the totals of every team (read only).
   if (body.action === 'stats') {
     return reply_(readStats_());
@@ -434,6 +439,120 @@ function readStats_() {
     result.pitScouted = [];
   }
   return result;
+}
+
+// The coach page's Defence tab: for one team, every match where a scout ticked Played Defence,
+// the robots on the other alliance in that match, what each scored there and what each
+// scores on average in its other matches. The form does not say who was defended, so every
+// opponent is listed. rows: the data rows of Raw. Replaced rows are left out. No names are sent.
+function defenceReport_(rows, team) {
+  team = Number(team);
+  if (!Number.isInteger(team) || team < 1) {
+    return { status: 'error', reason: 'bad team' };
+  }
+  var perMatch = {}; // match -> team -> record
+  var perTeam = {}; // team -> list of records
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    var m = Number(r[COL.matchNumber]);
+    var t = Number(r[COL.teamNumber]);
+    if (!Number.isInteger(m) || !Number.isInteger(t) || r[COL.status] === 'Replaced') {
+      continue;
+    }
+    if (!perMatch[m]) {
+      perMatch[m] = {};
+    }
+    if (perMatch[m][t]) {
+      continue; // two scouters for one robot: keep the first
+    }
+    var rec = {
+      match: m,
+      team: t,
+      alliance: String(r[COL.alliance]),
+      auto: Number(r[COL.autoSuccessful]) || 0,
+      tele: Number(r[COL.teleSuccessful]) || 0,
+      failedDefence: Number(r[COL.teleFailedDefence]) || 0,
+      defence: r[COL.playedDefence] === 'yes',
+    };
+    perMatch[m][t] = rec;
+    if (!perTeam[t]) {
+      perTeam[t] = [];
+    }
+    perTeam[t].push(rec);
+  }
+
+  var matches = [];
+  var sums = { auto: 0, tele: 0, failed: 0, compared: 0, opponents: 0 };
+  var own = (perTeam[team] || []).filter(function (x) {
+    return x.defence;
+  });
+  own.sort(function (a, b) {
+    return a.match - b.match;
+  });
+  own.forEach(function (mine) {
+    var opponents = [];
+    Object.keys(perMatch[mine.match]).forEach(function (k) {
+      var o = perMatch[mine.match][k];
+      if (o.team === team || o.alliance === mine.alliance) {
+        return;
+      }
+      var others = perTeam[o.team].filter(function (x) {
+        return x.match !== mine.match;
+      });
+      var item = {
+        team: o.team,
+        auto: o.auto,
+        tele: o.tele,
+        failedDefence: o.failedDefence,
+        otherMatches: others.length,
+        avgAuto: null,
+        avgTele: null,
+      };
+      sums.opponents++;
+      sums.failed += o.failedDefence;
+      if (others.length > 0) {
+        var a = 0;
+        var te = 0;
+        others.forEach(function (x) {
+          a += x.auto;
+          te += x.tele;
+        });
+        item.avgAuto = a / others.length;
+        item.avgTele = te / others.length;
+        sums.auto += o.auto - item.avgAuto;
+        sums.tele += o.tele - item.avgTele;
+        sums.compared++;
+      }
+      opponents.push(item);
+    });
+    opponents.sort(function (a, b) {
+      return a.team - b.team;
+    });
+    matches.push({ match: mine.match, alliance: mine.alliance, opponents: opponents });
+  });
+  return {
+    status: 'ok',
+    team: team,
+    matches: matches,
+    summary: {
+      opponents: sums.opponents,
+      compared: sums.compared,
+      avgAutoChange: sums.compared ? sums.auto / sums.compared : null,
+      avgTeleChange: sums.compared ? sums.tele / sums.compared : null,
+      avgFailedDefence: sums.opponents ? sums.failed / sums.opponents : null,
+    },
+  };
+}
+
+function readDefence_(team) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (!sheet || sheet.getLastRow() < 1 || sheet.getRange(1, 1).getValue() !== FIELDS[0].heading) {
+    return { status: 'error', reason: 'sheet is not set up, run setup' };
+  }
+  var width = FIELDS.length + EXTRA_HEADINGS.length;
+  var lastRow = sheet.getLastRow();
+  var rows = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, width).getValues() : [];
+  return defenceReport_(rows, team);
 }
 
 // Checks every field. Returns {error: '...'} or {row: [...]} in column order.

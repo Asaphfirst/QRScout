@@ -425,3 +425,8 @@ Not tested: the real Sheet and Drive with real pictures, a laptop screen at real
 Sheet script, node with a pretend Sheet: 64 pit checks pass (new: the stats reply carries pitScouted, lists each team with a Current pit record once, and has no scouter name). 17 match stats checks pass.
 Browser pane, coach page, pretend script and fake passcode, nothing sent to the real Sheet: with two of three teams in pitScouted, the dropdown shows those two in green with "(scouted)" and the third plain, and the line says 2 of 3. Type check and build pass.
 Not tested: the real Sheet, a long real team list.
+
+## Defence tab on the coach page (2026-12-03)
+Sheet script, node with pretend rows: 15 new defence checks pass (defence matches in order; opponents are the other alliance only; opponent averages leave out the defended match and ignore Replaced rows; an opponent with no other match has no average; summary counts and average changes worked out by hand; a team that never played defence gives an empty list; a bad team is refused; no scouter name). 64 pit checks and 17 match stats checks still pass.
+Browser pane, coach page, pretend script and fake passcode, nothing sent to the real Sheet: the Defence tab lists only the two teams with Played Defence ticked, picking team 100 shows its two matches, the opponents table with usual and this-match numbers, the change (-4), the summary (auto -1, teleop -4, 1.5 lost to defence) and a note when no opponents were scouted. Type check and build pass.
+Not tested: the real Sheet with real match data, an old script (the page shows an error asking for the new Code.gs).

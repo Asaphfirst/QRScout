@@ -32,7 +32,7 @@ const VIEW_FRESH_MS = 60 * 1000;
 const views = new Map<string, { at: number; view: PitView }>();
 const pictures = new Map<string, string>();
 
-async function ask(body: object): Promise<Record<string, unknown>> {
+export async function ask(body: object): Promise<Record<string, unknown>> {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     throw new Error('No internet.');
   }

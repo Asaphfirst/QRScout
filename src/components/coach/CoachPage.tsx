@@ -9,6 +9,7 @@ import type { CoachView } from '../../store/stats';
 import { useSenderState } from '../../store/send';
 import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
+import { DefencePage } from './DefencePage';
 import { PitPage } from './PitPage';
 import { PredictionBar } from './PredictionBar';
 import { TeamQuadrant } from './TeamQuadrant';
@@ -19,6 +20,7 @@ const VIEWS: { id: CoachView; label: string }[] = [
   { id: 'teleop', label: 'Teleop and End game' },
   { id: 'fouls', label: 'Fouls' },
   { id: 'pit', label: 'Pit scouting' },
+  { id: 'defence', label: 'Defence' },
 ];
 
 /** A time like 2026-12-05T01:02:03.000Z shown in this computer's time. */
@@ -160,6 +162,8 @@ export function CoachPage() {
       )}
       {view === 'pit' ? (
         <PitPage />
+      ) : view === 'defence' ? (
+        <DefencePage />
       ) : (
         <>
           <PredictionBar />

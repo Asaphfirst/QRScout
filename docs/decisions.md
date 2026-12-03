@@ -360,3 +360,10 @@ A fifth tab, Pit scouting, next to All, Auto, Teleop and Fouls. The coach picks 
 
 ## D53. Pit scouted teams in green on the coach Pit scouting tab (Asaph, 2026-12-03)
 In the team list of the Pit scouting tab, teams that already have a pit record are shown in green with "(scouted)" after the name, and a line under the list says how many (for example 2 of 3). The Sheet script's stats reply now carries pitScouted, a list of team numbers only (no names, no answers). The coach page already refreshes stats every minute, so the list updates itself. This needs the new Code.gs pasted and a new version deployed. With the old script nothing turns green and nothing breaks. If the pit lookup fails, the script sends an empty list.
+
+## D54. Defence tab on the coach page (Asaph, 2026-12-03)
+A sixth tab, Defence. The coach picks a team from a list of only the teams a scout ticked Played Defence for (taken from the stats already on the page, so no script change for the list). The page then shows, for each match that team played defence, the robots on the other alliance, found from the Alliance column in the same match. For each opponent: its usual successful auto and teleop launches (average of its other matches, so this match is not compared with itself), what it scored in that match, the teleop change, and the "Teleop Failed Due To Defence" count the scout recorded. A summary at the top gives the average change across all opponents and the average launches lost to defence.
+- The form only records that a robot played defence, not against whom, so both opponents are listed and nothing is guessed. The page says a drop in score is a pointer, not proof.
+- An opponent with no other scouted match has no average and shows a dash. An opponent nobody scouted in that match is not listed. Replaced rows are ignored.
+- New read-only script action defenceView, with the scouts' passcode, same as the coach stats. The scout's name is never sent. Needs the new Code.gs deployed. The pit view and stats are unchanged.
+- Chosen team is remembered on the computer.
