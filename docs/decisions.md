@@ -332,3 +332,12 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - A new optional "image" setting on any config field names a file in the public folder, so other fields can get a picture later. Only Starting position uses it now.
 - The picture is cached with the app, so it opens offline (png files are in the precache list). Download for a new phone grows by about 150 KB.
 - Config version full-6 and store version 13 (config changed). Saved matches are kept by the usual migration. The Sheet is unaffected.
+
+## D49. The form clears itself when the Sheet confirms the match (Asaph, 2026-12-03)
+
+- After Commit the match is saved on the phone first, then sent. When the Sheet answers ok, the form clears by itself and the dialog says "Form cleared for the next match". Only the scouter name stays. The match number is cleared too (Asaph chose this over counting up by one), so Commit stays locked until the match number and team are typed.
+- It clears only if the form is unchanged since Commit. A scout who has already started the next match is not wiped when a late confirmation arrives.
+- With no internet (or no answer) the form stays filled and the dialog shows NOT SENT YET. A button "Clear anyway, it is saved on this phone and will send when internet is back" lets the scout move on. This choice was Asaph's.
+- If the Sheet says it already has the match or refuses it, nothing clears by itself. The message stays and the scout decides.
+- Sending itself is unchanged: every waiting match is sent oldest first when internet returns, when the app comes to the front, and every 30 seconds. Matches already marked sent are never sent again.
+- Config version full-7, store version 14. The number field can now have a blank default ("").

@@ -8,17 +8,13 @@ import {
   recordFileName,
   saveRecord,
   SavedRecord,
+  useRecordsState,
 } from '../../store/records';
 import { runQueue } from '../../store/send';
-import { useQRScoutState } from '../../store/store';
+import { resetFields, useQRScoutState } from '../../store/store';
 import { SendStatusLine } from '../SendStatusLine';
 import { Button } from '../ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogTitle,
-} from '../ui/dialog';
+import { Dialog, DialogContent, DialogFooter, DialogTitle } from '../ui/dialog';
 import { PreviewText } from './PreviewText';
 
 export interface QRModalProps {
@@ -115,7 +111,11 @@ export function QrPicture({
           style={{ display: 'none' }}
         />
         {dataUrl && (
-          <img src={dataUrl} alt={`QR code, ${caption}`} className="w-64 h-auto" />
+          <img
+            src={dataUrl}
+            alt={`QR code, ${caption}`}
+            className="w-64 h-auto"
+          />
         )}
       </div>
       <Button variant="secondary" onClick={saveToPhotos}>
@@ -136,6 +136,36 @@ export function QRModal(props: QRModalProps) {
   const [mode, setMode] = useState<Mode>('saved');
   const [record, setRecord] = useState<SavedRecord | null>(null);
 
+  // The form clears by itself once the Sheet confirms the match, but only if
+  // it has not been touched since Commit (so the next match is never wiped).
+  // formAtCommit is the form as it was at Commit. watchId is the match we are
+  // waiting to hear back about. cleared says the form was cleared.
+  const [watchId, setWatchId] = useState<string | null>(null);
+  const [cleared, setCleared] = useState(false);
+  const formAtCommit = useRef('');
+  const watchedStatus = useRecordsState(
+    state => state.records.find(r => r.recordId === watchId)?.status,
+  );
+  useEffect(() => {
+    if (!watchId) return;
+    if (watchedStatus === 'sent') {
+      if (JSON.stringify(fieldValues) === formAtCommit.current) {
+        resetFields();
+        setCleared(true);
+      }
+      setWatchId(null);
+    } else if (watchedStatus === 'ignored' || watchedStatus === 'rejected') {
+      // The Sheet said no. Keep the form and the message so the scout decides.
+      setWatchId(null);
+    }
+  }, [watchId, watchedStatus, fieldValues]);
+
+  function clearAnyway() {
+    resetFields();
+    setCleared(true);
+    setWatchId(null);
+  }
+
   // Commit saves the record on the phone straight away, before the QR shows.
   // If the same match, team and scouter is already saved, it asks first.
   function onCommit() {
@@ -152,6 +182,9 @@ export function QRModal(props: QRModalProps) {
   function save(candidate: SavedRecord) {
     const ok = saveRecord(candidate);
     setRecord(candidate);
+    setCleared(false);
+    formAtCommit.current = JSON.stringify(fieldValues);
+    setWatchId(ok ? candidate.recordId : null);
     setMode(ok ? 'saved' : 'failed');
     // Saved first, then sent in the background. If there is no internet the
     // record just waits and the sender tries again later.
@@ -186,7 +219,9 @@ export function QRModal(props: QRModalProps) {
                 you are fixing a mistake, replace the earlier record. If you
                 pressed Commit by accident, go back.
               </p>
-              <Button onClick={replaceEarlier}>Replace the earlier record</Button>
+              <Button onClick={replaceEarlier}>
+                Replace the earlier record
+              </Button>
               <Button variant="ghost" onClick={() => setOpen(false)}>
                 Do not save, go back
               </Button>
@@ -207,6 +242,25 @@ export function QRModal(props: QRModalProps) {
                 </p>
               )}
               <SendStatusLine recordId={record.recordId} />
+              {cleared ? (
+                <p className="w-full rounded-md bg-secondary p-2 text-center font-bold text-secondary-foreground">
+                  Form cleared for the next match.
+                </p>
+              ) : (
+                mode === 'saved' &&
+                watchedStatus === 'waiting' && (
+                  <div className="flex w-full flex-col gap-2">
+                    <p className="w-full rounded-md bg-amber-400 p-2 text-center text-lg font-bold text-black">
+                      NOT SENT YET. The form stays filled until the Sheet
+                      confirms.
+                    </p>
+                    <Button variant="outline" onClick={clearAnyway}>
+                      Clear anyway, it is saved on this phone and will send when
+                      internet is back
+                    </Button>
+                  </div>
+                )
+              )}
               <QrPicture
                 text={record.qrText}
                 caption={recordCaption(record)}

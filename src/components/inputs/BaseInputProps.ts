@@ -60,7 +60,10 @@ export const numberInputSchema = inputBaseSchema.extend({
   type: z.literal('number'),
   min: z.number().optional().describe('The minimum value'),
   max: z.number().optional().describe('The maximum value'),
-  defaultValue: z.number().default(0).describe('The default value'),
+  defaultValue: z
+    .union([z.number(), z.literal('')])
+    .default(0)
+    .describe('The default value. Use an empty text for a blank field.'),
 });
 
 export const selectInputSchema = inputBaseSchema.extend({

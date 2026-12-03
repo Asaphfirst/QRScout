@@ -9,13 +9,13 @@
       "fields": [
         {
           "title": "Match Number",
-          "description": "The qualification match number. Goes up by one after each commit.",
+          "description": "The qualification match number. It clears after each match, so type it.",
           "type": "number",
           "required": true,
           "code": "matchNumber",
-          "formResetBehavior": "increment",
+          "formResetBehavior": "reset",
           "min": 1,
-          "defaultValue": 1
+          "defaultValue": ""
         },
         {
           "title": "Team Number",

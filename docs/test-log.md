@@ -397,3 +397,17 @@ Not tested: lower-is-better rows in the browser (failed launches and fouls under
 | Type check and build | Pass |
 
 Not tested: a real phone, airplane mode with the picture, the other fields still showing text only (not opened).
+
+## Clear the form after the Sheet confirms (2026-12-03, browser pane at phone size, fake network, fake passcode, nothing sent to the real Sheet)
+
+| Check | Result |
+| --- | --- |
+| No internet: Commit saves, dialog says NOT SENT YET, form stays filled | Pass |
+| Clear anyway: match and team blank, scouter name kept, Commit locked | Pass |
+| Three matches committed with no internet (1, 2, 3) all stay waiting | Pass |
+| Internet back (online event): all three sent oldest first (1, 2, 3), none twice, form cleared by itself | Pass |
+| Commit with internet: Sent, form cleared by itself | Pass |
+| Commit with no internet, close dialog, start typing next match, internet returns: record is sent, form NOT wiped | Pass |
+| Type check and build | Pass |
+
+Not tested: a real phone, the real Sheet, a real airplane mode, a wrong passcode on a phone, the Sheet saying ignored or rejected (not run in this test).
