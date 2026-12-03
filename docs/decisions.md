@@ -261,3 +261,8 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Intake from FLOWER now depends on the alliance. Red shows Left and Top. Blue shows Bottom and Right. Nothing shows until an alliance is chosen. A hidden option is reset to off, so a tick cannot stay behind when the alliance changes. New config property: showWhenAlliance.
 - New column: Auto Intake Top, after Auto Intake Left. Config version full-3 and store version 9. The Sheet needs the new Code.gs and `setup` run again, with no data rows in Raw (Asaph cleared them).
 - Picture and file names: the QR picture file name replaces odd characters in a name with an underscore.
+
+## D38. Red starting positions corrected (Asaph, 2026-12-03)
+
+- Red now offers Top left, Top, Bottom left, Bottom. Bottom right was removed for Red. Blue is unchanged: Top, Top right, Bottom, Bottom right. This follows the latest message from Asaph and replaces the Red list in D35 and the earlier Red list in D34 (which had Bottom right).
+- Stored values did not change, and the Sheet script already accepts every choice, so the Sheet needs no change. Store version is now 10 so phones pick up the new list.
