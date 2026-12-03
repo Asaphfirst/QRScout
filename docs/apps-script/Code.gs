@@ -430,7 +430,13 @@ function pitRequest_(body) {
     return reply_({ status: 'error', reason: 'wrong passcode' });
   }
   if (body.action === 'pitTeams') {
-    return reply_(readTeams_());
+    var teamsReply = readTeams_();
+    if (teamsReply.status === 'ok') {
+      // Which teams already have a current pit record, from any phone. The pit app
+      // shows them in green. Only team numbers are sent, nothing else.
+      teamsReply.scouted = pitScoutedTeams_();
+    }
+    return reply_(teamsReply);
   }
   var lock = LockService.getScriptLock();
   try {
@@ -468,6 +474,26 @@ function pitSheet_() {
     return { error: 'the ' + PIT_SHEET_NAME + ' tab has other headings in row 1' };
   }
   return { sheet: sheet };
+}
+
+// Team numbers that have a Current row in the Pit Scouting tab. Read only.
+function pitScoutedTeams_() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PIT_SHEET_NAME);
+  if (!sheet || sheet.getLastRow() < 2) {
+    return [];
+  }
+  var width = PIT_FIELDS.length + PIT_EXTRA_HEADINGS.length;
+  var data = sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues();
+  var seen = {};
+  var out = [];
+  data.forEach(function (d) {
+    var n = Number(d[PCOL.teamNumber]);
+    if (d[PCOL.status] === 'Current' && Number.isInteger(n) && !seen[n]) {
+      seen[n] = true;
+      out.push(n);
+    }
+  });
+  return out;
 }
 
 function savePitRecord_(record) {
