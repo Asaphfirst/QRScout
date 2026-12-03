@@ -1,0 +1,260 @@
+import { createStore } from './createStore';
+import { clearPasscode, getPasscode, SCRIPT_URL, useSenderState } from './send';
+
+/**
+ * Stats for the coach page.
+ *
+ * The Sheet's script works out totals and the best single match for every team
+ * (action 'stats') and this file asks for them, using the same address and
+ * passcode as sending matches. The last good copy is kept in this browser, so
+ * the page still shows numbers (marked with their age) if the internet drops.
+ * A failed refresh never throws the copy away. No scouter names are sent.
+ */
+
+export const NUMBER_KEYS = [
+  'autoSuccessful',
+  'autoFailed',
+  'teleSuccessful',
+  'teleFailed',
+  'teleFailedDefence',
+  'foulOverPossession',
+  'foulPinning',
+  'foulOther',
+] as const;
+
+export const TICK_KEYS = [
+  'autoLeave',
+  'autoPark',
+  'autoIntakeLeft',
+  'autoIntakeTop',
+  'autoIntakeBottom',
+  'autoIntakeRight',
+  'playedDefence',
+  'endPark',
+] as const;
+
+export type NumberKey = (typeof NUMBER_KEYS)[number];
+export type TickKey = (typeof TICK_KEYS)[number];
+
+export interface TeamStats {
+  /** How many matches of this team are in the data (replaced rows left out). */
+  matches: number;
+  numbers: Record<NumberKey, { sum: number; max: number }>;
+  /** How many matches the tick was on. */
+  ticks: Record<TickKey, number>;
+  /** The latest few comments, oldest first. */
+  comments: { match: number; text: string }[];
+}
+
+export interface StatsData {
+  rows: number;
+  highestMatch: number;
+  /** The most recently received record. Null when the Sheet has no records. */
+  latest: {
+    match: number;
+    team: number;
+    receivedAt: string;
+    scoutedAt: string;
+  } | null;
+  /** Keyed by team number as text. */
+  teams: Record<string, TeamStats>;
+  /** The Sheet's own clock when it answered. */
+  generatedAt: string;
+}
+
+interface StatsState {
+  data: StatsData | null;
+  /** When this copy was fetched, in this computer's time (ISO). */
+  loadedAt: string;
+  /** Why the last refresh did not work. Empty when fine. */
+  message: string;
+  loading: boolean;
+}
+
+export const useStatsState = createStore<StatsState>(
+  { data: null, loadedAt: '', message: '', loading: false },
+  'qrScout.stats',
+  { version: 1 },
+);
+
+/** What the coach has picked, kept so a reload keeps the same four teams. */
+export type CoachView = 'all' | 'auto' | 'teleop' | 'fouls';
+
+interface CoachState {
+  picks: [string, string, string, string];
+  view: CoachView;
+}
+
+export const useCoachState = createStore<CoachState>(
+  { picks: ['', '', '', ''], view: 'all' },
+  'qrScout.coach',
+  { version: 1 },
+);
+
+const REQUEST_TIMEOUT_MS = 20000;
+const REFRESH_EVERY_MS = 60 * 1000;
+const NEED_PASSCODE_MESSAGE =
+  'Enter the scouting passcode to load the team stats.';
+
+function isNumber(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v);
+}
+
+/** Checks the Sheet's answer. Returns null if it is not usable. */
+export function parseStats(reply: unknown): StatsData | null {
+  if (!reply || typeof reply !== 'object') return null;
+  const r = reply as Record<string, unknown>;
+  if (
+    !isNumber(r.rows) ||
+    !isNumber(r.highestMatch) ||
+    !r.teams ||
+    typeof r.teams !== 'object'
+  ) {
+    return null;
+  }
+  const teams: Record<string, TeamStats> = {};
+  for (const [team, raw] of Object.entries(r.teams as object)) {
+    const t = raw as Partial<TeamStats> | null;
+    if (!t || !isNumber(t.matches) || !t.numbers || !t.ticks) return null;
+    const numbers = {} as TeamStats['numbers'];
+    for (const k of NUMBER_KEYS) {
+      const n = (t.numbers as Record<string, { sum?: unknown; max?: unknown }>)[
+        k
+      ];
+      if (!n || !isNumber(n.sum) || !isNumber(n.max)) return null;
+      numbers[k] = { sum: n.sum, max: n.max };
+    }
+    const ticks = {} as TeamStats['ticks'];
+    for (const k of TICK_KEYS) {
+      const n = (t.ticks as Record<string, unknown>)[k];
+      if (!isNumber(n)) return null;
+      ticks[k] = n;
+    }
+    const comments = Array.isArray(t.comments)
+      ? t.comments
+          .filter(
+            c =>
+              c &&
+              isNumber((c as { match: unknown }).match) &&
+              typeof (c as { text: unknown }).text === 'string',
+          )
+          .map(c => ({ match: c.match, text: c.text }))
+      : [];
+    teams[team] = { matches: t.matches, numbers, ticks, comments };
+  }
+  const latestRaw = r.latest as Record<string, unknown> | null | undefined;
+  const latest =
+    latestRaw &&
+    isNumber(latestRaw.match) &&
+    isNumber(latestRaw.team) &&
+    typeof latestRaw.receivedAt === 'string'
+      ? {
+          match: latestRaw.match,
+          team: latestRaw.team,
+          receivedAt: latestRaw.receivedAt,
+          scoutedAt:
+            typeof latestRaw.scoutedAt === 'string' ? latestRaw.scoutedAt : '',
+        }
+      : null;
+  return {
+    rows: r.rows,
+    highestMatch: r.highestMatch,
+    latest,
+    teams,
+    generatedAt: typeof r.generatedAt === 'string' ? r.generatedAt : '',
+  };
+}
+
+function setMessage(message: string) {
+  if (useStatsState.getState().message !== message) {
+    useStatsState.setState({ message });
+  }
+}
+
+/** Asks the Sheet for the stats. Safe to call at any time. */
+export async function refreshStats(): Promise<void> {
+  if (useStatsState.getState().loading) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    setMessage('No internet. Showing the last numbers that were loaded.');
+    return;
+  }
+  const passcode = getPasscode();
+  if (!passcode) {
+    useSenderState.setState({
+      needPasscode: true,
+      passcodeMessage: NEED_PASSCODE_MESSAGE,
+    });
+    return;
+  }
+  useStatsState.setState({ loading: true });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ passcode, action: 'stats' }),
+      signal: controller.signal,
+      redirect: 'follow',
+    });
+    if (!response.ok) {
+      setMessage(`The Sheet answered ${response.status}`);
+      return;
+    }
+    const reply = (await response.json()) as {
+      status?: string;
+      reason?: string;
+    };
+    if (reply.status === 'error' && reply.reason === 'wrong passcode') {
+      clearPasscode();
+      useSenderState.setState({
+        needPasscode: true,
+        passcodeMessage: 'That passcode was not accepted. Please try again.',
+      });
+      return;
+    }
+    if (reply.status === 'error' && reply.reason === 'no record') {
+      // An older copy of the script treats every request as a match record.
+      setMessage(
+        'The Sheet script does not have the stats feature yet. Paste the new Code.gs into Apps Script and deploy a new version.',
+      );
+      return;
+    }
+    const data = reply.status === 'ok' ? parseStats(reply) : null;
+    if (!data) {
+      setMessage(
+        reply.status === 'error' && reply.reason
+          ? `The Sheet could not give the stats: ${reply.reason}`
+          : 'The Sheet did not give usable stats',
+      );
+      return;
+    }
+    useStatsState.setState({
+      data,
+      loadedAt: new Date().toISOString(),
+      message: '',
+    });
+  } catch {
+    setMessage('Could not reach the Sheet. Showing the last numbers loaded.');
+  } finally {
+    clearTimeout(timer);
+    useStatsState.setState({ loading: false });
+  }
+}
+
+let started = false;
+
+/** Loads the stats now, when back online, when the tab is shown, and every minute. Call once. */
+export function startStats() {
+  if (started) return;
+  started = true;
+  // The flag is saved with the rest. If the page was closed during a refresh it
+  // would stay on and block every later refresh, so clear it at the start.
+  useStatsState.setState({ loading: false });
+  void refreshStats();
+  window.addEventListener('online', () => void refreshStats());
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void refreshStats();
+  });
+  window.setInterval(() => void refreshStats(), REFRESH_EVERY_MS);
+}

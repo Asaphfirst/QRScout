@@ -280,3 +280,14 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Field codes and Sheet columns renamed: autoSuccessful, autoFailed, teleSuccessful, teleFailed, teleFailedDefence (headings "Auto Successful Launches", "Auto Failed Launches", "Teleop Successful Launches", "Teleop Failed Launches", "Teleop Failed Due To Defence").
 - Config version full-5, store version 12. The Sheet needs the new Code.gs, a redeploy and `setup`. Raw must be empty first, because the old columns meant something different. Asaph said Raw is clean.
 - Wording of a successful launch for the scouts: one that was successful. The (i) help text says to tap once for each launch. Asaph was asked whether successful means "went into the scoring area" and has not given a definition yet.
+
+## D41. Coach page (Asaph, 2026-12-03). Replaces the Sheet-tab idea in Milestone 8
+
+- A web page inside the same app, at https://asaphfirst.github.io/QRScout/#coach. The scouting form is the page without #coach. No extra hosting, and the service worker is unchanged. The page holds no data. It asks the Sheet's script (action 'stats') for totals, using the scouts' passcode.
+- Asaph's choices: same passcode as the scouts (so any scout with the passcode could open the page and read the stats and comments), laptop first, accuracy shown both ways, average and best for every number.
+- Layout: four quadrants, each with a team list in the middle until a team is chosen. Tabs: All, Auto, Teleop and End game, Fouls. The chosen teams and the tab are remembered in this browser.
+- Numbers: the script sends totals, best single match, how many matches a tick was on, and the last 3 comments per team. The page works out averages (total divided by matches scouted). Accuracy is worked out from totals: Successful divided by Successful plus Failed. In Teleop it is shown with defence failures left out and counted. There is no "best accuracy", because one lucky launch would read 100%. For fouls the best-match number is labelled "most".
+- Rows marked Replaced are left out. Scouter names are never sent. Comments are sent without names, but a scout may have typed a name in a comment.
+- Freshness (Asaph's request): the page shows the latest record in the Sheet (match, team, the time the Sheet received it), the highest match with data, how many records there are, and when this computer last loaded the numbers. It turns amber when the copy is 3 minutes old or a refresh failed. The last numbers stay on screen with no internet. The page refreshes every minute and has a Refresh now button.
+- The latest record is the last row of Raw, because rows are only ever added at the bottom. The received time is the Sheet's own clock in Sydney time.
+- Asked for but not built yet: choosing a match number to fill the four teams (needs the match schedule, Milestone 6).

@@ -347,3 +347,20 @@ Not tested: a real phone.
 | Auto 2 successful and 1 failed, Teleop 3 successful, 1 failed, 4 failed because of defence | Pass. No message, Commit enabled, saved with the new field names and config full-5, 28 QR cells |
 
 Not tested: sending to the Sheet with the new columns (needs the new Code.gs, redeploy and setup), a real phone.
+
+## Coach page (local test with made-up data, 2026-12-03)
+
+The Sheet script's new action was tested with made-up rows on my computer (17 checks, all passed): replaced rows left out, totals and best match, tick counts, last 3 comments, latest record, highest match, a date cell turned into text, a bad row skipped, no scouter field in the output, empty Sheet. The page was tested in a browser with made-up numbers, with no network and no real passcode.
+
+| Check | Result |
+| --- | --- |
+| Opening #coach shows the coach page, no #coach shows the scouting form | Pass |
+| Latest data line (match, team, received time, highest match, record count, loaded time) | Pass |
+| Four quadrants, team list in the middle until a team is chosen | Pass |
+| Picking a team shows its numbers. 6 successful and 2 failed in Auto gives 75%. 15 and 4 in Teleop gives 79% (defence left out) and 68% with 3 defence failures counted (2 matches case) | Pass |
+| Tabs All, Auto, Teleop and End game, Fouls swap the view for every quadrant | Pass |
+| Chosen teams and the tab remembered after a reload | Pass |
+| Numbers kept after a reload with no passcode and no network | Pass |
+| Copy loaded 12 minutes ago | Pass. Amber, shows "12 minutes ago" |
+
+Not tested: the real Sheet (needs the new Code.gs pasted and a new version deployed), the team names list loading with real data, a real laptop screen, what a very large Raw tab does to speed.

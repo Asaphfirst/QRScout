@@ -100,6 +100,11 @@ function doPost(e) {
     return reply_(readTeams_());
   }
 
+  // The coach page asking for the totals of every team (read only).
+  if (body.action === 'stats') {
+    return reply_(readStats_());
+  }
+
   var checked = validate_(body.record);
   if (checked.error) {
     return reply_({ status: 'error', reason: checked.error });
@@ -191,6 +196,113 @@ function readTeams_() {
     return a.number - b.number;
   });
   return { status: 'ok', teams: teams };
+}
+
+// ---- Coach page: totals per team (read only) ----------------------------------
+// Numbers worked out here are totals and the best single match. The coach page
+// divides by the number of matches to show averages. Scouter names are never sent.
+var STAT_NUMBERS = [
+  'autoSuccessful',
+  'autoFailed',
+  'teleSuccessful',
+  'teleFailed',
+  'teleFailedDefence',
+  'foulOverPossession',
+  'foulPinning',
+  'foulOther',
+];
+var STAT_TICKS = [
+  'autoLeave',
+  'autoPark',
+  'autoIntakeLeft',
+  'autoIntakeTop',
+  'autoIntakeBottom',
+  'autoIntakeRight',
+  'playedDefence',
+  'endPark',
+];
+var COMMENTS_PER_TEAM = 3;
+
+// Cells holding a date come back as Date objects, so turn either kind into text.
+function timeText_(v) {
+  if (v instanceof Date) {
+    return Utilities.formatDate(v, TIME_ZONE, 'yyyy-MM-dd HH:mm:ss');
+  }
+  return String(v === undefined || v === null ? '' : v);
+}
+
+// rows: the data rows of Raw (no heading row), oldest first. Rows are only ever
+// added at the bottom, so the last row is the most recently received. A row marked
+// Replaced (an old version that a correction replaced) is left out of the totals.
+function aggregateStats_(rows) {
+  var teams = {};
+  var highestMatch = 0;
+  var latest = null;
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    var match = Number(r[COL.matchNumber]);
+    var team = Number(r[COL.teamNumber]);
+    if (!Number.isInteger(match) || !Number.isInteger(team)) {
+      continue;
+    }
+    latest = {
+      match: match,
+      team: team,
+      receivedAt: timeText_(r[COL.receivedAt]),
+      scoutedAt: String(r[COL.scoutedAt]),
+    };
+    if (r[COL.status] === 'Replaced') {
+      continue;
+    }
+    if (match > highestMatch) {
+      highestMatch = match;
+    }
+    var t = teams[team];
+    if (!t) {
+      t = teams[team] = { matches: 0, numbers: {}, ticks: {}, comments: [] };
+      STAT_NUMBERS.forEach(function (k) {
+        t.numbers[k] = { sum: 0, max: 0 };
+      });
+      STAT_TICKS.forEach(function (k) {
+        t.ticks[k] = 0;
+      });
+    }
+    t.matches++;
+    STAT_NUMBERS.forEach(function (k) {
+      var n = Number(r[COL[k]]) || 0;
+      t.numbers[k].sum += n;
+      if (n > t.numbers[k].max) {
+        t.numbers[k].max = n;
+      }
+    });
+    STAT_TICKS.forEach(function (k) {
+      if (r[COL[k]] === 'yes') {
+        t.ticks[k]++;
+      }
+    });
+    var text = String(r[COL.comment] === undefined || r[COL.comment] === null ? '' : r[COL.comment]).trim();
+    if (text) {
+      t.comments.push({ match: match, text: text });
+      if (t.comments.length > COMMENTS_PER_TEAM) {
+        t.comments.shift();
+      }
+    }
+  }
+  return { rows: rows.length, highestMatch: highestMatch, latest: latest, teams: teams };
+}
+
+function readStats_() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (!sheet || sheet.getLastRow() < 1 || sheet.getRange(1, 1).getValue() !== FIELDS[0].heading) {
+    return { status: 'error', reason: 'sheet is not set up, run setup' };
+  }
+  var width = FIELDS.length + EXTRA_HEADINGS.length;
+  var lastRow = sheet.getLastRow();
+  var rows = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, width).getValues() : [];
+  var result = aggregateStats_(rows);
+  result.status = 'ok';
+  result.generatedAt = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss');
+  return result;
 }
 
 // Checks every field. Returns {error: '...'} or {row: [...]} in column order.
