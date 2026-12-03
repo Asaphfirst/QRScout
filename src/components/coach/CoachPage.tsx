@@ -9,6 +9,7 @@ import type { CoachView } from '../../store/stats';
 import { useSenderState } from '../../store/send';
 import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
+import { PredictionBar } from './PredictionBar';
 import { TeamQuadrant } from './TeamQuadrant';
 
 const VIEWS: { id: CoachView; label: string }[] = [
@@ -155,6 +156,8 @@ export function CoachPage() {
           passcode box at the top of the page.
         </p>
       )}
+      <PredictionBar />
+      {/* Reading order: top left, top right, bottom left, bottom right. Left is red, right is blue. */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {[0, 1, 2, 3].map(i => (
           <TeamQuadrant key={i} index={i} />

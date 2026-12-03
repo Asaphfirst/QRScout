@@ -30,7 +30,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
 - [ ] Milestone 5: Google Sheet pipeline (Apps Script, shared secret, lock, duplicate protection)
 - [ ] Milestone 6: Match schedule (source to be chosen)
 - [ ] Milestone 7: Pit scouting (fields and photo handling to be decided)
-- [ ] Milestone 8: Coach match summary. Changed at Asaph request (D41) from a Sheet tab to a coach page at #coach. Built and tested with made-up data. Waiting for the new Code.gs to be deployed and a test on the real Sheet. Not built: pick a match number (needs Milestone 6).
+- [ ] Milestone 8: Coach match summary. Changed at Asaph request (D41) from a Sheet tab to a coach page at #coach. Built and tested with made-up data. Waiting for the new Code.gs to be deployed and a test on the real Sheet. Table layout with Show more and red against blue estimate bar added (D42), tested with made-up data. Not built: pick a match number (needs Milestone 6).
 - [ ] Milestone 9: Final version (dress rehearsal, run sheet, yearly update guide, tag v1.0)
 
 Later, not now: custom charts and ranking, FRC conversion for next year.

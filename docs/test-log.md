@@ -364,3 +364,16 @@ The Sheet script's new action was tested with made-up rows on my computer (17 ch
 | Copy loaded 12 minutes ago | Pass. Amber, shows "12 minutes ago" |
 
 Not tested: the real Sheet (needs the new Code.gs pasted and a new version deployed), the team names list loading with real data, a real laptop screen, what a very large Raw tab does to speed.
+
+## Coach page: compact tables and estimate bar (2026-12-03, made-up data, laptop size 1280x800, no real passcode)
+
+| Check | Result |
+| --- | --- |
+| 11 maths checks on the estimate (node script: points per team, alliance sums, close, none, red, blue, no data, one match) | Pass |
+| Bar showed red 25.5 against blue 38.3 (40% / 60%), "Blue is favoured", matching a hand calculation | Pass |
+| Show more on Auto expands all quadrants together, Show less collapses | Pass |
+| Tabs All, Auto, Teleop and End game, Fouls show the right tables | Pass |
+| Clearing the red team gives "Pick at least one team with data on each side", 3 empty quadrants with pickers | Pass |
+| No console errors. Type check and build pass | Pass |
+
+Not tested: both sides with two teams each on screen, the real Sheet, a phone.

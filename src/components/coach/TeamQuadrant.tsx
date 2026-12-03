@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useCoachState, useStatsState } from '../../store/stats';
-import type { TeamStats } from '../../store/stats';
+import type { CoachView, Expandable, TeamStats } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Button } from '../ui/button';
 import {
@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../ui/select';
+import { BLUE, RED } from './PredictionBar';
 
 /** One decimal at most, so 3 stays 3 and 2.5 stays 2.5. */
 function oneDecimal(n: number): string {
@@ -20,63 +21,127 @@ function percent(part: number, whole: number): string {
   return whole > 0 ? `${Math.round((part / whole) * 100)}%` : '-';
 }
 
-function Heading({ children }: { children: string }) {
-  return (
-    <h3 className="mt-3 rounded bg-secondary px-2 py-1 text-xs font-semibold uppercase tracking-wide text-secondary-foreground first:mt-0">
-      {children}
-    </h3>
-  );
-}
+type Totals = { sum: number; max: number };
 
-/** A number with its average and its best (or most, for fouls) in one match. */
+/** A table row with an average and a best (or most, for fouls) in one match. */
 function NumberRow({
   label,
-  stats,
-  worst,
+  total,
+  matches,
 }: {
   label: string;
-  stats: { sum: number; max: number };
-  worst?: boolean;
+  total: Totals;
+  matches: number;
 }) {
   return (
-    <div className="grid grid-cols-[1fr_4rem_4rem] items-baseline gap-2 border-b border-border/60 px-2 py-1 text-sm last:border-0">
-      <span>{label}</span>
-      <span className="text-right tabular-nums">
-        <span className="text-xs text-muted-foreground">avg </span>
-        <strong>{oneDecimal(stats.sum)}</strong>
-      </span>
-      <span className="text-right tabular-nums">
-        <span className="text-xs text-muted-foreground">
-          {worst ? 'most ' : 'best '}
-        </span>
-        <strong>{stats.max}</strong>
-      </span>
-    </div>
+    <tr className="border-b border-border/60 last:border-0">
+      <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
+        {label}
+      </th>
+      <td className="px-1 text-right text-sm tabular-nums">
+        <strong>{oneDecimal(total.sum / matches)}</strong>
+      </td>
+      <td className="py-1 pl-1 pr-2 text-right text-sm tabular-nums">
+        <strong>{total.max}</strong>
+      </td>
+    </tr>
   );
 }
 
+/** A table row with a single value, such as an accuracy or "2 of 3". */
 function ValueRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-2 border-b border-border/60 px-2 py-1 text-sm last:border-0">
-      <span>{label}</span>
-      <strong className="tabular-nums">{value}</strong>
-    </div>
+    <tr className="border-b border-border/60 last:border-0">
+      <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
+        {label}
+      </th>
+      <td
+        colSpan={2}
+        className="py-1 pl-1 pr-2 text-right text-sm tabular-nums"
+      >
+        <strong>{value}</strong>
+      </td>
+    </tr>
   );
 }
 
-function Rows({
+/** One category: a table with the key rows, and the rest under Show more. */
+function Category({
+  id,
+  title,
+  colour,
+  worst,
+  key_,
+  more,
+}: {
+  id: Expandable;
+  title: string;
+  colour: string;
+  /** Label the second number column "Most" (fouls) instead of "Best". */
+  worst?: boolean;
+  key_: React.ReactNode;
+  more: React.ReactNode;
+}) {
+  const open = useCoachState(s => s.expanded[id]);
+  return (
+    <table className="mt-3 w-full border-collapse first:mt-0">
+      <thead>
+        <tr style={{ backgroundColor: colour }} className="text-white">
+          <th
+            scope="col"
+            className="rounded-tl px-2 py-1 text-left text-xs font-semibold uppercase tracking-wide"
+          >
+            {title}
+          </th>
+          <th scope="col" className="px-1 text-right text-xs font-semibold">
+            Avg
+          </th>
+          <th
+            scope="col"
+            className="rounded-tr py-1 pl-1 pr-2 text-right text-xs font-semibold"
+          >
+            {worst ? 'Most' : 'Best'}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {key_}
+        {open && more}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colSpan={3} className="pt-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="h-7 w-full text-xs"
+              aria-expanded={open}
+              onClick={() =>
+                useCoachState.setState(s => ({
+                  expanded: { ...s.expanded, [id]: !s.expanded[id] },
+                }))
+              }
+            >
+              {open ? 'Show less' : 'Show more'}
+            </Button>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  );
+}
+
+function Tables({
   view,
   team,
+  colour,
 }: {
-  view: 'all' | 'auto' | 'teleop' | 'fouls';
+  view: CoachView;
   team: TeamStats;
+  colour: string;
 }) {
   const n = team.matches;
-  // Averages use the matches scouted, so each row needs the total divided by n.
-  const avg = (k: keyof TeamStats['numbers']) => ({
-    sum: team.numbers[k].sum / n,
-    max: team.numbers[k].max,
-  });
   const t = team.numbers;
   const autoS = t.autoSuccessful.sum;
   const autoF = t.autoFailed.sum;
@@ -86,89 +151,150 @@ function Rows({
   const outOf = (count: number) => `${count} of ${n}`;
 
   const auto = (
-    <>
-      <Heading>Auto</Heading>
-      <NumberRow label="Successful launches" stats={avg('autoSuccessful')} />
-      <NumberRow label="Failed launches" stats={avg('autoFailed')} />
-      <ValueRow label="Accuracy" value={percent(autoS, autoS + autoF)} />
-      <ValueRow label="Left the wall" value={outOf(team.ticks.autoLeave)} />
-      <ValueRow label="Parked" value={outOf(team.ticks.autoPark)} />
-      <ValueRow
-        label="Intake from FLOWER: Left"
-        value={outOf(team.ticks.autoIntakeLeft)}
-      />
-      <ValueRow
-        label="Intake from FLOWER: Top"
-        value={outOf(team.ticks.autoIntakeTop)}
-      />
-      <ValueRow
-        label="Intake from FLOWER: Bottom"
-        value={outOf(team.ticks.autoIntakeBottom)}
-      />
-      <ValueRow
-        label="Intake from FLOWER: Right"
-        value={outOf(team.ticks.autoIntakeRight)}
-      />
-    </>
+    <Category
+      id="auto"
+      title="Auto"
+      colour={colour}
+      key_={
+        <>
+          <NumberRow
+            label="Successful launches"
+            total={t.autoSuccessful}
+            matches={n}
+          />
+          <ValueRow label="Accuracy" value={percent(autoS, autoS + autoF)} />
+          <ValueRow label="Left the wall" value={outOf(team.ticks.autoLeave)} />
+        </>
+      }
+      more={
+        <>
+          <NumberRow label="Failed launches" total={t.autoFailed} matches={n} />
+          <ValueRow label="Parked" value={outOf(team.ticks.autoPark)} />
+          <ValueRow
+            label="Intake from FLOWER: Left"
+            value={outOf(team.ticks.autoIntakeLeft)}
+          />
+          <ValueRow
+            label="Intake from FLOWER: Top"
+            value={outOf(team.ticks.autoIntakeTop)}
+          />
+          <ValueRow
+            label="Intake from FLOWER: Bottom"
+            value={outOf(team.ticks.autoIntakeBottom)}
+          />
+          <ValueRow
+            label="Intake from FLOWER: Right"
+            value={outOf(team.ticks.autoIntakeRight)}
+          />
+        </>
+      }
+    />
   );
+
   const teleop = (
-    <>
-      <Heading>Teleop and End game</Heading>
-      <NumberRow label="Successful launches" stats={avg('teleSuccessful')} />
-      <NumberRow label="Failed launches" stats={avg('teleFailed')} />
-      <NumberRow
-        label="Failed because of defence"
-        stats={avg('teleFailedDefence')}
-      />
-      <ValueRow
-        label="Accuracy (defence failures left out)"
-        value={percent(teleS, teleS + teleF)}
-      />
-      <ValueRow
-        label="Accuracy (defence failures counted)"
-        value={percent(teleS, teleS + teleF + teleD)}
-      />
-      <ValueRow
-        label="Played defence"
-        value={outOf(team.ticks.playedDefence)}
-      />
-      <ValueRow label="Parked at the end" value={outOf(team.ticks.endPark)} />
-    </>
+    <Category
+      id="teleop"
+      title="Teleop and End game"
+      colour={colour}
+      key_={
+        <>
+          <NumberRow
+            label="Successful launches"
+            total={t.teleSuccessful}
+            matches={n}
+          />
+          <ValueRow
+            label="Accuracy (defence failures left out)"
+            value={percent(teleS, teleS + teleF)}
+          />
+          <ValueRow
+            label="Parked at the end"
+            value={outOf(team.ticks.endPark)}
+          />
+        </>
+      }
+      more={
+        <>
+          <NumberRow label="Failed launches" total={t.teleFailed} matches={n} />
+          <NumberRow
+            label="Failed because of defence"
+            total={t.teleFailedDefence}
+            matches={n}
+          />
+          <ValueRow
+            label="Accuracy (defence failures counted)"
+            value={percent(teleS, teleS + teleF + teleD)}
+          />
+          <ValueRow
+            label="Played defence"
+            value={outOf(team.ticks.playedDefence)}
+          />
+        </>
+      }
+    />
   );
+
   const fouls = (
-    <>
-      <Heading>Fouls</Heading>
-      <NumberRow
-        label="Over-possession"
-        stats={avg('foulOverPossession')}
-        worst
-      />
-      <NumberRow label="Pinning" stats={avg('foulPinning')} worst />
-      <NumberRow label="Other major" stats={avg('foulOther')} worst />
-      <ValueRow
-        label="Fouls in total"
-        value={String(
-          t.foulOverPossession.sum + t.foulPinning.sum + t.foulOther.sum,
-        )}
-      />
-    </>
+    <Category
+      id="fouls"
+      title="Fouls"
+      colour={colour}
+      worst
+      key_={
+        <ValueRow
+          label="Fouls in total (all matches)"
+          value={String(
+            t.foulOverPossession.sum + t.foulPinning.sum + t.foulOther.sum,
+          )}
+        />
+      }
+      more={
+        <>
+          <NumberRow
+            label="Over-possession"
+            total={t.foulOverPossession}
+            matches={n}
+          />
+          <NumberRow label="Pinning" total={t.foulPinning} matches={n} />
+          <NumberRow label="Other major" total={t.foulOther} matches={n} />
+        </>
+      }
+    />
   );
+
+  const commentsOpen = useCoachState(s => s.expanded.comments);
   const comments = (
-    <>
-      <Heading>Latest comments</Heading>
-      {team.comments.length === 0 ? (
-        <p className="px-2 py-1 text-sm text-muted-foreground">No comments.</p>
-      ) : (
-        team.comments.map((c, i) => (
-          <p
-            key={`${c.match}-${i}`}
-            className="border-b border-border/60 px-2 py-1 text-sm last:border-0"
-          >
-            <span className="font-semibold">M{c.match}:</span> {c.text}
+    <div className="mt-3">
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="h-7 w-full text-xs"
+        aria-expanded={commentsOpen}
+        onClick={() =>
+          useCoachState.setState(s => ({
+            expanded: { ...s.expanded, comments: !s.expanded.comments },
+          }))
+        }
+      >
+        {commentsOpen ? 'Hide comments' : 'Show latest comments'}
+      </Button>
+      {commentsOpen &&
+        (team.comments.length === 0 ? (
+          <p className="px-2 py-1 text-sm text-muted-foreground">
+            No comments.
           </p>
-        ))
-      )}
-    </>
+        ) : (
+          team.comments.map((c, i) => (
+            <p
+              key={`${c.match}-${i}`}
+              className="border-b border-border/60 px-2 py-1 text-left text-sm last:border-0"
+            >
+              <span className="font-semibold">M{c.match}:</span> {c.text}
+            </p>
+          ))
+        ))}
+    </div>
   );
 
   if (view === 'auto') return auto;
@@ -185,8 +311,9 @@ function Rows({
 }
 
 /**
- * One quarter of the coach page. Before a team is picked, the team list sits in
- * the middle. After that it moves to the top and the numbers fill the rest.
+ * One quarter of the coach page. The left column (quadrants 0 and 2) is the
+ * red alliance and the right column (1 and 3) is blue. Before a team is picked,
+ * the team list sits in the middle. After that it moves to the top.
  */
 export function TeamQuadrant({ index }: { index: number }) {
   const picks = useCoachState(s => s.picks);
@@ -194,6 +321,10 @@ export function TeamQuadrant({ index }: { index: number }) {
   const team = picks[index];
   const teams = useTeamsState(s => s.teams);
   const data = useStatsState(s => s.data);
+
+  const red = index % 2 === 0;
+  const colour = red ? RED : BLUE;
+  const sideName = red ? 'Red alliance' : 'Blue alliance';
 
   // The Sheet's team list. If it has not loaded, fall back to teams with data.
   const options = useMemo(() => {
@@ -232,9 +363,13 @@ export function TeamQuadrant({ index }: { index: number }) {
   if (!team) {
     return (
       <section
-        className="flex min-h-[18rem] items-center justify-center rounded-xl border-2 border-dashed border-border p-4"
-        aria-label={`Quadrant ${index + 1}, no team chosen`}
+        className="flex min-h-[18rem] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-4"
+        style={{ borderColor: colour }}
+        aria-label={`Quadrant ${index + 1}, ${sideName}, no team chosen`}
       >
+        <p className="text-sm font-semibold" style={{ color: colour }}>
+          {sideName}
+        </p>
         <div className="w-full max-w-xs">{picker}</div>
       </section>
     );
@@ -245,9 +380,13 @@ export function TeamQuadrant({ index }: { index: number }) {
 
   return (
     <section
-      className="flex min-h-[18rem] flex-col gap-2 rounded-xl border border-border bg-card p-3"
-      aria-label={`Quadrant ${index + 1}, team ${team}`}
+      className="flex min-h-[18rem] flex-col gap-2 rounded-xl border border-border border-t-4 bg-card p-3"
+      style={{ borderTopColor: colour }}
+      aria-label={`Quadrant ${index + 1}, ${sideName}, team ${team}`}
     >
+      <p className="text-xs font-semibold uppercase" style={{ color: colour }}>
+        {sideName}
+      </p>
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">{picker}</div>
         <Button
@@ -274,7 +413,7 @@ export function TeamQuadrant({ index }: { index: number }) {
             Matches scouted: <strong>{stats.matches}</strong>
           </p>
           <div>
-            <Rows view={view} team={stats} />
+            <Tables view={view} team={stats} colour={colour} />
           </div>
         </>
       )}

@@ -80,13 +80,25 @@ export const useStatsState = createStore<StatsState>(
 /** What the coach has picked, kept so a reload keeps the same four teams. */
 export type CoachView = 'all' | 'auto' | 'teleop' | 'fouls';
 
+/** Which categories have Show more switched on. Shared by all four quadrants so their rows line up. */
+export type Expandable = 'auto' | 'teleop' | 'fouls' | 'comments';
+
 interface CoachState {
+  /**
+   * Quadrants in reading order: 0 top left, 1 top right, 2 bottom left, 3 bottom right.
+   * The left column (0 and 2) is the red alliance and the right column (1 and 3) is blue.
+   */
   picks: [string, string, string, string];
   view: CoachView;
+  expanded: Record<Expandable, boolean>;
 }
 
 export const useCoachState = createStore<CoachState>(
-  { picks: ['', '', '', ''], view: 'all' },
+  {
+    picks: ['', '', '', ''],
+    view: 'all',
+    expanded: { auto: false, teleop: false, fouls: false, comments: false },
+  },
   'qrScout.coach',
   { version: 1 },
 );

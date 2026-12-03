@@ -291,3 +291,12 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Freshness (Asaph's request): the page shows the latest record in the Sheet (match, team, the time the Sheet received it), the highest match with data, how many records there are, and when this computer last loaded the numbers. It turns amber when the copy is 3 minutes old or a refresh failed. The last numbers stay on screen with no internet. The page refreshes every minute and has a Refresh now button.
 - The latest record is the last row of Raw, because rows are only ever added at the bottom. The received time is the Sheet's own clock in Sydney time.
 - Asked for but not built yet: choosing a match number to fill the four teams (needs the match schedule, Milestone 6).
+
+## D42. Coach page: compact tables and the red against blue bar (Asaph, 2026-12-03)
+
+- Too much information at once, so each quadrant is now a compact table per category (Auto, Teleop and End game, Fouls) with columns Avg and Best (Most for fouls). Only the key rows show. A Show more button on each category reveals the rest. Show more is shared by all four quadrants so rows line up. Comments sit behind Show latest comments.
+- Key rows (Asaph approved my suggestion). Auto: successful launches, accuracy, left the wall. Teleop and End game: successful launches, accuracy (defence failures left out), parked at the end. Fouls: fouls in total. Everything else is under Show more.
+- Left column is the red alliance and right column is blue (Asaph). Quadrant order: top left red, top right blue, bottom left red, bottom right blue.
+- Estimate bar at the top: red against blue, worked out from averages only. Per team: average successful launches (Auto plus Teleop) x 2.5, plus leave rate x 3, plus auto park rate x 5, plus end park rate x 5. An alliance adds its teams. Sources: BIOBUZZ manual TU11 Table 10-2 p91 for 3 and 5, and Asaph's rule that 8 successful launches tip a HIVE worth 20 points, so 20 / 8 = 2.5 points per launch. HIVE TIPs are not recorded separately, so this proportion is used.
+- Too close to call when the two totals differ by less than 10% of the combined total. This 10% is my choice, not from the manual, and is one constant (TOO_CLOSE_SHARE) to change.
+- Left out of the estimate: FLOWER and GARDEN points, defence, penalties, how the alliances affect each other. It is a rough guide. The page says so, and notes teams with no data or one match.
