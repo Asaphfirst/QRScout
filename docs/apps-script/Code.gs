@@ -13,6 +13,7 @@
 // "Source" are added by this script and come after the QR values.
 
 var SHEET_NAME = 'Raw';
+var TEAMS_SHEET_NAME = 'List of teams';
 var TIME_ZONE = 'Australia/Sydney';
 
 var FIELDS = [
@@ -69,6 +70,11 @@ function doPost(e) {
   }
   if (!body || body.passcode !== expected) {
     return reply_({ status: 'error', reason: 'wrong passcode' });
+  }
+
+  // A phone asking for the list of teams (for the Team dropdown).
+  if (body.action === 'teams') {
+    return reply_(readTeams_());
   }
 
   var checked = validate_(body.record);
@@ -136,6 +142,32 @@ function doPost(e) {
 // Opening the address in a browser only shows that the script is running.
 function doGet() {
   return reply_({ status: 'ok', note: 'scouting script is running' });
+}
+
+// Reads the "List of teams" tab: team number in column A, team name in column B.
+// Read only. It never changes the tab. Rows with no valid number are skipped,
+// and a number that appears twice is used once (the first one).
+function readTeams_() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TEAMS_SHEET_NAME);
+  if (!sheet) {
+    return { status: 'error', reason: 'no tab called ' + TEAMS_SHEET_NAME };
+  }
+  var last = sheet.getLastRow();
+  var values = last > 0 ? sheet.getRange(1, 1, last, 2).getValues() : [];
+  var seen = {};
+  var teams = [];
+  values.forEach(function (r) {
+    var n = typeof r[0] === 'number' ? r[0] : Number(String(r[0]).trim());
+    if (!Number.isInteger(n) || n < 1 || n > 99999 || seen[n]) {
+      return;
+    }
+    seen[n] = true;
+    teams.push({ number: n, name: String(r[1] === undefined ? '' : r[1]).trim().slice(0, 60) });
+  });
+  teams.sort(function (a, b) {
+    return a.number - b.number;
+  });
+  return { status: 'ok', teams: teams };
 }
 
 // Checks every field. Returns {error: '...'} or {row: [...]} in column order.
