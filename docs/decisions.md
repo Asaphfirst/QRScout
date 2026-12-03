@@ -367,3 +367,10 @@ A sixth tab, Defence. The coach picks a team from a list of only the teams a sco
 - An opponent with no other scouted match has no average and shows a dash. An opponent nobody scouted in that match is not listed. Replaced rows are ignored.
 - New read-only script action defenceView, with the scouts' passcode, same as the coach stats. The scout's name is never sent. Needs the new Code.gs deployed. The pit view and stats are unchanged.
 - Chosen team is remembered on the computer.
+
+## D55. Ranking tab on the coach page (Asaph, 2026-12-03)
+A seventh tab, Ranking: one table with a row per team, worked out from the stats the page already has (no script change, no redeploy). Columns: matches, Overall (successful launches per match, auto and teleop together, each launch counting equally), Auto, Teleop, Best teleop match, Fouls per match (and over-possession, pinning, other), Defence (share of matches a scout ticked Played Defence), Lost to defence, Leave, End park, Accuracy and Pit scouted. Click a heading to sort, click again to reverse. It opens sorted by Overall, highest first.
+- Accuracy is a plain column only. Asaph said successful launches matter more, so nothing is ranked by it.
+- Filters: search by team number or name, minimum matches to rank (2 to begin with, can be changed), played defence only, pit scouted yes or no. Teams below the minimum are greyed and always sit under the ranked teams, with no rank number.
+- Fouls per match of 1 or more show in red.
+- Pit answers such as launcher type are not columns, because the page does not have pit answers for every team. That would need a script change.

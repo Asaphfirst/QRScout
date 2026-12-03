@@ -80,7 +80,7 @@ export const useStatsState = createStore<StatsState>(
 );
 
 /** What the coach has picked, kept so a reload keeps the same four teams. */
-export type CoachView = 'all' | 'auto' | 'teleop' | 'fouls' | 'pit' | 'defence';
+export type CoachView = 'all' | 'auto' | 'teleop' | 'fouls' | 'pit' | 'defence' | 'ranking';
 
 /** Which categories have Show more switched on. Shared by all four quadrants so their rows line up. */
 export type Expandable = 'auto' | 'teleop' | 'fouls' | 'comments';

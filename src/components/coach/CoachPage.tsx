@@ -11,6 +11,7 @@ import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
 import { DefencePage } from './DefencePage';
 import { PitPage } from './PitPage';
+import { RankingPage } from './RankingPage';
 import { PredictionBar } from './PredictionBar';
 import { TeamQuadrant } from './TeamQuadrant';
 
@@ -21,6 +22,7 @@ const VIEWS: { id: CoachView; label: string }[] = [
   { id: 'fouls', label: 'Fouls' },
   { id: 'pit', label: 'Pit scouting' },
   { id: 'defence', label: 'Defence' },
+  { id: 'ranking', label: 'Ranking' },
 ];
 
 /** A time like 2026-12-05T01:02:03.000Z shown in this computer's time. */
@@ -164,6 +166,8 @@ export function CoachPage() {
         <PitPage />
       ) : view === 'defence' ? (
         <DefencePage />
+      ) : view === 'ranking' ? (
+        <RankingPage />
       ) : (
         <>
           <PredictionBar />
