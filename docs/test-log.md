@@ -289,3 +289,13 @@ Not tested: sending to the real Sheet (needs the new Code.gs deployed and `setup
 | Old saved matches kept after store version 7 | Pass |
 
 Not tested: a real iPhone or Android phone, dark mode colours, sending the new version to the Sheet (the columns did not change since Step A).
+
+## Starting position layout (local test, 375 px wide screen, 2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| Red grid | Pass. Top left, Top / Bottom left, Bottom right |
+| Blue grid | Pass. Top, Top right / Bottom, Bottom right |
+| Bottom right in the bottom right cell for both | Pass (measured button positions) |
+
+Not tested: a real phone.

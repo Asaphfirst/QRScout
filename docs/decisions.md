@@ -238,3 +238,9 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - The form is one column, at most about 28 rem wide, on every screen, because scouts use phones. This is my choice, not Asaph's. It makes a laptop show a narrow column.
 - Config version full-2, store version 7 (saved matches kept, backup v6 written).
 - Not done yet (Step D): the Commit checks (missed more than launched), and removing the mock-up page.
+
+## D35. Starting position buttons laid out by position (Asaph request, 2026-12-03)
+
+- The four buttons fill a two by two grid in list order, so the list order is the layout. Red: Top left, Top / Bottom left, Bottom right. Blue: Top, Top right / Bottom, Bottom right. Left names sit on the left, right names on the right, bottom names at the bottom, and Bottom right is always the bottom right button.
+- This is my reading of "keep the bottom right at the bottom right". A two by two grid cannot show a true field diagram, so Top (Red) and Top (Blue) sit in the top row beside their neighbour. Asaph can correct it.
+- Stored values did not change, so the config version stays full-2. Store version raised to 8 so phones pick up the new order.
