@@ -321,3 +321,7 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - Asaph's screenshot at 1920 wide showed the All view needing a scroll to see all four teams. In the All view, each quadrant now shows Auto, Teleop and End game, and Fouls as three small tables side by side, with shorter labels (for example Launches, Missed, End park, Accuracy (no def.)), tighter rows and smaller text. "Matches scouted" moved up beside the alliance name. The page, status line, estimate bar and quadrants use less padding and the page uses the full screen width.
 - The Auto, Teleop and End game, and Fouls tabs are unchanged and keep the full wording.
 - Measured with made-up data in the browser pane: all four quadrants end about 750 pixels down the page. That fits a 1080 tall screen (Asaph's browser showed about 950 pixels of page). It does not fit a 1366 by 768 screen (about 600 pixels of page). Opening Show more adds height.
+
+## D47. Winner highlight is green (Asaph, 2026-12-03)
+
+- Cells that are ahead in a row are light green with bold dark green numbers, the same green on both sides. Everything else is plain. Replaces the red and blue tint in D45. Ahead still means the better alliance in that row (lower for failed launches and fouls), as in D43.

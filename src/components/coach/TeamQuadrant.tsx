@@ -37,7 +37,7 @@ const WinnerContext = createContext<{
   winner: (id: string) => Side | null;
 }>({ mine: 'red', winner: () => null });
 
-/** A number cell. The side that is ahead in the row gets a light tint of its alliance colour and bold coloured text. */
+/** A number cell. The side that is ahead in the row gets a light green tint and bold dark green text (the same green on both sides). */
 function Cell({
   id,
   colSpan,
@@ -58,11 +58,8 @@ function Cell({
       style={
         ahead
           ? {
-              backgroundColor:
-                mine === 'red'
-                  ? 'rgba(179, 18, 23, 0.16)'
-                  : 'rgba(0, 47, 103, 0.16)',
-              color: mine === 'red' ? RED : BLUE,
+              backgroundColor: 'rgba(22, 163, 74, 0.18)',
+              color: '#166534',
             }
           : undefined
       }
@@ -471,7 +468,10 @@ export function TeamQuadrant({ index }: { index: number }) {
 
   const picker = (
     <Select value={team} onValueChange={choose}>
-      <SelectTrigger className="h-8" aria-label={`Team for quadrant ${index + 1}`}>
+      <SelectTrigger
+        className="h-8"
+        aria-label={`Team for quadrant ${index + 1}`}
+      >
         <SelectValue placeholder="Choose a team" />
       </SelectTrigger>
       <SelectContent>
