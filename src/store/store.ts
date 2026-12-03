@@ -85,12 +85,14 @@ export const bundledTheme = initialState.formData.theme;
  * version. Without this function the library throws the saved data away
  * (zustand 4.5.7, middleware.mjs lines 498 to 515).
  *
- * Rule for this project: never wipe saved data on an update. So this keeps
- * the saved state as it is, and first writes a backup copy under
- * `qrScout.backup.v<old version>` so nothing can be lost.
+ * Rules for this project:
+ * - Never wipe saved data on an update. A backup copy of the old saved state
+ *   is written first, under `qrScout.backup.v<old version>`.
+ * - The form that ships with the app wins. A phone must not keep an old form
+ *   (finding F4), so the saved form is replaced by the bundled one.
  *
- * If a future version changes the shape of the saved data, convert it here
- * (by `fromVersion`) and keep the backup line.
+ * To change the form in a later version: change config/ftc/config.json, change
+ * CONFIG_VERSION in records.ts, and raise `version` below by one.
  */
 function migrateSavedState(
   persistedState: unknown,
@@ -104,14 +106,21 @@ function migrateSavedState(
   } catch (e) {
     console.error('Could not write a backup of the saved data', e);
   }
-  return persistedState as QRScoutState;
+  // Matches are saved at Commit (records.ts), not in the form, and each input
+  // starts again from its default when the app opens, so nothing the scout
+  // has already committed is touched by this.
+  return {
+    ...(persistedState as QRScoutState),
+    formData: initialState.formData,
+    fieldValues: initialState.fieldValues,
+  };
 }
 
 export const useQRScoutState = createStore<QRScoutState>(
   initialState,
   'qrScout',
   {
-    version: 4,
+    version: 5,
     migrate: migrateSavedState,
   },
 );
