@@ -224,3 +224,23 @@ Not tested (my browser pane cannot register a service worker): the real update f
 
 - Asaph reports the clean-up is done: test rows and the ProofTest tab removed from the Sheet, and the real passcode set by Asaph, who is keeping it private.
 - Not reported, so not recorded as done: the final test (one record from a phone with the new passcode), scouter ID approval with Pymble IT, and the Android and iPhone list.
+
+## Team list, steps A and B (2026-12-03), run by Claude in the local build
+
+Step A (Apps Script reads the "List of teams" tab): function tested with a stand-in for the Sheet. Pass: sorted by number, blank, text, zero, too-big and repeated numbers skipped, names trimmed, a missing tab gives a clear error. Not yet run for real: Asaph must paste the new Code.gs and redeploy (docs/apps-script/step-teams-steps.md).
+
+Step B (the app downloads and keeps the list), tested against a fake Sheet and a made-up passcode, nothing sent to the real Sheet:
+
+| # | Test | Result |
+|---|------|--------|
+| 1 | No passcode saved | Pass. Nothing sent, the passcode box is asked for with a message |
+| 2 | Good answer | Pass. List saved on the phone, sorted by number |
+| 3 | No internet | Pass. Copy kept, message "Could not reach the Sheet yet" |
+| 4 | Sheet answers with an empty list | Pass. Copy kept |
+| 5 | Old script (not redeployed yet) | Pass. Copy kept, message shown |
+| 6 | Tab missing in the Sheet | Pass. Copy kept, clear message |
+| 7 | Next good answer | Pass. Message cleared |
+| 8 | Wrong passcode | Pass. Passcode cleared, asks again, copy kept |
+| 9 | Reload the page | Pass. List still there (kept in the phone's storage) |
+
+Not tested: the real Sheet (needs Asaph's redeploy), a real phone, the dropdown (step C).

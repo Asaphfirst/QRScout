@@ -64,7 +64,7 @@ export function savePasscode(passcode: string) {
   void runQueue();
 }
 
-function clearPasscode() {
+export function clearPasscode() {
   try {
     localStorage.removeItem(PASSCODE_KEY);
   } catch {

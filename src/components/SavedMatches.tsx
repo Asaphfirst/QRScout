@@ -13,6 +13,7 @@ import {
   useSenderState,
 } from '../store/send';
 import { PasscodeBox } from './PasscodeBox';
+import { startTeams } from '../store/teams';
 import { QrPicture } from './QR/QRModal';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from './ui/dialog';
@@ -96,6 +97,7 @@ export function SavedMatches() {
   // Start the background sending once, when the app opens.
   useEffect(() => {
     startSender();
+    startTeams();
   }, []);
 
   const waiting = records.filter(r => r.status === 'waiting').length;

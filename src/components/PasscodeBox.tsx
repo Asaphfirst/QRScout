@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { savePasscode, useSenderState } from '../store/send';
+import { refreshTeams } from '../store/teams';
 import { Button } from './ui/button';
 
 /**
@@ -15,6 +16,7 @@ export function PasscodeBox() {
   const submit = () => {
     if (value.trim()) {
       savePasscode(value);
+      void refreshTeams();
       setValue('');
     }
   };
