@@ -74,11 +74,31 @@ export function clearPasscode() {
 
 /** The record as the Apps Script expects it (field names match its columns). */
 function toPayload(record: SavedRecord) {
+  const v = record.values;
+  const num = (code: string) => Number(v[code]);
+  const tick = (code: string) => v[code] === 'true';
   return {
-    matchNumber: Number(record.values.matchNumber),
-    teamNumber: Number(record.values.teamNumber),
-    scouter: record.values.scouter,
-    hiveTips: Number(record.values.hiveTipsTeleop),
+    matchNumber: num('matchNumber'),
+    teamNumber: num('teamNumber'),
+    scouter: v.scouter,
+    alliance: v.alliance,
+    startPos: v.startPos,
+    autoLaunched: num('autoLaunched'),
+    autoMissed: num('autoMissed'),
+    autoLeave: tick('autoLeave'),
+    autoPark: tick('autoPark'),
+    autoIntakeLeft: tick('autoIntakeLeft'),
+    autoIntakeBottom: tick('autoIntakeBottom'),
+    autoIntakeRight: tick('autoIntakeRight'),
+    teleLaunched: num('teleLaunched'),
+    teleMissed: num('teleMissed'),
+    teleMissedDefence: num('teleMissedDefence'),
+    playedDefence: tick('playedDefence'),
+    foulOverPossession: num('foulOverPossession'),
+    foulPinning: num('foulPinning'),
+    foulOther: num('foulOther'),
+    endPark: tick('endPark'),
+    comment: v.comment ?? '',
     event: record.event,
     scoutedAt: record.scoutedAt,
     appVersion: record.appVersion,

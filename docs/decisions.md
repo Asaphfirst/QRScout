@@ -221,3 +221,11 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 
 - Added to the design mock-up after a student's feedback: an optional comment box at the end, shown with a counter. The 140 character limit is my suggestion and Asaph has not confirmed it.
 - Not built in the real app yet. It belongs with the full match form (Milestone 4). A comment must be stored safely: a QR code has a size limit, and the Sheet must treat it as text, not a formula (the script already does that for text).
+
+## D33. Full match form, Step A: fields only (Asaph approved the mock-up and the plan, 2026-12-03)
+
+- The thin 4-field form is replaced by the 21 fields from the approved mock-up, using the buttons the app already had (counter, tick switch, select, text). The look of the mock-up (alliance colours, ticks, grey selections) comes in Steps B and C.
+- Starting position is a plain list of all six positions for now. Step B makes it follow the alliance. Defaults I used for open questions, not yet confirmed by Asaph: Blue's "Bottom" stays as written, no breakdown pick, Commit blocked when missed is more than launched (Step D), comment limit 140 characters.
+- Config version is now full-1 and the store version is 6. The migration keeps saved matches and writes a backup first (D28 rules unchanged).
+- A tab in a comment is turned into a space, because a tab separates the QR cells.
+- Apps Script: 21 form columns plus the existing ones (27 in all), and a new optional text type for the comment. Yes or no fields are sent as true or false and shown as yes or no in the Sheet.

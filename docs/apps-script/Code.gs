@@ -20,7 +20,29 @@ var FIELDS = [
   { key: 'matchNumber', heading: 'Match Number', type: 'int', min: 1, max: 999 },
   { key: 'teamNumber', heading: 'Team Number', type: 'int', min: 1, max: 99999 },
   { key: 'scouter', heading: 'Scouter ID', type: 'choice', choices: ['S1', 'S2', 'S3', 'S4'] },
-  { key: 'hiveTips', heading: 'HIVE TIPs in TELEOP', type: 'int', min: 0, max: 200 },
+  { key: 'alliance', heading: 'Alliance', type: 'choice', choices: ['Red', 'Blue'] },
+  {
+    key: 'startPos',
+    heading: 'Starting Position',
+    type: 'choice',
+    choices: ['Top', 'Top left', 'Bottom left', 'Bottom right', 'Top right', 'Bottom'],
+  },
+  { key: 'autoLaunched', heading: 'Auto Launched', type: 'int', min: 0, max: 200 },
+  { key: 'autoMissed', heading: 'Auto Missed', type: 'int', min: 0, max: 200 },
+  { key: 'autoLeave', heading: 'Auto Leave', type: 'yesno' },
+  { key: 'autoPark', heading: 'Auto Park', type: 'yesno' },
+  { key: 'autoIntakeLeft', heading: 'Auto Intake Left', type: 'yesno' },
+  { key: 'autoIntakeBottom', heading: 'Auto Intake Bottom', type: 'yesno' },
+  { key: 'autoIntakeRight', heading: 'Auto Intake Right', type: 'yesno' },
+  { key: 'teleLaunched', heading: 'Teleop Launched', type: 'int', min: 0, max: 500 },
+  { key: 'teleMissed', heading: 'Teleop Missed', type: 'int', min: 0, max: 500 },
+  { key: 'teleMissedDefence', heading: 'Teleop Missed Due To Defence', type: 'int', min: 0, max: 500 },
+  { key: 'playedDefence', heading: 'Played Defence', type: 'yesno' },
+  { key: 'foulOverPossession', heading: 'Foul Over-possession', type: 'int', min: 0, max: 50 },
+  { key: 'foulPinning', heading: 'Foul Pinning', type: 'int', min: 0, max: 50 },
+  { key: 'foulOther', heading: 'Foul Other Major', type: 'int', min: 0, max: 50 },
+  { key: 'endPark', heading: 'End Park', type: 'yesno' },
+  { key: 'comment', heading: 'Comment', type: 'optText', max: 140 },
   { key: 'event', heading: 'Event', type: 'text', max: 50 },
   { key: 'scoutedAt', heading: 'Scouted At', type: 'text', max: 30 },
   { key: 'appVersion', heading: 'App Version', type: 'text', max: 30 },
@@ -203,6 +225,13 @@ function validate_(record) {
       } else {
         return { error: f.key + ' must be yes or no' };
       }
+    } else if (f.type === 'optText') {
+      // Optional text: may be empty.
+      var t = v === undefined || v === null ? '' : v;
+      if (typeof t !== 'string' || t.length > f.max) {
+        return { error: f.key + ' must be text of up to ' + f.max + ' characters' };
+      }
+      row.push(/^[=+\-@]/.test(t) ? "'" + t : t);
     } else {
       // text
       if (typeof v !== 'string' || v.trim() === '' || v.length > f.max) {

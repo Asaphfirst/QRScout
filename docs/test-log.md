@@ -262,3 +262,15 @@ Tested in a browser with a fake Sheet (a stand-in answered, nothing went to the 
 Not tested: the real Sheet and the redeployed script (waiting for Asaph), a real phone, a dropdown of 42 teams (tested with 3), and what a scout sees if the list loads while the dropdown is open.
 
 Note found while testing: the form inputs start again from their defaults every time the app opens (match number back to 1, scouter empty). This was already so and is not caused by this change. Matches are saved at Commit, so nothing committed is lost.
+
+## Milestone 4, Step A: full fields (local test, 2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| Type check and build | Pass. 18 files precached |
+| Form shows all 21 fields in four sections | Pass |
+| Commit a test match (team 18360, Red, Top, auto launched 2, missed 1, leave, intake bottom, comment) | Pass. Saved with config full-1, status waiting, 27 QR cells (21 fields plus 6 extra) |
+| Old saved matches kept after the store version change | Pass. Count went from 20 to 21 and backups v4 and v5 exist |
+| Every Sheet column has a matching value in what the app sends, in the same order as the form | Pass (checked by script) |
+
+Not tested: sending to the real Sheet (needs the new Code.gs deployed and `setup` run), a real phone, Android.

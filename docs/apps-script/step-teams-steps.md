@@ -26,3 +26,7 @@ Do not click "New deployment". That would give a new address and the app would s
 ## How to check it worked
 
 You cannot test this by opening the address in a browser (it needs the passcode). It is tested through the app in the next steps.
+
+## Full form columns (Milestone 4, Step A)
+
+The new Code.gs has more columns. After pasting it and redeploying (Manage deployments, pencil, New version), run `setup` once from the editor (choose `setup`, click Run). It rewrites the heading row of the Raw tab. It refuses if Raw already has data rows, so it cannot wipe anything. Old and new columns do not match, so clear any test rows first.

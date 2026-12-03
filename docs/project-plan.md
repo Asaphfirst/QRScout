@@ -27,6 +27,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
 - [ ] Milestone 2: Captain scanner (starts only after the camera test; it will use the same Sheet entry point as Milestone 1B, and the old Milestone 5 work is now part of 1B)
 - [ ] Milestone 3: Offline and iPhone hardening
 - [ ] Milestone 4: Real match scouting form (match screen first, then full fields, history, export)
+  - Mock-up approved 2026-12-03. Step A (full fields) built locally. Steps B (alliance colour and positions), C (look), D (comment checks, remove mock-up) not started.
 - [ ] Milestone 5: Google Sheet pipeline (Apps Script, shared secret, lock, duplicate protection)
 - [ ] Milestone 6: Match schedule (source to be chosen)
 - [ ] Milestone 7: Pit scouting (fields and photo handling to be decided)

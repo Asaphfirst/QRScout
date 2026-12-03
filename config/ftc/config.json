@@ -1,6 +1,6 @@
 {
   "title": "FTC Scout",
-  "page_title": "Thin version",
+  "page_title": "Match scouting",
   "delimiter": "\t",
   "teamNumber": 6510,
   "sections": [
@@ -42,15 +42,211 @@
           }
         },
         {
-          "title": "HIVE TIPs in TELEOP",
-          "description": "How many times this robot caused a HIVE TIP during TELEOP.",
-          "type": "counter",
+          "title": "Alliance colour",
+          "description": "The alliance of the robot you are scouting.",
+          "type": "select",
           "required": true,
-          "code": "hiveTipsTeleop",
+          "code": "alliance",
+          "formResetBehavior": "reset",
+          "defaultValue": "",
+          "choices": {
+            "Red": "Red",
+            "Blue": "Blue"
+          }
+        },
+        {
+          "title": "Starting position",
+          "description": "Where the robot started, from the scouting team view. Red: Top, Top left, Bottom left, Bottom right. Blue: Top, Top right, Bottom right, Bottom.",
+          "type": "select",
+          "required": true,
+          "code": "startPos",
+          "formResetBehavior": "reset",
+          "defaultValue": "",
+          "choices": {
+            "Top": "Top",
+            "Top left": "Top left",
+            "Bottom left": "Bottom left",
+            "Bottom right": "Bottom right",
+            "Top right": "Top right",
+            "Bottom": "Bottom"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auto",
+      "fields": [
+        {
+          "title": "Launched (every launch)",
+          "description": "Every launch in AUTO, whether or not it scored.",
+          "type": "counter",
+          "required": false,
+          "code": "autoLaunched",
           "formResetBehavior": "reset",
           "min": 0,
           "step": 1,
           "defaultValue": 0
+        },
+        {
+          "title": "Missed (launches that missed)",
+          "description": "Launches in AUTO that missed. Used to judge accuracy.",
+          "type": "counter",
+          "required": false,
+          "code": "autoMissed",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "title": "Left the wall (LEAVE)",
+          "description": "Tick if the robot left the wall in AUTO.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoLeave",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        },
+        {
+          "title": "Parked in LOADING ZONE",
+          "description": "Tick if parked in the LOADING ZONE at the end of AUTO.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoPark",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        },
+        {
+          "title": "Intake from FLOWER: Left",
+          "description": "Tick if it took elements from the left of the FLOWER.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoIntakeLeft",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        },
+        {
+          "title": "Intake from FLOWER: Bottom",
+          "description": "Tick if it took elements from the bottom of the FLOWER.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoIntakeBottom",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        },
+        {
+          "title": "Intake from FLOWER: Right",
+          "description": "Tick if it took elements from the right of the FLOWER.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoIntakeRight",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "name": "Teleop",
+      "fields": [
+        {
+          "title": "Launched (every launch)",
+          "description": "Every launch in TELEOP, whether or not it scored.",
+          "type": "counter",
+          "required": false,
+          "code": "teleLaunched",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "title": "Missed (launches that missed)",
+          "description": "Launches in TELEOP that missed.",
+          "type": "counter",
+          "required": false,
+          "code": "teleMissed",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "title": "Missed because of defence",
+          "description": "Of the misses, how many were because of defence.",
+          "type": "counter",
+          "required": false,
+          "code": "teleMissedDefence",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "title": "Played defence (main part of their game)",
+          "description": "Tick if defence was a major part of their match.",
+          "type": "boolean",
+          "required": false,
+          "code": "playedDefence",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        },
+        {
+          "title": "Foul: over-possession",
+          "description": "Tap + each time (G407).",
+          "type": "counter",
+          "required": false,
+          "code": "foulOverPossession",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "title": "Foul: pinning",
+          "description": "Tap + each time (G421).",
+          "type": "counter",
+          "required": false,
+          "code": "foulPinning",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "title": "Foul: other major",
+          "description": "Tap + each time for any other major foul.",
+          "type": "counter",
+          "required": false,
+          "code": "foulOther",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "name": "End game",
+      "fields": [
+        {
+          "title": "Parked in LOADING ZONE",
+          "description": "Tick if parked in the LOADING ZONE at the end of the match.",
+          "type": "boolean",
+          "required": false,
+          "code": "endPark",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        },
+        {
+          "title": "Comments",
+          "description": "Optional. Up to 140 characters. Anything the numbers do not show.",
+          "type": "text",
+          "required": false,
+          "code": "comment",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "max": 140,
+          "defaultValue": ""
         }
       ]
     }

@@ -14,7 +14,7 @@ import { createStore } from './createStore';
 // Thin-stage constants. Change EVENT_NAME for another competition.
 // CONFIG_VERSION must change whenever the form fields change.
 export const EVENT_NAME = 'FTC National';
-export const CONFIG_VERSION = 'thin-2';
+export const CONFIG_VERSION = 'full-1';
 export const APP_VERSION: string = pkg.version;
 
 const STORAGE_NAME = 'qrScout.records';
@@ -73,10 +73,10 @@ export const useRecordsState = createStore<RecordsState>(
   { version: 1, migrate: migrateRecords },
 );
 
-/** Make a value safe for one QR cell (no line breaks). */
+/** Make a value safe for one QR cell (no line breaks and no tabs, because a tab separates the cells). */
 export function fieldValueToQrString(value: unknown): string {
   if (value === null || value === undefined) return '';
-  return String(value).replace(/\r\n|\r|\n/g, ' ');
+  return String(value).replace(/\r\n|\r|\n|\t/g, ' ');
 }
 
 function newRecordId(): string {
