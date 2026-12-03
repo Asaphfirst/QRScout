@@ -1,3 +1,4 @@
+import { POINTS, POINTS_PER_LAUNCH } from './prediction';
 import type { StatsData } from './stats';
 
 /**
@@ -24,6 +25,13 @@ export interface RankRow {
   foulOther: number;
   lostToDefence: number;
   pitScouted: boolean;
+  /**
+   * Expected points per match by phase, using the same values as the red against blue bar:
+   * Auto is launches plus LEAVE and auto PARK, Teleop is launches, End game is the end PARK.
+   */
+  autoPts: number;
+  telePts: number;
+  endPts: number;
 }
 
 export type SortKey = Exclude<keyof RankRow, 'name'>;
@@ -63,6 +71,12 @@ export function buildRows(
       foulOther: foulOther / n,
       lostToDefence: num.teleFailedDefence.sum / n,
       pitScouted: done.has(team),
+      autoPts:
+        (autoOk / n) * POINTS_PER_LAUNCH +
+        (t.ticks.autoLeave / n) * POINTS.leave +
+        (t.ticks.autoPark / n) * POINTS.autoPark,
+      telePts: (teleOk / n) * POINTS_PER_LAUNCH,
+      endPts: (t.ticks.endPark / n) * POINTS.endPark,
     };
   });
 }

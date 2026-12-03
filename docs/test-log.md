@@ -434,3 +434,7 @@ Not tested: the real Sheet with real match data, an old script (the page shows a
 ## Ranking tab on the coach page (2026-12-03)
 Browser pane, coach page, pretend stats for four teams and fake passcode, nothing sent to the real Sheet: opens sorted by Overall (100, 200, 400) with the one-match team greyed last and unranked; Fouls sorts both ways and shows 1.25 per match in red; Defence sorts and "played defence only" leaves one team; pit scouted filter leaves the one pit scouted team; setting the minimum to 1 ranks the greyed team and Overall puts it first; search "40" leaves team 400. Type check and build pass.
 Not tested: the real Sheet with a full event of teams, a very long list on a phone (the table scrolls sideways).
+
+## Points chart on the Ranking tab (2026-12-03)
+Browser pane, pretend stats for four teams, fake passcode, nothing sent to the real Sheet: three bars for the three ranked teams (the one-match team is left off), in table order. Values match a hand calculation: team 100 auto 10.5, teleop 30, end game 2.5, total 43; team 200 8, 25, 5, total 38; team 400 3.7, 12.5, 0, total 16.2. The bar colours and legend show as blue, orange, green. Type check and build pass.
+Not tested: a full event of teams (the chart scrolls sideways), real data.

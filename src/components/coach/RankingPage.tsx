@@ -4,6 +4,7 @@ import type { RankFilters, RankRow, SortKey } from '../../store/ranking';
 import { useStatsState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Input } from '../ui/input';
+import { RankingChart } from './RankingChart';
 
 const one = (n: number) => (Math.round(n * 10) / 10).toString();
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -219,6 +220,8 @@ export function RankingPage() {
         again to reverse. Averages are per match. Greyed teams have fewer than{' '}
         {filters.minMatches} matches scouted, so they are not ranked.
       </p>
+
+      <RankingChart rows={list.filter(x => x.ranked).map(x => x.row)} />
 
       <div className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full min-w-[900px] text-sm tabular-nums">

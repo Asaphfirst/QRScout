@@ -374,3 +374,9 @@ A seventh tab, Ranking: one table with a row per team, worked out from the stats
 - Filters: search by team number or name, minimum matches to rank (2 to begin with, can be changed), played defence only, pit scouted yes or no. Teams below the minimum are greyed and always sit under the ranked teams, with no rank number.
 - Fouls per match of 1 or more show in red.
 - Pit answers such as launcher type are not columns, because the page does not have pit answers for every team. That would need a script change.
+
+## D56. Points chart on the Ranking tab (Asaph, 2026-12-03)
+Above the Ranking table, a vertical stacked bar per team in expected points per match, split into Auto (blue), Teleop (orange) and End game (green), so the coach can see where each team is strong. It uses the same point values as the red against blue estimate (store/prediction.ts, one place to change): Auto is successful launches x 2.5 plus LEAVE 3 and auto PARK 5 (averaged per match), Teleop is successful launches x 2.5, End game is the end PARK 5 x how often the team parked. Asaph confirmed that the end game is only parking and that FLOWER and GARDEN points are left out because they are not scouted.
+- Bars follow the table's sort and filters. Teams below the minimum matches are left off.
+- Hover or tap a bar for the numbers. The chart scrolls sideways when there are many teams.
+- The table's own Auto and Teleop columns are launches per match, not points, so sorting by them can differ slightly from the bar heights.
