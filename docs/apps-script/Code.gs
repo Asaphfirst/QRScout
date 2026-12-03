@@ -514,6 +514,14 @@ function savePitRecord_(record) {
   return { status: 'ok', recordId: row[PCOL.recordId] };
 }
 
+// Run this ONCE from the editor (pick authoriseDrive in the function list, press Run,
+// and allow the permission screen). It lets the script save pit photos in Drive. It
+// makes the private "Pit photos" folder and shares nothing.
+function authoriseDrive() {
+  var folder = pitFolder_();
+  Logger.log('Drive is ready. Folder: ' + folder.getName());
+}
+
 function pitFolder_() {
   var props = PropertiesService.getScriptProperties();
   var id = props.getProperty('PIT_FOLDER_ID');
