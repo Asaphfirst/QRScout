@@ -299,3 +299,15 @@ Not tested: a real iPhone or Android phone, dark mode colours, sending the new v
 | Bottom right in the bottom right cell for both | Pass (measured button positions) |
 
 Not tested: a real phone.
+
+## Commit checks (local test, 2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| All required fields filled | Pass. Commit enabled |
+| Auto Missed 1, Launched 0 | Pass. Commit blocked, message "In Auto, Missed is more than Launched" |
+| Auto Launched raised to 1 | Pass. Message gone, Commit enabled |
+| Teleop Missed because of defence 1, Missed 0 | Pass. Commit blocked, message shown |
+| Build has no mockup folder | See commit notes |
+
+Not tested: a real phone.

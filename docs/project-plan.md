@@ -26,8 +26,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
 - [ ] Milestone 1C (added 2026-12-03 at Asaph request): team dropdown from the Sheet. Built and tested locally (D31). Waiting for Asaph to paste the new Code.gs, redeploy, and test on a phone.
 - [ ] Milestone 2: Captain scanner (starts only after the camera test; it will use the same Sheet entry point as Milestone 1B, and the old Milestone 5 work is now part of 1B)
 - [ ] Milestone 3: Offline and iPhone hardening
-- [ ] Milestone 4: Real match scouting form (match screen first, then full fields, history, export)
-  - Mock-up approved 2026-12-03. Step A (full fields) pushed and tested by Asaph. Steps B (alliance colour and positions) and C (look) built, waiting for Asaph phone test. Step D (Commit checks, remove mock-up) not started.
+- [x] Milestone 4: Real match scouting form. Approved by Asaph on 2026-12-03. Done: mock-up screen, full fields, alliance colours, Commit checks, history list, Save QR to Photos. Not built: end-of-event export button (see D36). Not tested: real phone for Steps B to D.
 - [ ] Milestone 5: Google Sheet pipeline (Apps Script, shared secret, lock, duplicate protection)
 - [ ] Milestone 6: Match schedule (source to be chosen)
 - [ ] Milestone 7: Pit scouting (fields and photo handling to be decided)

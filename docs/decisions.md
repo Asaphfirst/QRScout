@@ -244,3 +244,12 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - The four buttons fill a two by two grid in list order, so the list order is the layout. Red: Top left, Top / Bottom left, Bottom right. Blue: Top, Top right / Bottom, Bottom right. Left names sit on the left, right names on the right, bottom names at the bottom, and Bottom right is always the bottom right button.
 - This is my reading of "keep the bottom right at the bottom right". A two by two grid cannot show a true field diagram, so Top (Red) and Top (Blue) sit in the top row beside their neighbour. Asaph can correct it.
 - Stored values did not change, so the config version stays full-2. Store version raised to 8 so phones pick up the new order.
+
+## D36. Commit checks and mock-up removed (Asaph, 2026-12-03)
+
+- Commit is blocked, with a red message, when Missed is more than Launched in Auto or in Teleop, or when Missed because of defence is more than Missed. Asaph said "go ahead" to my proposed defaults. The rules are in CommitAndResetSection.tsx and use the field codes autoMissed, autoLaunched, teleMissed, teleLaunched and teleMissedDefence, so renaming those codes in the config would need the rules updated too.
+- The comment limit stays at 140 characters (set in the config and the Sheet script).
+- Breakdown pick (working, broke down, tipped over, no-show) was NOT added. The comment box covers it.
+- The mock-up page (public/mockup) is removed, as planned in D30. The link https://asaphfirst.github.io/QRScout/mockup/ stops working once this is pushed.
+- Asaph chose to leave FLOWER and GARDEN placement as it is for now.
+- Not built, noted for Asaph: an end-of-event export button (one file with all records). Each match has a Copy Data button and the Sheet holds the sent records. Asaph approved Milestone 4 on 2026-12-03 before this was raised, so the plan keeps it as a later item.
