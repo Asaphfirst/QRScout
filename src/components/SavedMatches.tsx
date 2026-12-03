@@ -12,7 +12,6 @@ import {
   startSender,
   useSenderState,
 } from '../store/send';
-import { PasscodeBox } from './PasscodeBox';
 import { startTeams } from '../store/teams';
 import { QrPicture } from './QR/QRModal';
 import { Button } from './ui/button';
@@ -111,8 +110,6 @@ export function SavedMatches() {
         Matches saved on this phone: {records.length}
         {waiting > 0 ? `. Waiting to send: ${waiting}` : ''}
       </p>
-
-      {needPasscode && waiting > 0 && <PasscodeBox />}
 
       {waiting > 0 && !needPasscode && (
         <Button
