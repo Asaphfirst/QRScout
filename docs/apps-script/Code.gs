@@ -448,6 +448,10 @@ function pitRequest_(body) {
       return reply_(savePitRecord_(body.pit));
     }
     return reply_(savePitPhoto_(body.pitPhoto));
+  } catch (err) {
+    // Any unexpected failure (for example no Drive permission yet) is sent back as a
+    // readable message, so the pit app can show it instead of just failing.
+    return reply_({ status: 'error', reason: 'script error: ' + String(err && err.message ? err.message : err).slice(0, 200) });
   } finally {
     lock.releaseLock();
   }
