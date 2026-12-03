@@ -386,6 +386,7 @@ var PIT_FIELDS = [
   { key: 'teamNumber', heading: 'Team Number', type: 'int', min: 1, max: 99999 },
   { key: 'scouter', heading: 'Scouter Name', type: 'text', max: 30 },
   { key: 'drivetrain', heading: 'Drivetrain', type: 'choice', choices: ['Mecanum', 'Tank', 'Swerve', 'Other'] },
+  { key: 'drivetrainOther', heading: 'Other Drivetrain Description', type: 'optText', max: 100 },
   { key: 'driveMotors', heading: 'Drive Motors', type: 'int', min: 0, max: 12 },
   { key: 'driveRatio', heading: 'Drive Ratio', type: 'optText', max: 20 },
   { key: 'launcher', heading: 'Launcher Type', type: 'choice', choices: ['', 'Single flywheel', 'Double flywheel', 'Other'] },
