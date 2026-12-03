@@ -326,3 +326,13 @@ Not tested: a real phone.
 | Commit enabled with all required fields | Pass. 28 QR cells (22 fields plus 6) |
 
 Not tested: sending to the Sheet with the new columns (needs the new Code.gs, redeploy and setup), a real phone.
+
+## Teleop missed rule corrected (local test, 2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| Launched 4, Missed 1, Missed because of defence 3 (Asaph's screenshot case) | Pass. Commit enabled, no message |
+| Same, defence raised to 4 (total 5 is more than 4) | Pass. Commit blocked, message shown |
+| Defence lowered to 3 again | Pass. Message gone, Commit enabled |
+
+Not tested: a real phone.

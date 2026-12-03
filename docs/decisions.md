@@ -266,3 +266,9 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 
 - Red now offers Top left, Top, Bottom left, Bottom. Bottom right was removed for Red. Blue is unchanged: Top, Top right, Bottom, Bottom right. This follows the latest message from Asaph and replaces the Red list in D35 and the earlier Red list in D34 (which had Bottom right).
 - Stored values did not change, and the Sheet script already accepts every choice, so the Sheet needs no change. Store version is now 10 so phones pick up the new list.
+
+## D39. Teleop missed counts are separate (Asaph, 2026-12-03)
+
+- "Missed" in Teleop now means launches that missed for any reason other than defence. "Missed because of defence" is counted separately. Together they can reach Launched but not pass it, so a robot that launches 4 and misses all 4 because of defence is allowed. This replaces the Teleop part of D36 (Missed more than Launched, and defence more than Missed). The Auto rule is unchanged: Missed cannot be more than Launched.
+- Commit is still blocked, with a red message, when the total passes Launched. Asaph said "I need a warning". I kept blocking because Asaph approved the blocking default earlier, and I have asked whether a non-blocking warning is wanted instead.
+- Config version full-4 (the meaning of the Teleop Missed column changed) and store version 11. Sheet column names did not change, so no Apps Script change is needed. Any rows recorded before this change used the earlier meaning.

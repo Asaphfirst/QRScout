@@ -191,7 +191,7 @@
         },
         {
           "title": "Missed (launches that missed)",
-          "description": "Launches in TELEOP that missed.",
+          "description": "Launches in TELEOP that missed for any reason other than defence. Missed plus Missed because of defence cannot be more than Launched.",
           "type": "counter",
           "required": false,
           "code": "teleMissed",
@@ -202,7 +202,7 @@
         },
         {
           "title": "Missed because of defence",
-          "description": "Of the misses, how many were because of defence.",
+          "description": "Launches in TELEOP that missed because of defence. This is counted separately from Missed.",
           "type": "counter",
           "required": false,
           "code": "teleMissedDefence",

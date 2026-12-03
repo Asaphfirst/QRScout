@@ -7,8 +7,9 @@ import { ResetButton } from './ResetButton';
 
 /**
  * Checks that must pass before Commit works (Asaph's rule, defaults confirmed
- * 2026-12-03): a robot cannot miss more launches than it made, and cannot miss
- * more because of defence than it missed in total.
+ * 2026-12-03, Teleop rule corrected by Asaph the same day): in Auto, Missed
+ * cannot be more than Launched. In Teleop, Missed plus Missed because of
+ * defence cannot be more than Launched.
  */
 function numberFor(
   fieldValues: { code: string; value: unknown }[],
@@ -28,13 +29,12 @@ function countProblems(
       'In Auto, Missed is more than Launched. Launched counts every launch.',
     );
   }
-  if (n('teleMissed') > n('teleLaunched')) {
+  // In Teleop the two missed counts are separate (Missed is for any reason
+  // other than defence), so together they can reach Launched but not pass it.
+  if (n('teleMissed') + n('teleMissedDefence') > n('teleLaunched')) {
     problems.push(
-      'In Teleop, Missed is more than Launched. Launched counts every launch.',
+      'In Teleop, Missed plus Missed because of defence is more than Launched. Launched counts every launch.',
     );
-  }
-  if (n('teleMissedDefence') > n('teleMissed')) {
-    problems.push('Missed because of defence is more than Missed.');
   }
   return problems;
 }
