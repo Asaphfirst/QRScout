@@ -19,13 +19,12 @@
         },
         {
           "title": "Team Number",
-          "description": "The team number of the robot you are scouting. 0 means not entered yet.",
-          "type": "number",
+          "description": "The team of the robot you are scouting. The list comes from the master Sheet.",
+          "type": "team-select",
           "required": true,
           "code": "teamNumber",
           "formResetBehavior": "reset",
-          "min": 1,
-          "defaultValue": 0
+          "defaultValue": ""
         },
         {
           "title": "Scouter ID",

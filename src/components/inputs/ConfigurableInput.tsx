@@ -9,6 +9,7 @@ import NumberInput from './NumberInput';
 import RangeInput from './RangeInput';
 import SelectInput from './SelectInput';
 import StringInput from './StringInput';
+import TeamSelectInput from './TeamSelectInput';
 import TimerInput from './TimerInput';
 import MultiSelectInput from './MultiSelectInput';
 export interface ConfigurableInputProps {
@@ -25,6 +26,8 @@ export default function ConfigurableInput(props: ConfigurableInputProps) {
       return <ImageInput {...props} key={props.code} />;
     case 'select':
       return <SelectInput {...props} key={props.code} />;
+    case 'team-select':
+      return <TeamSelectInput {...props} key={props.code} />;
     case 'number':
       return <NumberInput {...props} key={props.code} />;
     case 'boolean':

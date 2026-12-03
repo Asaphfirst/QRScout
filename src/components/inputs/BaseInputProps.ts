@@ -7,6 +7,7 @@ export const inputTypeSchema = z
     'boolean',
     'range',
     'select',
+    'team-select',
     'counter',
     'multi-counter',
     'timer',
@@ -52,6 +53,14 @@ export const selectInputSchema = inputBaseSchema.extend({
     .string()
     .default('')
     .describe('The default value. Must be one of the choices'),
+});
+
+export const teamSelectInputSchema = inputBaseSchema.extend({
+  type: z.literal('team-select'),
+  defaultValue: z
+    .string()
+    .default('')
+    .describe('The default value. Leave empty so a team must be chosen'),
 });
 
 export const multiSelectInputSchema = inputBaseSchema.extend({
@@ -164,6 +173,7 @@ export const sectionSchema = z.object({
       stringInputSchema,
       numberInputSchema,
       selectInputSchema,
+      teamSelectInputSchema,
       multiSelectInputSchema,
       checkboxSelectInputSchema,
       rangeInputSchema,
@@ -319,6 +329,7 @@ export type InputTypes = z.infer<typeof inputTypeSchema>;
 
 export type InputBase = z.infer<typeof inputBaseSchema>;
 export type SelectInputData = z.infer<typeof selectInputSchema>;
+export type TeamSelectInputData = z.infer<typeof teamSelectInputSchema>;
 export type MultiSelectInputData = z.infer<typeof multiSelectInputSchema>;
 export type CheckboxSelectInputData = z.infer<typeof checkboxSelectInputSchema>;
 export type StringInputData = z.infer<typeof stringInputSchema>;
