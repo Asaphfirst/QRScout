@@ -87,6 +87,11 @@ function doPost(e) {
     return reply_({ status: 'error', reason: 'message is not valid JSON' });
   }
 
+  // The pit scouting app has its own passcode (PIT_PASSCODE) and cannot read match data.
+  if (body && (body.pit || body.pitPhoto || body.action === 'pitTeams')) {
+    return pitRequest_(body);
+  }
+
   var expected = PropertiesService.getScriptProperties().getProperty('PASSCODE');
   if (!expected) {
     return reply_({ status: 'error', reason: 'no passcode set in script properties' });
@@ -306,13 +311,15 @@ function readStats_() {
 }
 
 // Checks every field. Returns {error: '...'} or {row: [...]} in column order.
-function validate_(record) {
+// fields is the list to check against (the match FIELDS unless the pit list is given).
+function validate_(record, fields) {
+  fields = fields || FIELDS;
   if (!record || typeof record !== 'object') {
     return { error: 'no record' };
   }
   var row = [];
-  for (var i = 0; i < FIELDS.length; i++) {
-    var f = FIELDS[i];
+  for (var i = 0; i < fields.length; i++) {
+    var f = fields[i];
     var v = record[f.key];
     if (f.type === 'int') {
       var n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
@@ -361,4 +368,217 @@ function reply_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
     ContentService.MimeType.JSON,
   );
+}
+
+// ---- Pit scouting (separate app, its own passcode) --------------------------------
+// The pit app writes to the "Pit Scouting" tab. It uses PIT_PASSCODE (Script properties),
+// not PASSCODE, so a pit scout cannot read or send match data.
+// - A team scouted again is added as a new row marked Current. The older row is kept and
+//   marked Replaced. Nothing is ever deleted.
+// - Photos are saved in a private Drive folder called "Pit photos". The Photos cell of the
+//   record holds the links. Photos are sent separately, after the record.
+var PIT_SHEET_NAME = 'Pit Scouting';
+var PIT_FOLDER_NAME = 'Pit photos';
+var PIT_MAX_PHOTOS = 3;
+var PIT_MAX_PHOTO_CHARS = 900000; // base64 text, about 670 KB of picture
+
+var PIT_FIELDS = [
+  { key: 'teamNumber', heading: 'Team Number', type: 'int', min: 1, max: 99999 },
+  { key: 'scouter', heading: 'Scouter Name', type: 'text', max: 30 },
+  { key: 'drivetrain', heading: 'Drivetrain', type: 'choice', choices: ['Mecanum', 'Tank', 'Swerve', 'Other'] },
+  { key: 'driveMotors', heading: 'Drive Motors', type: 'int', min: 0, max: 12 },
+  { key: 'driveRatio', heading: 'Drive Ratio', type: 'optText', max: 20 },
+  { key: 'launcher', heading: 'Launcher', type: 'optText', max: 100 },
+  { key: 'shooterMotors', heading: 'Shooter Motors', type: 'int', min: 0, max: 8 },
+  { key: 'hooded', heading: 'Hooded Shooter', type: 'yesno' },
+  { key: 'adjustableHood', heading: 'Adjustable Hood', type: 'yesno' },
+  { key: 'doubleFlywheel', heading: 'Double Flywheel', type: 'yesno' },
+  { key: 'otherLauncher', heading: 'Other Launcher Type', type: 'yesno' },
+  { key: 'holds', heading: 'Holds Elements', type: 'int', min: 0, max: 50 },
+  { key: 'shootWhileMoving', heading: 'Shoots While Moving', type: 'yesno' },
+  { key: 'intakeLeft', heading: 'Intake Left', type: 'yesno' },
+  { key: 'intakeTop', heading: 'Intake Top', type: 'yesno' },
+  { key: 'intakeBottom', heading: 'Intake Bottom', type: 'yesno' },
+  { key: 'intakeRight', heading: 'Intake Right', type: 'yesno' },
+  { key: 'autoLeave', heading: 'Auto Leave', type: 'yesno' },
+  { key: 'autoPark', heading: 'Auto Park', type: 'yesno' },
+  { key: 'autoLaunches', heading: 'Auto Launches Claimed', type: 'int', min: 0, max: 200 },
+  { key: 'teleLaunches', heading: 'Teleop Launches Claimed', type: 'int', min: 0, max: 500 },
+  { key: 'endPark', heading: 'End Park', type: 'yesno' },
+  { key: 'playsDefence', heading: 'Can Play Defence', type: 'yesno' },
+  { key: 'overPossess', heading: 'Can Over-possess', type: 'yesno' },
+  { key: 'autoAim', heading: 'Auto Aim Or Vision', type: 'yesno' },
+  { key: 'comment', heading: 'Comment', type: 'optText', max: 200 },
+  { key: 'event', heading: 'Event', type: 'text', max: 50 },
+  { key: 'scoutedAt', heading: 'Scouted At', type: 'text', max: 30 },
+  { key: 'appVersion', heading: 'App Version', type: 'text', max: 30 },
+  { key: 'configVersion', heading: 'Config Version', type: 'text', max: 30 },
+  { key: 'recordId', heading: 'Record ID', type: 'id' },
+];
+var PIT_EXTRA_HEADINGS = ['Photos', 'Received At', 'Status', 'Source'];
+
+var PCOL = {};
+PIT_FIELDS.forEach(function (f, i) {
+  PCOL[f.key] = i;
+});
+PCOL.photos = PIT_FIELDS.length;
+PCOL.receivedAt = PIT_FIELDS.length + 1;
+PCOL.status = PIT_FIELDS.length + 2;
+PCOL.source = PIT_FIELDS.length + 3;
+
+function pitRequest_(body) {
+  var expected = PropertiesService.getScriptProperties().getProperty('PIT_PASSCODE');
+  if (!expected) {
+    return reply_({ status: 'error', reason: 'no pit passcode set in script properties' });
+  }
+  if (body.passcode !== expected) {
+    return reply_({ status: 'error', reason: 'wrong passcode' });
+  }
+  if (body.action === 'pitTeams') {
+    return reply_(readTeams_());
+  }
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+  } catch (err) {
+    return reply_({ status: 'retry', reason: 'busy, try again' });
+  }
+  try {
+    if (body.pit) {
+      return reply_(savePitRecord_(body.pit));
+    }
+    return reply_(savePitPhoto_(body.pitPhoto));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Finds the Pit Scouting tab. Writes the headings the first time (only when the tab is
+// completely empty, so it can never overwrite anything). Returns {sheet} or {error}.
+function pitSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(PIT_SHEET_NAME) || ss.insertSheet(PIT_SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    var headings = PIT_FIELDS.map(function (f) {
+      return f.heading;
+    }).concat(PIT_EXTRA_HEADINGS);
+    sheet.getRange(1, 1, 1, headings.length).setValues([headings]);
+    sheet.setFrozenRows(1);
+  }
+  if (sheet.getRange(1, 1).getValue() !== PIT_FIELDS[0].heading) {
+    return { error: 'the ' + PIT_SHEET_NAME + ' tab has other headings in row 1' };
+  }
+  return { sheet: sheet };
+}
+
+function savePitRecord_(record) {
+  var checked = validate_(record, PIT_FIELDS);
+  if (checked.error) {
+    return { status: 'error', reason: checked.error };
+  }
+  var row = checked.row;
+  var found = pitSheet_();
+  if (found.error) {
+    return { status: 'error', reason: found.error };
+  }
+  var sheet = found.sheet;
+  var width = PIT_FIELDS.length + PIT_EXTRA_HEADINGS.length;
+  var lastRow = sheet.getLastRow();
+  var data = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, width).getValues() : [];
+  var toReplace = [];
+  for (var i = 0; i < data.length; i++) {
+    var d = data[i];
+    if (String(d[PCOL.recordId]) === row[PCOL.recordId]) {
+      return { status: 'ok', note: 'already saved', recordId: row[PCOL.recordId] };
+    }
+    if (
+      Number(d[PCOL.teamNumber]) === row[PCOL.teamNumber] &&
+      String(d[PCOL.event]) === row[PCOL.event] &&
+      d[PCOL.status] !== 'Replaced'
+    ) {
+      toReplace.push(i + 2);
+    }
+  }
+  toReplace.forEach(function (rowNumber) {
+    sheet.getRange(rowNumber, PCOL.status + 1).setValue('Replaced');
+  });
+  row.push('');
+  row.push(Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss'));
+  row.push('Current');
+  row.push('pit app');
+  sheet.getRange(lastRow + 1, 1, 1, row.length).setValues([row]);
+  return { status: 'ok', recordId: row[PCOL.recordId] };
+}
+
+function pitFolder_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('PIT_FOLDER_ID');
+  if (id) {
+    try {
+      return DriveApp.getFolderById(id);
+    } catch (err) {
+      // The folder was deleted. Make a new one below.
+    }
+  }
+  var folder = DriveApp.createFolder(PIT_FOLDER_NAME);
+  props.setProperty('PIT_FOLDER_ID', folder.getId());
+  return folder;
+}
+
+// photo: {recordId, index (1 to 3), teamNumber, data (base64 of a JPEG)}
+function savePitPhoto_(photo) {
+  if (!photo || typeof photo !== 'object') {
+    return { status: 'error', reason: 'no photo' };
+  }
+  var index = photo.index;
+  var team = photo.teamNumber;
+  if (typeof photo.recordId !== 'string' || !/^[A-Za-z0-9_-]{8,60}$/.test(photo.recordId)) {
+    return { status: 'error', reason: 'recordId is not valid' };
+  }
+  if (!Number.isInteger(index) || index < 1 || index > PIT_MAX_PHOTOS) {
+    return { status: 'error', reason: 'index must be 1 to ' + PIT_MAX_PHOTOS };
+  }
+  if (!Number.isInteger(team) || team < 1 || team > 99999) {
+    return { status: 'error', reason: 'teamNumber is not valid' };
+  }
+  if (typeof photo.data !== 'string' || photo.data.length < 100 || photo.data.length > PIT_MAX_PHOTO_CHARS) {
+    return { status: 'error', reason: 'photo is missing or too large' };
+  }
+  if (!/^[A-Za-z0-9+\/=]+$/.test(photo.data)) {
+    return { status: 'error', reason: 'photo is not base64' };
+  }
+  var bytes = Utilities.base64Decode(photo.data);
+  // A JPEG starts with FF D8 (signed bytes -1 and -40). Anything else is refused.
+  if (bytes.length < 100 || bytes[0] !== -1 || bytes[1] !== -40) {
+    return { status: 'error', reason: 'photo is not a JPEG' };
+  }
+  var found = pitSheet_();
+  if (found.error) {
+    return { status: 'error', reason: found.error };
+  }
+  var sheet = found.sheet;
+  var lastRow = sheet.getLastRow();
+  var ids = lastRow > 1 ? sheet.getRange(2, PCOL.recordId + 1, lastRow - 1, 1).getValues() : [];
+  var rowNumber = 0;
+  for (var i = 0; i < ids.length; i++) {
+    if (String(ids[i][0]) === photo.recordId) {
+      rowNumber = i + 2;
+    }
+  }
+  if (!rowNumber) {
+    return { status: 'retry', reason: 'the record is not in the sheet yet' };
+  }
+  var name = 'team' + team + '_' + photo.recordId.slice(0, 8) + '_' + index + '.jpg';
+  var folder = pitFolder_();
+  var existing = folder.getFilesByName(name);
+  var file = existing.hasNext()
+    ? existing.next()
+    : folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', name));
+  var url = file.getUrl();
+  var cell = sheet.getRange(rowNumber, PCOL.photos + 1);
+  var current = String(cell.getValue() || '');
+  if (current.indexOf(url) === -1) {
+    cell.setValue(current ? current + '\n' + url : url);
+  }
+  return { status: 'ok', recordId: photo.recordId, index: index };
 }

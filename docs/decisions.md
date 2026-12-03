@@ -341,3 +341,9 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - If the Sheet says it already has the match or refuses it, nothing clears by itself. The message stays and the scout decides.
 - Sending itself is unchanged: every waiting match is sent oldest first when internet returns, when the app comes to the front, and every 30 seconds. Matches already marked sent are never sent again.
 - Config version full-7, store version 14. The number field can now have a blank default ("").
+
+## D50. Pit scouting is a separate app (Asaph, 2026-12-03)
+
+- Pit scouting lives in its own repository (Asaphfirst/pit-scouting) and web address. It uses this Sheet script through new actions (pit, pitPhoto, pitTeams), a separate passcode (Script property PIT_PASSCODE) and the Pit Scouting tab. Match scouting and the coach page are unchanged.
+- Code.gs gained a "Pit scouting" section at the bottom, and validate_ now takes the list of fields to check (it still defaults to the match list). The new actions need Drive permission for photos, which Google asks for when the new version is deployed.
+- Full decisions and tests are in the pit-scouting repository docs.
