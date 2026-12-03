@@ -26,6 +26,12 @@ export const inputBaseSchema = z.object({
   required: z.boolean().describe('Whether this input is required'),
   code: z.string().describe('A unique code for this input'),
   disabled: z.boolean().optional().describe('Whether this input is disabled'),
+  showWhenAlliance: z
+    .string()
+    .optional()
+    .describe(
+      'Show this input only when the alliance field has this value (for example Red). It is reset to its default while hidden.',
+    ),
   formResetBehavior: z
     .enum(['reset', 'preserve', 'increment'])
     .default('reset')
@@ -35,6 +41,10 @@ export const inputBaseSchema = z.object({
 
 export const stringInputSchema = inputBaseSchema.extend({
   type: z.literal('text'),
+  singleLine: z
+    .boolean()
+    .optional()
+    .describe('Show a one line box instead of a large text area'),
   min: z.number().optional().describe('The minimum length of the string'),
   max: z.number().optional().describe('The maximum length of the string'),
   defaultValue: z.string().default('').describe('The default value'),

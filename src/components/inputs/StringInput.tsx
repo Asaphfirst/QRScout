@@ -1,6 +1,7 @@
 import { useEvent } from '@/hooks';
 import React, { useCallback, useEffect } from 'react';
 import { inputSelector, updateValue, useQRScoutState } from '../../store/store';
+import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { StringInputData } from './BaseInputProps';
 import { ConfigurableInputProps } from './ConfigurableInput';
@@ -51,6 +52,22 @@ export default function StringInput(props: ConfigurableInputProps) {
 
   if (!data) {
     return <div>Invalid input</div>;
+  }
+
+  if (data.singleLine) {
+    return (
+      <Input
+        disabled={data.disabled}
+        name={`${data.title}_input`}
+        id={`${data.title}_input`}
+        type="text"
+        autoComplete="off"
+        autoCapitalize="words"
+        onChange={e => setValue(e.currentTarget.value)}
+        value={value}
+        maxLength={data.max}
+      />
+    );
   }
 
   return (

@@ -88,6 +88,7 @@ function toPayload(record: SavedRecord) {
     autoLeave: tick('autoLeave'),
     autoPark: tick('autoPark'),
     autoIntakeLeft: tick('autoIntakeLeft'),
+    autoIntakeTop: tick('autoIntakeTop'),
     autoIntakeBottom: tick('autoIntakeBottom'),
     autoIntakeRight: tick('autoIntakeRight'),
     teleLaunched: num('teleLaunched'),

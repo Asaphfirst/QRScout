@@ -27,20 +27,16 @@
           "defaultValue": ""
         },
         {
-          "title": "Scouter ID",
-          "description": "Your scouter ID. Pick it once. It is remembered until the app is closed.",
-          "type": "button-select",
+          "title": "Scouter name",
+          "description": "Type your name. Spell it the same way every match.",
+          "type": "text",
           "required": true,
           "code": "scouter",
           "formResetBehavior": "preserve",
           "defaultValue": "",
-          "choices": {
-            "S1": "S1",
-            "S2": "S2",
-            "S3": "S3",
-            "S4": "S4"
-          },
-          "columns": 4
+          "singleLine": true,
+          "max": 30,
+          "min": 0
         },
         {
           "title": "Alliance colour",
@@ -139,30 +135,43 @@
         },
         {
           "title": "Intake from FLOWER: Left",
-          "description": "Tick if it took elements from the left of the FLOWER.",
+          "description": "Red only. Tick if it took elements from the left of the FLOWER.",
           "type": "boolean",
           "required": false,
           "code": "autoIntakeLeft",
           "formResetBehavior": "reset",
-          "defaultValue": false
+          "defaultValue": false,
+          "showWhenAlliance": "Red"
+        },
+        {
+          "title": "Intake from FLOWER: Top",
+          "description": "Red only. Tick if it took elements from the top of the FLOWER.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoIntakeTop",
+          "formResetBehavior": "reset",
+          "defaultValue": false,
+          "showWhenAlliance": "Red"
         },
         {
           "title": "Intake from FLOWER: Bottom",
-          "description": "Tick if it took elements from the bottom of the FLOWER.",
+          "description": "Blue only. Tick if it took elements from the bottom of the FLOWER.",
           "type": "boolean",
           "required": false,
           "code": "autoIntakeBottom",
           "formResetBehavior": "reset",
-          "defaultValue": false
+          "defaultValue": false,
+          "showWhenAlliance": "Blue"
         },
         {
           "title": "Intake from FLOWER: Right",
-          "description": "Tick if it took elements from the right of the FLOWER.",
+          "description": "Blue only. Tick if it took elements from the right of the FLOWER.",
           "type": "boolean",
           "required": false,
           "code": "autoIntakeRight",
           "formResetBehavior": "reset",
-          "defaultValue": false
+          "defaultValue": false,
+          "showWhenAlliance": "Blue"
         }
       ]
     },

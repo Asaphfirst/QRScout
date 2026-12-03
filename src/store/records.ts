@@ -14,7 +14,7 @@ import { createStore } from './createStore';
 // Thin-stage constants. Change EVENT_NAME for another competition.
 // CONFIG_VERSION must change whenever the form fields change.
 export const EVENT_NAME = 'FTC National';
-export const CONFIG_VERSION = 'full-2';
+export const CONFIG_VERSION = 'full-3';
 export const APP_VERSION: string = pkg.version;
 
 const STORAGE_NAME = 'qrScout.records';
@@ -76,7 +76,9 @@ export const useRecordsState = createStore<RecordsState>(
 /** Make a value safe for one QR cell (no line breaks and no tabs, because a tab separates the cells). */
 export function fieldValueToQrString(value: unknown): string {
   if (value === null || value === undefined) return '';
-  return String(value).replace(/\r\n|\r|\n|\t/g, ' ');
+  return String(value)
+    .replace(/\r\n|\r|\n|\t/g, ' ')
+    .trim();
 }
 
 function newRecordId(): string {
@@ -142,7 +144,9 @@ export function recordCaption(record: SavedRecord): string {
 }
 
 export function recordFileName(record: SavedRecord): string {
-  return `qr_m${record.values.matchNumber}_team${record.values.teamNumber}_${record.values.scouter}.png`;
+  // A typed name can hold spaces or odd characters, so keep the file name plain.
+  const who = record.values.scouter.replace(/[^A-Za-z0-9_-]+/g, '_');
+  return `qr_m${record.values.matchNumber}_team${record.values.teamNumber}_${who}.png`;
 }
 
 /**

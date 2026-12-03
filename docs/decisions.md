@@ -253,3 +253,11 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - The mock-up page (public/mockup) is removed, as planned in D30. The link https://asaphfirst.github.io/QRScout/mockup/ stops working once this is pushed.
 - Asaph chose to leave FLOWER and GARDEN placement as it is for now.
 - Not built, noted for Asaph: an end-of-event export button (one file with all records). Each match has a Copy Data button and the Sheet holds the sent records. Asaph approved Milestone 4 on 2026-12-03 before this was raised, so the plan keeps it as a later item.
+
+## D37. Typed scouter name, and FLOWER ticks that follow the alliance (Asaph, 2026-12-03)
+
+- Scouter is now a typed name (one line box, up to 30 characters, spaces trimmed from both ends), replacing the S1 to S4 buttons. Asaph chose not to remember the name on the phone, so a scout types it again after the app is reopened. It stays filled between matches in the same session. The Sheet column is now called "Scouter Name".
+- Privacy note given to Asaph: typed names put student names into the Sheet and onto phones. Until now the S1 to S4 codes kept names out. The open item about checking scouter IDs with Pymble IT still applies. Different spellings of one name count as different scouters in the duplicate check.
+- Intake from FLOWER now depends on the alliance. Red shows Left and Top. Blue shows Bottom and Right. Nothing shows until an alliance is chosen. A hidden option is reset to off, so a tick cannot stay behind when the alliance changes. New config property: showWhenAlliance.
+- New column: Auto Intake Top, after Auto Intake Left. Config version full-3 and store version 9. The Sheet needs the new Code.gs and `setup` run again, with no data rows in Raw (Asaph cleared them).
+- Picture and file names: the QR picture file name replaces odd characters in a name with an underscore.

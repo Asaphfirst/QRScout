@@ -19,7 +19,7 @@ var TIME_ZONE = 'Australia/Sydney';
 var FIELDS = [
   { key: 'matchNumber', heading: 'Match Number', type: 'int', min: 1, max: 999 },
   { key: 'teamNumber', heading: 'Team Number', type: 'int', min: 1, max: 99999 },
-  { key: 'scouter', heading: 'Scouter ID', type: 'choice', choices: ['S1', 'S2', 'S3', 'S4'] },
+  { key: 'scouter', heading: 'Scouter Name', type: 'text', max: 30 },
   { key: 'alliance', heading: 'Alliance', type: 'choice', choices: ['Red', 'Blue'] },
   {
     key: 'startPos',
@@ -32,6 +32,7 @@ var FIELDS = [
   { key: 'autoLeave', heading: 'Auto Leave', type: 'yesno' },
   { key: 'autoPark', heading: 'Auto Park', type: 'yesno' },
   { key: 'autoIntakeLeft', heading: 'Auto Intake Left', type: 'yesno' },
+  { key: 'autoIntakeTop', heading: 'Auto Intake Top', type: 'yesno' },
   { key: 'autoIntakeBottom', heading: 'Auto Intake Bottom', type: 'yesno' },
   { key: 'autoIntakeRight', heading: 'Auto Intake Right', type: 'yesno' },
   { key: 'teleLaunched', heading: 'Teleop Launched', type: 'int', min: 0, max: 500 },

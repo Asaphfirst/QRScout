@@ -311,3 +311,18 @@ Not tested: a real phone.
 | Build has no mockup folder | See commit notes |
 
 Not tested: a real phone.
+
+## Typed name and alliance-dependent FLOWER ticks (local test, 2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| Type check, build | Pass |
+| Form order matches the Sheet script column order (22 fields) | Pass (checked by script) |
+| No alliance chosen | Pass. No FLOWER tick shows |
+| Red | Pass. Left and Top |
+| Blue | Pass. Bottom and Right |
+| Tick Red Top, then switch to Blue | Pass. Top was reset to false in the record |
+| Name typed as "  Emma Lee  " | Pass. Saved as "Emma Lee" |
+| Commit enabled with all required fields | Pass. 28 QR cells (22 fields plus 6) |
+
+Not tested: sending to the Sheet with the new columns (needs the new Code.gs, redeploy and setup), a real phone.
