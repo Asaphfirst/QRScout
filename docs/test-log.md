@@ -336,3 +336,14 @@ Not tested: sending to the Sheet with the new columns (needs the new Code.gs, re
 | Defence lowered to 3 again | Pass. Message gone, Commit enabled |
 
 Not tested: a real phone.
+
+## Successful and failed launches (local test, 2026-12-03)
+
+| Check | Result |
+| --- | --- |
+| Type check and build | Pass |
+| Form order matches the Sheet script columns (22 fields), every column has a value in what the app sends | Pass (checked by script) |
+| Labels | Pass. Successful launches, Failed launches (Auto and Teleop), Failed because of defence (Teleop) |
+| Auto 2 successful and 1 failed, Teleop 3 successful, 1 failed, 4 failed because of defence | Pass. No message, Commit enabled, saved with the new field names and config full-5, 28 QR cells |
+
+Not tested: sending to the Sheet with the new columns (needs the new Code.gs, redeploy and setup), a real phone.
