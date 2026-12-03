@@ -306,3 +306,7 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 - The team name under the picker is removed. The picker already shows number and name.
 - In each row, the alliance that is ahead gets solid alliance-colour cells (red or blue) with white bold numbers in every quadrant on that side. Option A of the two offered. The per-period mini bar was not built.
 - The comparison is alliance against alliance, not team against team. Counts and rates are added across the side's picked teams that have data. Accuracy is pooled (all successful over all launches). Lower is better for failed launches, failed because of defence and fouls (fouls compared per match). Equal values, and rows with no clear better (FLOWER intake, played defence), get no highlight. Nothing is highlighted unless both sides have a team with data.
+
+## D44. Coach page freshness line leads with the highest match number (Asaph, 2026-12-03)
+
+- Asaph's Sheet had match 1 of team 18360 as the last row received, so the line said "match 1". What matters is the match number, so the line now says "Latest match with data: 6" (the highest match number in the Sheet). The last record received (its time, match and team) stays after it, because the time still shows how fresh the data is. Page change only. The Sheet script is unchanged.

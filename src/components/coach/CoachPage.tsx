@@ -61,8 +61,9 @@ function DataStatus() {
       {data ? (
         data.latest ? (
           <span>
-            <strong>Latest data:</strong> match {data.latest.match} (team{' '}
-            {data.latest.team}), received {data.latest.receivedAt}
+            <strong>Latest match with data: {data.highestMatch}.</strong> Last
+            record received {data.latest.receivedAt} (match{' '}
+            {data.latest.match}, team {data.latest.team})
           </span>
         ) : (
           <span>
@@ -74,8 +75,7 @@ function DataStatus() {
       )}
       {data && data.latest && (
         <span>
-          Highest match with data: {data.highestMatch}. Records in the Sheet:{' '}
-          {data.rows}
+          Records in the Sheet: {data.rows}
         </span>
       )}
       {loadedAt && (
