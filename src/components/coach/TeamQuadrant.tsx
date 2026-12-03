@@ -23,6 +23,9 @@ function percent(part: number, whole: number): string {
   return whole > 0 ? `${Math.round((part / whole) * 100)}%` : '-';
 }
 
+/** Neutral colour for the period title bars. Red and blue are kept for the alliances. */
+const SLATE = '#475569';
+
 type Totals = { sum: number; max: number };
 
 /** Which side (if any) is ahead in each row, and which side this quadrant is on. */
@@ -31,7 +34,7 @@ const WinnerContext = createContext<{
   winner: (id: string) => Side | null;
 }>({ mine: 'red', winner: () => null });
 
-/** A number cell. The side that is ahead in the row gets a solid alliance colour. */
+/** A number cell. The side that is ahead in the row gets a light tint of its alliance colour and bold coloured text. */
 function Cell({
   id,
   colSpan,
@@ -48,9 +51,17 @@ function Cell({
   return (
     <td
       colSpan={colSpan}
-      className={className + (ahead ? ' font-bold text-white' : '')}
+      className={className + (ahead ? ' font-bold' : '')}
       style={
-        ahead ? { backgroundColor: mine === 'red' ? RED : BLUE } : undefined
+        ahead
+          ? {
+              backgroundColor:
+                mine === 'red'
+                  ? 'rgba(179, 18, 23, 0.16)'
+                  : 'rgba(0, 47, 103, 0.16)',
+              color: mine === 'red' ? RED : BLUE,
+            }
+          : undefined
       }
     >
       {children}
@@ -71,7 +82,7 @@ function NumberRow({
   matches: number;
 }) {
   return (
-    <tr className="border-b border-border/60 last:border-0">
+    <tr className="border-b border-border/60 last:border-0 odd:bg-muted/50">
       <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
         {label}
       </th>
@@ -96,7 +107,7 @@ function ValueRow({
   value: string;
 }) {
   return (
-    <tr className="border-b border-border/60 last:border-0">
+    <tr className="border-b border-border/60 last:border-0 odd:bg-muted/50">
       <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
         {label}
       </th>
@@ -115,14 +126,12 @@ function ValueRow({
 function Category({
   id,
   title,
-  colour,
   worst,
   key_,
   more,
 }: {
   id: Expandable;
   title: string;
-  colour: string;
   /** Label the second number column "Most" (fouls) instead of "Best". */
   worst?: boolean;
   key_: React.ReactNode;
@@ -132,7 +141,7 @@ function Category({
   return (
     <table className="mt-3 w-full border-collapse first:mt-0">
       <thead>
-        <tr style={{ backgroundColor: colour }} className="text-white">
+        <tr style={{ backgroundColor: SLATE }} className="text-white">
           <th
             scope="col"
             className="rounded-tl px-2 py-1 text-left text-xs font-semibold uppercase tracking-wide"
@@ -178,15 +187,7 @@ function Category({
   );
 }
 
-function Tables({
-  view,
-  team,
-  colour,
-}: {
-  view: CoachView;
-  team: TeamStats;
-  colour: string;
-}) {
+function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
   const n = team.matches;
   const t = team.numbers;
   const autoS = t.autoSuccessful.sum;
@@ -200,7 +201,6 @@ function Tables({
     <Category
       id="auto"
       title="Auto"
-      colour={colour}
       key_={
         <>
           <NumberRow
@@ -259,7 +259,6 @@ function Tables({
     <Category
       id="teleop"
       title="Teleop and End game"
-      colour={colour}
       key_={
         <>
           <NumberRow
@@ -312,7 +311,6 @@ function Tables({
     <Category
       id="fouls"
       title="Fouls"
-      colour={colour}
       worst
       key_={
         <ValueRow
@@ -508,7 +506,7 @@ export function TeamQuadrant({ index }: { index: number }) {
             <WinnerContext.Provider
               value={{ mine: red ? 'red' : 'blue', winner }}
             >
-              <Tables view={view} team={stats} colour={colour} />
+              <Tables view={view} team={stats} />
             </WinnerContext.Provider>
           </div>
         </>

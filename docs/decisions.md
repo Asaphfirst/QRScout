@@ -310,3 +310,8 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 ## D44. Coach page freshness line leads with the highest match number (Asaph, 2026-12-03)
 
 - Asaph's Sheet had match 1 of team 18360 as the last row received, so the line said "match 1". What matters is the match number, so the line now says "Latest match with data: 6" (the highest match number in the Sheet). The last record received (its time, match and team) stays after it, because the time still shows how fresh the data is. Page change only. The Sheet script is unchanged.
+
+## D45. Coach page colours (Asaph, 2026-12-03)
+
+- Too much red and blue. Red and blue now appear only on the alliance line and label at the top of each quadrant, the estimate bar, and the winner highlight. The period title bars (Auto, Teleop and End game, Fouls) are slate grey with white text in every quadrant, and table rows alternate light grey.
+- Winner highlight changed from a solid fill to a light tint of the alliance colour with bold coloured text (Asaph: "Go ahead"). Replaces the solid fill in D43.
