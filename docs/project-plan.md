@@ -15,7 +15,7 @@ Boxes are ticked only when Asaph says "approved" at the gate. Full detail for ea
   - [x] README credit: dropped by Asaph, footer logo stays, see D14
   - [x] Push, enable GitHub Actions and Pages on the fork, check the live address (https://asaphfirst.github.io/QRScout/)
   - [x] Asaph's iPhone test (checklist in docs/google-sheet-setup.md): steps 1 to 3 passed, step 4 (offline) reported as failing on reload
-- [ ] Milestone 1B (steps 0 to 3 approved; clean-up before real scouting still open): Phone sends to the Sheet over the internet (added at Asaph's request on 2026-12-02; starts only after Milestone 1 is approved)
+- [ ] Milestone 1B (steps 0 to 3 approved; Sheet clean-up and real passcode reported done by Asaph 2026-12-03; final phone test, scouter ID approval and phone list still open): Phone sends to the Sheet over the internet (added at Asaph's request on 2026-12-02; starts only after Milestone 1 is approved)
   - Proof first: one fake row from the live app to the Sheet, to find out whether the school Google account allows an Apps Script web address
   - [x] Step 2, save on the phone (Commit saves first, repeat warning, QR picture with match and team, Save QR to Photos). Approved by Asaph on 2026-12-02 after a phone test in Chrome. Send button and queue come in step 3 (D22, D23).
   - [x] Step 3, automatic sending, saved matches list, passcode, replace in Sheet (D26, D27, D28, D29). Approved by Asaph on 2026-12-03 after phone tests in a private tab (send, update banner). Not yet tested on a real phone: airplane-mode send, Android.

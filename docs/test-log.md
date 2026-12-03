@@ -219,3 +219,8 @@ Not tested (my browser pane cannot register a service worker): the real update f
 - "From my phone it works in a private tab." Not itemised: which steps (passcode box, Sent message, row in the Raw tab, repeat or replace, reopening the QR) were checked is not recorded.
 - The Raw tab screenshots show a repeat sent as a correction adds a new row and marks the older one Replaced (as designed, see D27). Asaph expected an overwrite in place. Open question: keep (recommended) or overwrite.
 - Not yet reported: laptop, normal (non-private) tab, banner test, wrong passcode, Android.
+
+## Clean-up before real scouting (2026-12-03), reported by Asaph in chat
+
+- Asaph reports the clean-up is done: test rows and the ProofTest tab removed from the Sheet, and the real passcode set by Asaph, who is keeping it private.
+- Not reported, so not recorded as done: the final test (one record from a phone with the new passcode), scouter ID approval with Pymble IT, and the Android and iPhone list.
