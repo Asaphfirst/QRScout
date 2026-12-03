@@ -26,6 +26,9 @@ function percent(part: number, whole: number): string {
 /** Neutral colour for the period title bars. Red and blue are kept for the alliances. */
 const SLATE = '#475569';
 
+/** True in the All view, where three small tables sit side by side and everything is tighter. */
+const CompactContext = createContext(false);
+
 type Totals = { sum: number; max: number };
 
 /** Which side (if any) is ahead in each row, and which side this quadrant is on. */
@@ -73,23 +76,28 @@ function Cell({
 function NumberRow({
   id,
   label,
+  short,
   total,
   matches,
 }: {
   id: string;
   label: string;
+  /** Shorter wording for the All view. */
+  short?: string;
   total: Totals;
   matches: number;
 }) {
+  const compact = useContext(CompactContext);
+  const py = compact ? 'py-0.5 text-xs' : 'py-1 text-sm';
   return (
     <tr className="border-b border-border/60 last:border-0 odd:bg-muted/50">
-      <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
-        {label}
+      <th scope="row" className={`${py} pl-2 pr-1 text-left font-normal`}>
+        {compact && short ? short : label}
       </th>
-      <Cell id={id} className="px-1 text-right text-sm tabular-nums">
+      <Cell id={id} className={`px-1 text-right tabular-nums ${py}`}>
         <strong>{oneDecimal(total.sum / matches)}</strong>
       </Cell>
-      <Cell id={id} className="py-1 pl-1 pr-2 text-right text-sm tabular-nums">
+      <Cell id={id} className={`pl-1 pr-2 text-right tabular-nums ${py}`}>
         <strong>{total.max}</strong>
       </Cell>
     </tr>
@@ -100,21 +108,25 @@ function NumberRow({
 function ValueRow({
   id,
   label,
+  short,
   value,
 }: {
   id?: string;
   label: string;
+  short?: string;
   value: string;
 }) {
+  const compact = useContext(CompactContext);
+  const py = compact ? 'py-0.5 text-xs' : 'py-1 text-sm';
   return (
     <tr className="border-b border-border/60 last:border-0 odd:bg-muted/50">
-      <th scope="row" className="py-1 pl-2 pr-1 text-left text-sm font-normal">
-        {label}
+      <th scope="row" className={`${py} pl-2 pr-1 text-left font-normal`}>
+        {compact && short ? short : label}
       </th>
       <Cell
         id={id ?? ''}
         colSpan={2}
-        className="py-1 pl-1 pr-2 text-right text-sm tabular-nums"
+        className={`pl-1 pr-2 text-right tabular-nums ${py}`}
       >
         <strong>{value}</strong>
       </Cell>
@@ -126,27 +138,33 @@ function ValueRow({
 function Category({
   id,
   title,
+  shortTitle,
   worst,
   key_,
   more,
 }: {
   id: Expandable;
   title: string;
+  /** Shorter title for the All view. */
+  shortTitle?: string;
   /** Label the second number column "Most" (fouls) instead of "Best". */
   worst?: boolean;
   key_: React.ReactNode;
   more: React.ReactNode;
 }) {
   const open = useCoachState(s => s.expanded[id]);
+  const compact = useContext(CompactContext);
   return (
-    <table className="mt-3 w-full border-collapse first:mt-0">
+    <table
+      className={`w-full border-collapse ${compact ? '' : 'mt-3 first:mt-0'}`}
+    >
       <thead>
         <tr style={{ backgroundColor: SLATE }} className="text-white">
           <th
             scope="col"
             className="rounded-tl px-2 py-1 text-left text-xs font-semibold uppercase tracking-wide"
           >
-            {title}
+            {compact && shortTitle ? shortTitle : title}
           </th>
           <th scope="col" className="px-1 text-right text-xs font-semibold">
             Avg
@@ -170,7 +188,7 @@ function Category({
               type="button"
               variant="ghost"
               size="sm"
-              className="h-7 w-full text-xs"
+              className={`w-full text-xs ${compact ? 'h-6' : 'h-7'}`}
               aria-expanded={open}
               onClick={() =>
                 useCoachState.setState(s => ({
@@ -206,17 +224,20 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
           <NumberRow
             id="autoSuccessful"
             label="Successful launches"
+            short="Launches"
             total={t.autoSuccessful}
             matches={n}
           />
           <ValueRow
             id="autoAccuracy"
             label="Accuracy"
+            short="Accuracy"
             value={percent(autoS, autoS + autoF)}
           />
           <ValueRow
             id="autoLeave"
             label="Left the wall"
+            short="Left wall"
             value={outOf(team.ticks.autoLeave)}
           />
         </>
@@ -226,28 +247,34 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
           <NumberRow
             id="autoFailed"
             label="Failed launches"
+            short="Missed"
             total={t.autoFailed}
             matches={n}
           />
           <ValueRow
             id="autoPark"
             label="Parked"
+            short="Parked"
             value={outOf(team.ticks.autoPark)}
           />
           <ValueRow
             label="Intake from FLOWER: Left"
+            short="Intake L"
             value={outOf(team.ticks.autoIntakeLeft)}
           />
           <ValueRow
             label="Intake from FLOWER: Top"
+            short="Intake T"
             value={outOf(team.ticks.autoIntakeTop)}
           />
           <ValueRow
             label="Intake from FLOWER: Bottom"
+            short="Intake B"
             value={outOf(team.ticks.autoIntakeBottom)}
           />
           <ValueRow
             label="Intake from FLOWER: Right"
+            short="Intake R"
             value={outOf(team.ticks.autoIntakeRight)}
           />
         </>
@@ -259,22 +286,26 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
     <Category
       id="teleop"
       title="Teleop and End game"
+      shortTitle="Teleop and End"
       key_={
         <>
           <NumberRow
             id="teleSuccessful"
             label="Successful launches"
+            short="Launches"
             total={t.teleSuccessful}
             matches={n}
           />
           <ValueRow
             id="teleAccuracyOut"
             label="Accuracy (defence failures left out)"
+            short="Accuracy (no def.)"
             value={percent(teleS, teleS + teleF)}
           />
           <ValueRow
             id="endPark"
             label="Parked at the end"
+            short="End park"
             value={outOf(team.ticks.endPark)}
           />
         </>
@@ -284,22 +315,26 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
           <NumberRow
             id="teleFailed"
             label="Failed launches"
+            short="Missed"
             total={t.teleFailed}
             matches={n}
           />
           <NumberRow
             id="teleFailedDefence"
             label="Failed because of defence"
+            short="Missed (def.)"
             total={t.teleFailedDefence}
             matches={n}
           />
           <ValueRow
             id="teleAccuracyIn"
             label="Accuracy (defence failures counted)"
+            short="Accuracy (all)"
             value={percent(teleS, teleS + teleF + teleD)}
           />
           <ValueRow
             label="Played defence"
+            short="Played def."
             value={outOf(team.ticks.playedDefence)}
           />
         </>
@@ -316,6 +351,7 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
         <ValueRow
           id="foulsTotal"
           label="Fouls in total (all matches)"
+          short="Total fouls"
           value={String(
             t.foulOverPossession.sum + t.foulPinning.sum + t.foulOther.sum,
           )}
@@ -326,6 +362,7 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
           <NumberRow
             id="foulOverPossession"
             label="Over-possession"
+            short="Over-poss."
             total={t.foulOverPossession}
             matches={n}
           />
@@ -338,6 +375,7 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
           <NumberRow
             id="foulOther"
             label="Other major"
+            short="Other"
             total={t.foulOther}
             matches={n}
           />
@@ -348,12 +386,12 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
 
   const commentsOpen = useCoachState(s => s.expanded.comments);
   const comments = (
-    <div className="mt-3">
+    <div className="mt-1">
       <Button
         type="button"
         variant="ghost"
         size="sm"
-        className="h-7 w-full text-xs"
+        className="h-6 w-full text-xs"
         aria-expanded={commentsOpen}
         onClick={() =>
           useCoachState.setState(s => ({
@@ -385,12 +423,14 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
   if (view === 'teleop') return teleop;
   if (view === 'fouls') return fouls;
   return (
-    <>
-      {auto}
-      {teleop}
-      {fouls}
+    <CompactContext.Provider value={true}>
+      <div className="grid grid-cols-3 items-start gap-2">
+        {auto}
+        {teleop}
+        {fouls}
+      </div>
       {comments}
-    </>
+    </CompactContext.Provider>
   );
 }
 
@@ -431,7 +471,7 @@ export function TeamQuadrant({ index }: { index: number }) {
 
   const picker = (
     <Select value={team} onValueChange={choose}>
-      <SelectTrigger aria-label={`Team for quadrant ${index + 1}`}>
+      <SelectTrigger className="h-8" aria-label={`Team for quadrant ${index + 1}`}>
         <SelectValue placeholder="Choose a team" />
       </SelectTrigger>
       <SelectContent>
@@ -471,12 +511,17 @@ export function TeamQuadrant({ index }: { index: number }) {
 
   return (
     <section
-      className="flex min-h-[18rem] flex-col gap-2 rounded-xl border border-border border-t-4 bg-card p-3"
+      className="flex flex-col gap-2 rounded-xl border border-border border-t-4 bg-card p-2"
       style={{ borderTopColor: colour }}
       aria-label={`Quadrant ${index + 1}, ${sideName}, team ${team}`}
     >
       <p className="text-xs font-semibold uppercase" style={{ color: colour }}>
         {sideName}
+        {stats && stats.matches > 0 && (
+          <span className="ml-3 font-normal normal-case text-muted-foreground">
+            Matches scouted: <strong>{stats.matches}</strong>
+          </span>
+        )}
       </p>
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">{picker}</div>
@@ -499,9 +544,6 @@ export function TeamQuadrant({ index }: { index: number }) {
         </p>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">
-            Matches scouted: <strong>{stats.matches}</strong>
-          </p>
           <div>
             <WinnerContext.Provider
               value={{ mine: red ? 'red' : 'blue', winner }}

@@ -51,7 +51,7 @@ function DataStatus() {
 
   return (
     <div
-      className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border px-3 py-2 text-left text-sm ${
+      className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border px-3 py-1 text-left text-sm ${
         old || message
           ? 'border-amber-500 bg-amber-100 text-black'
           : 'border-border bg-secondary'
@@ -134,7 +134,7 @@ export function CoachPage() {
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-2 text-left">
+    <div className="mx-auto flex w-full max-w-none flex-col gap-2 px-3 py-1 text-left">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="font-rhr text-3xl text-primary">Coach view</h1>
         <div className="flex flex-wrap gap-2">{tabs}</div>
@@ -158,7 +158,7 @@ export function CoachPage() {
       )}
       <PredictionBar />
       {/* Reading order: top left, top right, bottom left, bottom right. Left is red, right is blue. */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {[0, 1, 2, 3].map(i => (
           <TeamQuadrant key={i} index={i} />
         ))}

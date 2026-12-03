@@ -66,7 +66,7 @@ export function PredictionBar() {
 
   return (
     <section
-      className="rounded-xl border border-border bg-card p-3"
+      className="rounded-xl border border-border bg-card px-3 py-2"
       aria-label="Estimate of which alliance should win"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -76,13 +76,13 @@ export function PredictionBar() {
         </span>
       </div>
 
-      <div className="mt-2 flex items-center gap-3">
+      <div className="mt-1 flex items-center gap-3">
         <div className="w-28 text-left">
           <div className="text-xs font-semibold" style={{ color: RED }}>
             RED (left)
           </div>
           <div
-            className="text-2xl font-bold tabular-nums"
+            className="text-xl font-bold tabular-nums"
             style={{ color: RED }}
           >
             {red.counted > 0 ? red.points : '-'}
@@ -90,7 +90,7 @@ export function PredictionBar() {
         </div>
 
         <div
-          className="flex h-10 flex-1 overflow-hidden rounded-md border border-border"
+          className="flex h-7 flex-1 overflow-hidden rounded-md border border-border"
           role="img"
           aria-label={
             verdict === 'none'
@@ -128,7 +128,7 @@ export function PredictionBar() {
             BLUE (right)
           </div>
           <div
-            className="text-2xl font-bold tabular-nums"
+            className="text-xl font-bold tabular-nums"
             style={{ color: BLUE }}
           >
             {blue.counted > 0 ? blue.points : '-'}

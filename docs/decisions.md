@@ -315,3 +315,9 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 
 - Too much red and blue. Red and blue now appear only on the alliance line and label at the top of each quadrant, the estimate bar, and the winner highlight. The period title bars (Auto, Teleop and End game, Fouls) are slate grey with white text in every quadrant, and table rows alternate light grey.
 - Winner highlight changed from a solid fill to a light tint of the alliance colour with bold coloured text (Asaph: "Go ahead"). Replaces the solid fill in D43.
+
+## D46. Coach page All view fits one laptop screen (Asaph, 2026-12-03)
+
+- Asaph's screenshot at 1920 wide showed the All view needing a scroll to see all four teams. In the All view, each quadrant now shows Auto, Teleop and End game, and Fouls as three small tables side by side, with shorter labels (for example Launches, Missed, End park, Accuracy (no def.)), tighter rows and smaller text. "Matches scouted" moved up beside the alliance name. The page, status line, estimate bar and quadrants use less padding and the page uses the full screen width.
+- The Auto, Teleop and End game, and Fouls tabs are unchanged and keep the full wording.
+- Measured with made-up data in the browser pane: all four quadrants end about 750 pixels down the page. That fits a 1080 tall screen (Asaph's browser showed about 950 pixels of page). It does not fit a 1366 by 768 screen (about 600 pixels of page). Opening Show more adds height.
