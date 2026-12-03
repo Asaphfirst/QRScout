@@ -22,6 +22,12 @@ export const inputTypeSchema = z
 export const inputBaseSchema = z.object({
   title: z.string().describe('The title of the input'),
   description: z.string().optional().describe('The description of the input'),
+  image: z
+    .string()
+    .optional()
+    .describe(
+      'A picture shown in the (i) pop-up, as a file name in the public folder',
+    ),
   type: inputTypeSchema,
   required: z.boolean().describe('Whether this input is required'),
   code: z.string().describe('A unique code for this input'),
@@ -80,7 +86,10 @@ export const buttonSelectInputSchema = inputBaseSchema.extend({
     .optional()
     .describe('Optional colour (hex) for a choice, by choice name'),
   columns: z.number().optional().default(2).describe('Buttons per row'),
-  defaultValue: z.string().default('').describe('Leave empty so a choice must be made'),
+  defaultValue: z
+    .string()
+    .default('')
+    .describe('Leave empty so a choice must be made'),
 });
 
 export const teamSelectInputSchema = inputBaseSchema.extend({

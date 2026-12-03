@@ -55,6 +55,7 @@ export default function FormSection(props: SectionProps) {
             getFieldValue(input.code) !== ''
           }
           description={input.description}
+          image={input.image}
           key={`${props.name}_${input.title}`}
         >
           <ConfigurableInput

@@ -14,6 +14,8 @@ export interface InputCardProps {
   required: boolean;
   hasValue: boolean;
   description?: string;
+  /** A file in the public folder, shown under the description. */
+  image?: string;
 }
 
 export default function InputCard(
@@ -30,14 +32,23 @@ export default function InputCard(
             {props.title.toUpperCase()}
           </h1>
         </div>
-        {props.description && (
+        {(props.description || props.image) && (
           <Dialog>
             <DialogTrigger asChild>
               <Info className="text-secondary-foreground size-4" />
             </DialogTrigger>
             <DialogContent>
               <DialogTitle>{props.title}</DialogTitle>
-              <DialogDescription>{props.description}</DialogDescription>
+              {props.description && (
+                <DialogDescription>{props.description}</DialogDescription>
+              )}
+              {props.image && (
+                <img
+                  src={`${import.meta.env.BASE_URL}${props.image}`}
+                  alt={`${props.title} picture`}
+                  className="max-h-[60vh] w-full object-contain"
+                />
+              )}
             </DialogContent>
           </Dialog>
         )}

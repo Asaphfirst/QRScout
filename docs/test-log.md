@@ -387,3 +387,13 @@ Not tested: both sides with two teams each on screen, the real Sheet, a phone.
 | Type check and build | Pass |
 
 Not tested: lower-is-better rows in the browser (failed launches and fouls under Show more), one-sided picks, real Sheet.
+
+## Field picture in the (i) pop-up (2026-12-03, phone size 375 wide, browser pane)
+
+| Check | Result |
+| --- | --- |
+| Tap (i) on Starting position shows the text and the field picture, fitted to the width | Pass |
+| Picture file is in the build (dist/field-map.png) and is in the offline cache list | Pass (listed). Airplane mode not tested on a phone |
+| Type check and build | Pass |
+
+Not tested: a real phone, airplane mode with the picture, the other fields still showing text only (not opened).

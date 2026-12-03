@@ -61,6 +61,7 @@
           "description": "Where the robot started, from the scouting team view. The buttons are laid out like the positions: left on the left, right on the right, bottom at the bottom. The choices follow the alliance colour, so choose that first.",
           "type": "button-select",
           "required": true,
+          "image": "field-map.png",
           "code": "startPos",
           "formResetBehavior": "reset",
           "defaultValue": "",

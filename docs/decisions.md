@@ -325,3 +325,10 @@ Asaph chose automatic sending. Claude had recommended a tap on a Send button, be
 ## D47. Winner highlight is green (Asaph, 2026-12-03)
 
 - Cells that are ahead in a row are light green with bold dark green numbers, the same green on both sides. Everything else is plain. Replaces the red and blue tint in D45. Ahead still means the better alliance in that row (lower for failed launches and fouls), as in D43.
+
+## D48. Field picture in the Starting position (i) pop-up (Asaph, 2026-12-03)
+
+- Asaph's field diagram (top, bottom, left, right labels, red and blue alliance areas) is saved as public/field-map.png (148 KB) and shown in the (i) pop-up of Starting position, under the existing text.
+- A new optional "image" setting on any config field names a file in the public folder, so other fields can get a picture later. Only Starting position uses it now.
+- The picture is cached with the app, so it opens offline (png files are in the precache list). Download for a new phone grows by about 150 KB.
+- Config version full-6 and store version 13 (config changed). Saved matches are kept by the usual migration. The Sheet is unaffected.
