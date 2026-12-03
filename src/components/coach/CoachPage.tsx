@@ -9,6 +9,7 @@ import type { CoachView } from '../../store/stats';
 import { useSenderState } from '../../store/send';
 import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
+import { PitPage } from './PitPage';
 import { PredictionBar } from './PredictionBar';
 import { TeamQuadrant } from './TeamQuadrant';
 
@@ -17,6 +18,7 @@ const VIEWS: { id: CoachView; label: string }[] = [
   { id: 'auto', label: 'Auto' },
   { id: 'teleop', label: 'Teleop and End game' },
   { id: 'fouls', label: 'Fouls' },
+  { id: 'pit', label: 'Pit scouting' },
 ];
 
 /** A time like 2026-12-05T01:02:03.000Z shown in this computer's time. */
@@ -156,13 +158,19 @@ export function CoachPage() {
           passcode box at the top of the page.
         </p>
       )}
-      <PredictionBar />
-      {/* Reading order: top left, top right, bottom left, bottom right. Left is red, right is blue. */}
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-        {[0, 1, 2, 3].map(i => (
-          <TeamQuadrant key={i} index={i} />
-        ))}
-      </div>
+      {view === 'pit' ? (
+        <PitPage />
+      ) : (
+        <>
+          <PredictionBar />
+          {/* Reading order: top left, top right, bottom left, bottom right. Left is red, right is blue. */}
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+            {[0, 1, 2, 3].map(i => (
+              <TeamQuadrant key={i} index={i} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

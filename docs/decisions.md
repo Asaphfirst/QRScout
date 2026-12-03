@@ -354,3 +354,6 @@ In the Auto view of each team box, under the Auto numbers, the coach sees what t
 - These use the scouts' passcode, the same as the coach stats, so anyone who can open the coach page can see pit answers and pictures. The scout's name is never sent. Only the Current record for a team is shown.
 - The script only hands out files named team<number>_..., that are JPEG, for the team asked for.
 - Pictures load when tapped, so nothing heavy loads for teams nobody opens. Nothing is kept after the page closes.
+
+## D52. Pit scouting tab on the coach page (Asaph, 2026-12-03)
+A fifth tab, Pit scouting, next to All, Auto, Teleop and Fouls. The coach picks one team (its own picker, separate from the four boxes) and sees everything the pit scout collected: the answers in groups (Drivetrain, Launcher, Intake, Possession, Auto, Teleop), the comment, the auto paths with their labels and the robot photos. The pictures start minimised. A click on a picture's title expands it and only then is it fetched. It uses the same read-only script actions as D51, so no script change. The scout's name is still not shown. The chosen team is remembered on the computer. The Auto view still has its own short pit block (D51).

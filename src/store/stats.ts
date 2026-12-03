@@ -78,7 +78,7 @@ export const useStatsState = createStore<StatsState>(
 );
 
 /** What the coach has picked, kept so a reload keeps the same four teams. */
-export type CoachView = 'all' | 'auto' | 'teleop' | 'fouls';
+export type CoachView = 'all' | 'auto' | 'teleop' | 'fouls' | 'pit';
 
 /** Which categories have Show more switched on. Shared by all four quadrants so their rows line up. */
 export type Expandable = 'auto' | 'teleop' | 'fouls' | 'comments';
@@ -91,6 +91,8 @@ interface CoachState {
   picks: [string, string, string, string];
   view: CoachView;
   expanded: Record<Expandable, boolean>;
+  /** The team shown in the Pit scouting tab. */
+  pitTeam: string;
 }
 
 export const useCoachState = createStore<CoachState>(
@@ -98,6 +100,7 @@ export const useCoachState = createStore<CoachState>(
     picks: ['', '', '', ''],
     view: 'all',
     expanded: { auto: false, teleop: false, fouls: false, comments: false },
+    pitTeam: '',
   },
   'qrScout.coach',
   { version: 1 },
