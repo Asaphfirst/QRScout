@@ -88,7 +88,7 @@ function doPost(e) {
   }
 
   // The pit scouting app has its own passcode (PIT_PASSCODE) and cannot read match data.
-  if (body && (body.pit || body.pitPhoto || body.action === 'pitTeams')) {
+  if (body && (body.pit || body.pitPhoto || body.pitPath || body.action === 'pitTeams')) {
     return pitRequest_(body);
   }
 
@@ -380,6 +380,7 @@ function reply_(obj) {
 var PIT_SHEET_NAME = 'Pit Scouting';
 var PIT_FOLDER_NAME = 'Pit photos';
 var PIT_MAX_PHOTOS = 3;
+var PIT_MAX_PATHS = 5; // auto path drawings from the pit app
 var PIT_MAX_PHOTO_CHARS = 900000; // base64 text, about 670 KB of picture
 
 var PIT_FIELDS = [
@@ -411,7 +412,7 @@ var PIT_FIELDS = [
   { key: 'configVersion', heading: 'Config Version', type: 'text', max: 30 },
   { key: 'recordId', heading: 'Record ID', type: 'id' },
 ];
-var PIT_EXTRA_HEADINGS = ['Photos', 'Received At', 'Status', 'Source'];
+var PIT_EXTRA_HEADINGS = ['Photos', 'Received At', 'Status', 'Source', 'Auto Paths'];
 
 var PCOL = {};
 PIT_FIELDS.forEach(function (f, i) {
@@ -421,6 +422,7 @@ PCOL.photos = PIT_FIELDS.length;
 PCOL.receivedAt = PIT_FIELDS.length + 1;
 PCOL.status = PIT_FIELDS.length + 2;
 PCOL.source = PIT_FIELDS.length + 3;
+PCOL.paths = PIT_FIELDS.length + 4;
 
 function pitRequest_(body) {
   var expected = PropertiesService.getScriptProperties().getProperty('PIT_PASSCODE');
@@ -449,7 +451,10 @@ function pitRequest_(body) {
     if (body.pit) {
       return reply_(savePitRecord_(body.pit));
     }
-    return reply_(savePitPhoto_(body.pitPhoto));
+    if (body.pitPath) {
+      return reply_(savePitPhoto_(body.pitPath, true));
+    }
+    return reply_(savePitPhoto_(body.pitPhoto, false));
   } catch (err) {
     // Any unexpected failure (for example no Drive permission yet) is sent back as a
     // readable message, so the pit app can show it instead of just failing.
@@ -473,6 +478,12 @@ function pitSheet_() {
   }
   if (sheet.getRange(1, 1).getValue() !== PIT_FIELDS[0].heading) {
     return { error: 'the ' + PIT_SHEET_NAME + ' tab has other headings in row 1' };
+  }
+  // The Auto Paths column was added after the others. Its heading is filled in only when
+  // that one cell is empty, so nothing is ever overwritten.
+  var pathHeading = sheet.getRange(1, PCOL.paths + 1);
+  if (pathHeading.getValue() === '') {
+    pathHeading.setValue(PIT_EXTRA_HEADINGS[PIT_EXTRA_HEADINGS.length - 1]);
   }
   return { sheet: sheet };
 }
@@ -532,6 +543,7 @@ function savePitRecord_(record) {
   row.push(Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss'));
   row.push('Current');
   row.push('pit app');
+  row.push('');
   sheet.getRange(lastRow + 1, 1, 1, row.length).setValues([row]);
   return { status: 'ok', recordId: row[PCOL.recordId] };
 }
@@ -560,7 +572,10 @@ function pitFolder_() {
 }
 
 // photo: {recordId, index (1 to 3), teamNumber, data (base64 of a JPEG)}
-function savePitPhoto_(photo) {
+// With isPath true it is a drawing of the robot's auto instead: the same fields plus a label
+// (up to 60 characters), index 1 to 5. It is saved like a photo and linked in Auto Paths.
+function savePitPhoto_(photo, isPath) {
+  var maxIndex = isPath ? PIT_MAX_PATHS : PIT_MAX_PHOTOS;
   if (!photo || typeof photo !== 'object') {
     return { status: 'error', reason: 'no photo' };
   }
@@ -569,8 +584,8 @@ function savePitPhoto_(photo) {
   if (typeof photo.recordId !== 'string' || !/^[A-Za-z0-9_-]{8,60}$/.test(photo.recordId)) {
     return { status: 'error', reason: 'recordId is not valid' };
   }
-  if (!Number.isInteger(index) || index < 1 || index > PIT_MAX_PHOTOS) {
-    return { status: 'error', reason: 'index must be 1 to ' + PIT_MAX_PHOTOS };
+  if (!Number.isInteger(index) || index < 1 || index > maxIndex) {
+    return { status: 'error', reason: 'index must be 1 to ' + maxIndex };
   }
   if (!Number.isInteger(team) || team < 1 || team > 99999) {
     return { status: 'error', reason: 'teamNumber is not valid' };
@@ -580,6 +595,14 @@ function savePitPhoto_(photo) {
   }
   if (!/^[A-Za-z0-9+\/=]+$/.test(photo.data)) {
     return { status: 'error', reason: 'photo is not base64' };
+  }
+  var label = '';
+  if (isPath) {
+    var rawLabel = photo.label === undefined || photo.label === null ? '' : photo.label;
+    if (typeof rawLabel !== 'string' || rawLabel.length > 60) {
+      return { status: 'error', reason: 'label must be text of up to 60 characters' };
+    }
+    label = rawLabel.replace(/[\r\n\t]+/g, ' ').trim();
   }
   var bytes = Utilities.base64Decode(photo.data);
   // A JPEG starts with FF D8 (signed bytes -1 and -40). Anything else is refused.
@@ -602,17 +625,18 @@ function savePitPhoto_(photo) {
   if (!rowNumber) {
     return { status: 'retry', reason: 'the record is not in the sheet yet' };
   }
-  var name = 'team' + team + '_' + photo.recordId.slice(0, 8) + '_' + index + '.jpg';
+  var name = 'team' + team + '_' + photo.recordId.slice(0, 8) + '_' + (isPath ? 'path' : '') + index + '.jpg';
   var folder = pitFolder_();
   var existing = folder.getFilesByName(name);
   var file = existing.hasNext()
     ? existing.next()
     : folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', name));
   var url = file.getUrl();
-  var cell = sheet.getRange(rowNumber, PCOL.photos + 1);
+  var cell = sheet.getRange(rowNumber, (isPath ? PCOL.paths : PCOL.photos) + 1);
   var current = String(cell.getValue() || '');
+  var entry = isPath ? 'Path ' + index + (label ? ': ' + label : '') + ' ' + url : url;
   if (current.indexOf(url) === -1) {
-    cell.setValue(current ? current + '\n' + url : url);
+    cell.setValue(current ? current + '\n' + entry : entry);
   }
   return { status: 'ok', recordId: photo.recordId, index: index };
 }
