@@ -164,24 +164,24 @@
       "default": {
         "light": {
           "background": "0 0% 100%",
-          "foreground": "0 0% 3.9%",
+          "foreground": "217 31% 24.5%",
           "card": "0 0% 100%",
-          "card_foreground": "0 0% 3.9%",
+          "card_foreground": "217 31% 24.5%",
           "popover": "0 0% 100%",
-          "popover_foreground": "0 0% 3.9%",
-          "primary": "354.44 71.3% 47.9%",
-          "primary_foreground": "0 85.7% 97.3%",
-          "secondary": "0 0% 96.1%",
-          "secondary_foreground": "0 0% 9%",
-          "muted": "0 0% 96.1%",
-          "muted_foreground": "0 0% 45.1%",
-          "accent": "0 0% 96.1%",
-          "accent_foreground": "0 0% 9%",
-          "destructive": "0 84.2% 60.2%",
-          "destructive_foreground": "0 0% 98%",
-          "border": "0 0% 89.8%",
-          "input": "0 0% 89.8%",
-          "ring": "354.44 71.3% 47.9%",
+          "popover_foreground": "217 31% 24.5%",
+          "primary": "212.6 100% 20.2%",
+          "primary_foreground": "0 0% 100%",
+          "secondary": "240 100% 96.7%",
+          "secondary_foreground": "212.6 100% 20.2%",
+          "muted": "240 33% 97.6%",
+          "muted_foreground": "217 20% 40%",
+          "accent": "240 100% 96.7%",
+          "accent_foreground": "212.6 100% 20.2%",
+          "destructive": "358 82% 38.6%",
+          "destructive_foreground": "0 0% 100%",
+          "border": "227 24% 92.8%",
+          "input": "227 24% 88%",
+          "ring": "1.9 98% 67.5%",
           "radius": "0.5rem",
           "chart_1": "12 76% 61%",
           "chart_2": "173 58% 39%",
@@ -190,25 +190,25 @@
           "chart_5": "27 87% 67%"
         },
         "dark": {
-          "background": "0 0% 3.9%",
-          "foreground": "0 0% 98%",
-          "card": "0 0% 3.9%",
-          "card_foreground": "0 0% 98%",
-          "popover": "0 0% 3.9%",
-          "popover_foreground": "0 0% 98%",
-          "primary": "354.44 71.3% 47.9%",
-          "primary_foreground": "0 85.7% 97.3%",
-          "secondary": "0 0% 14.9%",
-          "secondary_foreground": "0 0% 98%",
-          "muted": "0 0% 14.9%",
-          "muted_foreground": "0 0% 63.9%",
-          "accent": "0 0% 14.9%",
-          "accent_foreground": "0 0% 98%",
-          "destructive": "0 62.8% 30.6%",
-          "destructive_foreground": "0 0% 98%",
-          "border": "0 0% 14.9%",
-          "input": "0 0% 14.9%",
-          "ring": "354.44 71.3% 47.9%",
+          "background": "212.6 100% 9%",
+          "foreground": "240 100% 96.7%",
+          "card": "212.6 90% 12%",
+          "card_foreground": "240 100% 96.7%",
+          "popover": "212.6 90% 12%",
+          "popover_foreground": "240 100% 96.7%",
+          "primary": "1.9 98% 67.5%",
+          "primary_foreground": "212.6 100% 12%",
+          "secondary": "212.6 70% 18%",
+          "secondary_foreground": "240 100% 96.7%",
+          "muted": "212.6 70% 18%",
+          "muted_foreground": "227 24% 75%",
+          "accent": "212.6 70% 18%",
+          "accent_foreground": "240 100% 96.7%",
+          "destructive": "358 82% 45%",
+          "destructive_foreground": "0 0% 100%",
+          "border": "212.6 60% 22%",
+          "input": "212.6 60% 22%",
+          "ring": "1.9 98% 67.5%",
           "radius": "0.5rem",
           "chart_1": "220 70% 50%",
           "chart_2": "160 60% 45%",
@@ -241,6 +241,10 @@
                       "type": "string",
                       "description": "The description of the input"
                     },
+                    "image": {
+                      "type": "string",
+                      "description": "A picture shown in the (i) pop-up, as a file name in the public folder"
+                    },
                     "type": {
                       "type": "string",
                       "const": "counter"
@@ -256,6 +260,10 @@
                     "disabled": {
                       "type": "boolean",
                       "description": "Whether this input is disabled"
+                    },
+                    "showWhenAlliance": {
+                      "type": "string",
+                      "description": "Show this input only when the alliance field has this value (for example Red). It is reset to its default while hidden."
                     },
                     "formResetBehavior": {
                       "type": "string",
@@ -303,6 +311,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "multi-counter"
@@ -315,6 +326,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -342,6 +356,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "text"
@@ -355,6 +372,9 @@
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
                     },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -362,6 +382,10 @@
                       "type": "string",
                       "default": "",
                       "description": "The default value"
+                    },
+                    "singleLine": {
+                      "type": "boolean",
+                      "description": "Show a one line box instead of a large text area"
                     },
                     "min": {
                       "type": "number",
@@ -389,6 +413,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "number"
@@ -402,13 +429,24 @@
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
                     },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
                     "defaultValue": {
-                      "type": "number",
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string",
+                          "const": ""
+                        }
+                      ],
                       "default": 0,
-                      "description": "The default value"
+                      "description": "The default value. Use an empty text for a blank field."
                     },
                     "min": {
                       "type": "number",
@@ -436,6 +474,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "select"
@@ -448,6 +489,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -482,6 +526,181 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "team-select"
+                    },
+                    "required": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/required"
+                    },
+                    "code": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/code"
+                    },
+                    "disabled": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "formResetBehavior": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
+                    },
+                    "defaultValue": {
+                      "type": "string",
+                      "default": "",
+                      "description": "The default value. Leave empty so a team must be chosen"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "type",
+                    "required",
+                    "code"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/title"
+                    },
+                    "description": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
+                    },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "button-select"
+                    },
+                    "required": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/required"
+                    },
+                    "code": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/code"
+                    },
+                    "disabled": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "formResetBehavior": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
+                    },
+                    "defaultValue": {
+                      "type": "string",
+                      "default": "",
+                      "description": "Leave empty so a choice must be made"
+                    },
+                    "choices": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "The choices"
+                    },
+                    "choicesByAlliance": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Choices that depend on the alliance field. The key is the alliance value, for example Red."
+                    },
+                    "choiceColours": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "Optional colour (hex) for a choice, by choice name"
+                    },
+                    "columns": {
+                      "type": "number",
+                      "default": 2,
+                      "description": "Buttons per row"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "type",
+                    "required",
+                    "code"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/title"
+                    },
+                    "description": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
+                    },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
+                    "type": {
+                      "type": "string",
+                      "const": "tile-select"
+                    },
+                    "required": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/required"
+                    },
+                    "code": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/code"
+                    },
+                    "disabled": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "formResetBehavior": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
+                    },
+                    "defaultValue": {
+                      "type": "string",
+                      "default": "",
+                      "description": "Leave empty so a tile must be chosen"
+                    },
+                    "allowedTiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-F][1-6]$"
+                      },
+                      "description": "Tiles that can be chosen, like A1. Leave out to allow the outer ring of the field."
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "type",
+                    "required",
+                    "code"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/title"
+                    },
+                    "description": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
+                    },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "multi-select"
@@ -494,6 +713,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -529,6 +751,9 @@
                     },
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
+                    },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
                     },
                     "type": {
                       "type": "string",
@@ -543,6 +768,9 @@
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
                     },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -578,6 +806,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "range"
@@ -590,6 +821,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -630,6 +864,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "boolean"
@@ -642,6 +879,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -669,6 +909,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "timer"
@@ -681,6 +924,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -717,6 +963,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "image"
@@ -729,6 +978,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -768,6 +1020,9 @@
                     "description": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/description"
                     },
+                    "image": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/image"
+                    },
                     "type": {
                       "type": "string",
                       "const": "action-tracker"
@@ -780,6 +1035,9 @@
                     },
                     "disabled": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/disabled"
+                    },
+                    "showWhenAlliance": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"

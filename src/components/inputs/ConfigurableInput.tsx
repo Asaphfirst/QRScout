@@ -11,6 +11,7 @@ import SelectInput from './SelectInput';
 import StringInput from './StringInput';
 import ButtonSelectInput from './ButtonSelectInput';
 import TeamSelectInput from './TeamSelectInput';
+import TileSelectInput from './TileSelectInput';
 import TimerInput from './TimerInput';
 import MultiSelectInput from './MultiSelectInput';
 export interface ConfigurableInputProps {
@@ -29,6 +30,8 @@ export default function ConfigurableInput(props: ConfigurableInputProps) {
       return <SelectInput {...props} key={props.code} />;
     case 'button-select':
       return <ButtonSelectInput {...props} key={props.code} />;
+    case 'tile-select':
+      return <TileSelectInput {...props} key={props.code} />;
     case 'team-select':
       return <TeamSelectInput {...props} key={props.code} />;
     case 'number':

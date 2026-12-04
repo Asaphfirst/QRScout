@@ -386,3 +386,12 @@ The pit app now records which field tiles a team shoots from (pit-scouting D14).
 
 ## D58. Auto paths side by side in the Pit scouting tab (Asaph, 2026-12-04)
 The auto paths of a team now sit next to each other instead of in one column: two across on a medium screen and three across on a wide one (one column on a phone). Each path still starts folded and opens on a click. Two buttons, Show all paths and Minimise all, open or fold every path at once when a team has more than one. The Auto view's pit block is unchanged (it shows one picture at a time under its Path buttons, because the team boxes are narrow).
+
+## D59. Starting position is one highlighted field tile (Asaph, 2026-12-04)
+Starting position in the match form is no longer a list of word buttons. The scout sees the field with its 6 by 6 tiles and taps the tile the robot started on. The chosen tile is filled in the alliance colour (red or blue), so the alliance must be chosen first, as before. Only ONE tile can be chosen: tapping another tile moves the choice, it never adds a second.
+- Only the outer ring of 20 tiles can be chosen (first and last column, first and last row). The 16 inner tiles are greyed out and ignore taps. Asaph chose this. Which tiles each alliance may start on is not set separately, so a Red robot can pick a tile on the Blue side. Say if that needs a per alliance list (the config has an allowedTiles list ready for it).
+- Tile names: columns A to F from the left, rows 1 to 6 from the top, as the field picture is drawn. The saved value is the tile name, for example C1, in the same Starting Position column.
+- New input type, tile-select (config/ftc/config.json, TileSelectInput.tsx). The generated schema.json files were regenerated, which also brought them up to date with earlier changes.
+- Sheet script: Starting Position accepts the 20 tile names. The six old words (Top, Top left and so on) are still accepted so a match saved on a phone before the change still sends. Old rows in the Sheet keep their words.
+- Config version full-8, store version 15 (phones pick up the new form, the old saved state is backed up first).
+- Nothing on the coach page used the starting position, so nothing there changed.

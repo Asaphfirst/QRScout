@@ -16,6 +16,21 @@ var SHEET_NAME = 'Raw';
 var TEAMS_SHEET_NAME = 'List of teams';
 var TIME_ZONE = 'Australia/Sydney';
 
+// Starting position is a field tile now: the outer ring of the 6 by 6 field (columns A to F from
+// the left, rows 1 to 6 from the top), for example C1. The old words are still accepted so a
+// match saved on a phone before the change still sends.
+var START_CHOICES = (function () {
+  var list = ['Top', 'Top left', 'Bottom left', 'Bottom right', 'Top right', 'Bottom'];
+  'ABCDEF'.split('').forEach(function (c, ci) {
+    for (var r = 1; r <= 6; r++) {
+      if (ci === 0 || ci === 5 || r === 1 || r === 6) {
+        list.push(c + r);
+      }
+    }
+  });
+  return list;
+})();
+
 var FIELDS = [
   { key: 'matchNumber', heading: 'Match Number', type: 'int', min: 1, max: 999 },
   { key: 'teamNumber', heading: 'Team Number', type: 'int', min: 1, max: 99999 },
@@ -25,7 +40,7 @@ var FIELDS = [
     key: 'startPos',
     heading: 'Starting Position',
     type: 'choice',
-    choices: ['Top', 'Top left', 'Bottom left', 'Bottom right', 'Top right', 'Bottom'],
+    choices: START_CHOICES,
   },
   { key: 'autoSuccessful', heading: 'Auto Successful Launches', type: 'int', min: 0, max: 200 },
   { key: 'autoFailed', heading: 'Auto Failed Launches', type: 'int', min: 0, max: 200 },

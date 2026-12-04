@@ -58,36 +58,13 @@
         },
         {
           "title": "Starting position",
-          "description": "Where the robot started, from the scouting team view. The buttons are laid out like the positions: left on the left, right on the right, bottom at the bottom. The choices follow the alliance colour, so choose that first.",
-          "type": "button-select",
+          "description": "Tap the tile the robot started on, from the scouting team view. Only one tile can be chosen and only the tiles around the edge of the field are allowed. The tile shows in the alliance colour, so choose the alliance first.",
+          "type": "tile-select",
           "required": true,
           "image": "field-map.png",
           "code": "startPos",
           "formResetBehavior": "reset",
-          "defaultValue": "",
-          "choices": {
-            "Top": "Top",
-            "Top left": "Top left",
-            "Bottom left": "Bottom left",
-            "Bottom right": "Bottom right",
-            "Top right": "Top right",
-            "Bottom": "Bottom"
-          },
-          "columns": 2,
-          "choicesByAlliance": {
-            "Red": {
-              "Top left": "Top left",
-              "Top": "Top",
-              "Bottom left": "Bottom left",
-              "Bottom": "Bottom"
-            },
-            "Blue": {
-              "Top": "Top",
-              "Top right": "Top right",
-              "Bottom": "Bottom",
-              "Bottom right": "Bottom right"
-            }
-          }
+          "defaultValue": ""
         }
       ]
     },

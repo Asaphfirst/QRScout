@@ -446,3 +446,8 @@ Not tested: the real Sheet and Drive, a laptop screen at real size.
 ## Auto paths side by side (2026-12-04)
 Browser pane, coach Pit scouting tab, pretend script with three paths and fake passcode: at 1024 pixels wide the paths sit two across, at 1440 three across. Show all paths opens all three and fetches each picture once (path 1, 2, 3), Minimise all folds them again. Type check and build pass. The pictures in this test were 1 pixel fakes, so the real picture size across three columns is not checked.
 Not tested: real pictures on a real laptop screen.
+
+## Starting position as a field tile (2026-12-04)
+Sheet script, node: 11 new checks pass (20 outer tiles plus the 6 old words, the inner tiles B3 and E4 are not on offer, C1, F4, A6 and the old "Top left" are accepted, B3, G1, A7, empty and lower case c1 are refused). 74 pit checks, 17 match stats checks and 15 defence checks still pass.
+Browser pane, match form, fake nothing sent: before an alliance is chosen it says to pick the alliance colour first; after Red there are 36 tiles, 16 of them greyed; tapping A1 chooses it, tapping the inner B3 changes nothing, tapping F6 moves the choice to F6 so exactly one tile is highlighted; the highlight is #B31217 for Red and turns #002F67 when the alliance is switched to Blue. Type check and build pass.
+Not tested: Commit and the QR or send with a tile (the existing required check should block an empty tile), a real finger on an iPhone, the real Sheet.

@@ -9,6 +9,7 @@ export const inputTypeSchema = z
     'select',
     'team-select',
     'button-select',
+    'tile-select',
     'counter',
     'multi-counter',
     'timer',
@@ -93,6 +94,20 @@ export const buttonSelectInputSchema = inputBaseSchema.extend({
     .string()
     .default('')
     .describe('Leave empty so a choice must be made'),
+});
+
+export const tileSelectInputSchema = inputBaseSchema.extend({
+  type: z.literal('tile-select'),
+  allowedTiles: z
+    .array(z.string().regex(/^[A-F][1-6]$/))
+    .optional()
+    .describe(
+      'Tiles that can be chosen, like A1. Leave out to allow the outer ring of the field.',
+    ),
+  defaultValue: z
+    .string()
+    .default('')
+    .describe('Leave empty so a tile must be chosen'),
 });
 
 export const teamSelectInputSchema = inputBaseSchema.extend({
@@ -215,6 +230,7 @@ export const sectionSchema = z.object({
       selectInputSchema,
       teamSelectInputSchema,
       buttonSelectInputSchema,
+      tileSelectInputSchema,
       multiSelectInputSchema,
       checkboxSelectInputSchema,
       rangeInputSchema,
@@ -371,6 +387,7 @@ export type InputTypes = z.infer<typeof inputTypeSchema>;
 export type InputBase = z.infer<typeof inputBaseSchema>;
 export type SelectInputData = z.infer<typeof selectInputSchema>;
 export type ButtonSelectInputData = z.infer<typeof buttonSelectInputSchema>;
+export type TileSelectInputData = z.infer<typeof tileSelectInputSchema>;
 export type TeamSelectInputData = z.infer<typeof teamSelectInputSchema>;
 export type MultiSelectInputData = z.infer<typeof multiSelectInputSchema>;
 export type CheckboxSelectInputData = z.infer<typeof checkboxSelectInputSchema>;
