@@ -430,3 +430,6 @@ The match form has a new Practice match tick right under Match number (config co
 
 ## D69. A +4 button on the successful launches counters (Asaph, 2026-12-04)
 The Successful launches counter in Auto and in Teleop now has a second plus button, +4, after the ordinary +. It adds 4 at a time, for fast launches. The - button still takes away 1. Failed launches counters are unchanged. It is a counter setting, bigStep, in config/ftc/config.json, so any counter can get one. It respects the same minimum and maximum. Config version full-10, store version 17 (phones pick up the new form, the old saved state is backed up first). No Sheet script change.
+
+## D70. Two taped tiles are not legal starts (Asaph, 2026-12-04)
+The tile with the taped box is not a legal starting position: A2 for Red and F5 for Blue (the boxes outlined in each alliance colour on the field picture). They are now greyed out and ignore taps, so Red has 9 start tiles (A1, B1, C1, A3, A4, A5, A6, B6, C6) and Blue has 9 (D1, E1, F1, F2, F3, F4, D6, E6, F6). Changing the alliance clears a chosen tile that is not legal for the new alliance. This builds on D67. The Sheet script still accepts any ring tile, so an old row with A2 or F5 is not refused. Which tile is which is read from the field picture, so say if one is wrong.

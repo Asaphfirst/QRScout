@@ -473,3 +473,6 @@ Not tested: a real phone saving a practice record to the real Sheet, how the num
 
 ## +4 button (2026-12-04)
 Browser pane, match form: both Successful launches counters show +, then +4. In Auto, +4 twice then + gave 9; in Teleop, +4 once gave 4. The three buttons fit inside the card at the test width (1024 pixel window). Type check and build pass. Not tested: on a narrow phone screen (the row is three buttons wide plus the number).
+
+## Taped start tiles disabled (2026-12-04)
+Browser pane, match form: Red enables A1, B1, C1, A3, A4, A5, A6, B6, C6 and tapping A2 does nothing, A3 can be chosen. Blue enables D1, E1, F1, F2, F3, F4, D6, E6, F6, tapping F5 does nothing and F4 can be chosen. Type check and build pass.

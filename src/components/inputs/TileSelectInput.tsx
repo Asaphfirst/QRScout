@@ -33,6 +33,12 @@ const SIDE_COLUMNS: Record<string, string[]> = {
   Blue: ['D', 'E', 'F'],
 };
 
+/** Tiles with a tape marking that are not a legal start (the loading box taped on each side). */
+const NOT_LEGAL: Record<string, string[]> = {
+  Red: ['A2'],
+  Blue: ['F5'],
+};
+
 /** The outer ring of tiles: the first and last column and the first and last row. */
 export const OUTER_RING = COLS.flatMap((c, ci) =>
   [1, 2, 3, 4, 5, 6]
@@ -68,7 +74,13 @@ export default function TileSelectInput(props: ConfigurableInputProps) {
   // Changing the alliance clears a start tile that is on the other side of the field.
   useEffect(() => {
     const cols = alliance ? SIDE_COLUMNS[alliance] : undefined;
-    if (value && cols && !cols.includes(value[0])) setValue('');
+    if (
+      value &&
+      ((cols && !cols.includes(value[0])) ||
+        (alliance && NOT_LEGAL[alliance]?.includes(value)))
+    ) {
+      setValue('');
+    }
   }, [alliance]);
 
   if (!data) {
@@ -78,7 +90,9 @@ export default function TileSelectInput(props: ConfigurableInputProps) {
   const sideCols = alliance ? SIDE_COLUMNS[alliance] : undefined;
   const allowed = new Set(
     (data.allowedTiles ?? OUTER_RING).filter(
-      n => !sideCols || sideCols.includes(n[0]),
+      n =>
+        (!sideCols || sideCols.includes(n[0])) &&
+        !(alliance && NOT_LEGAL[alliance]?.includes(n)),
     ),
   );
   const colour = alliance ? ALLIANCE_COLOURS[alliance] : undefined;
