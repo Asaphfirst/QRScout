@@ -433,3 +433,12 @@ The Successful launches counter in Auto and in Teleop now has a second plus butt
 
 ## D70. Two taped tiles are not legal starts (Asaph, 2026-12-04)
 The tile with the taped box is not a legal starting position: A2 for Red and F5 for Blue (the boxes outlined in each alliance colour on the field picture). They are now greyed out and ignore taps, so Red has 9 start tiles (A1, B1, C1, A3, A4, A5, A6, B6, C6) and Blue has 9 (D1, E1, F1, F2, F3, F4, D6, E6, F6). Changing the alliance clears a chosen tile that is not legal for the new alliance. This builds on D67. The Sheet script still accepts any ring tile, so an old row with A2 or F5 is not refused. Which tile is which is read from the field picture, so say if one is wrong.
+
+## D71. Drivetrains tab on the coach page (Asaph, 2026-12-04)
+A new read only tab, Drivetrains, after Pit scouting. It changes no data and uses the Sheet script exactly as it is (no Code.gs change): it asks for the pit view of each team that already has a pit record (the list comes from the stats the page already loads) and reads Drivetrain, Drive Ratio and Drive Motors.
+- Four boxes, one per group: Swerve top left, Mecanum top right, Tank bottom left, anything else (Other, or not stated) bottom right. The order of the groups is the order Asaph asked for.
+- Inside a box the fastest drivetrain is first. A lower ratio is faster, so 1:1 comes before 19:1. The ratio is read from what the pit scout typed: 5:1, 5.2:1, 19/1, 20 to 1 or just 19 (meaning 19:1). Anything that cannot be read goes last. Equal ratios: more motors first, then lower team number.
+- Each line shows the rank in its box, team number and name, the ratio as typed, and the number of motors. For Other the scout's description is shown under the name.
+- Each box scrolls on its own and is sized so all four fit on a laptop screen.
+- Teams with no pit record yet are not listed. Teams are asked for four at a time so the Sheet is not flooded. A Reload button asks again.
+- Ratio ties and the meaning of a ratio such as 1:19 (read as 0.05, so very fast) follow the simple rule above: first figure divided by the second.

@@ -476,3 +476,7 @@ Browser pane, match form: both Successful launches counters show +, then +4. In 
 
 ## Taped start tiles disabled (2026-12-04)
 Browser pane, match form: Red enables A1, B1, C1, A3, A4, A5, A6, B6, C6 and tapping A2 does nothing, A3 can be chosen. Blue enables D1, E1, F1, F2, F3, F4, D6, E6, F6, tapping F5 does nothing and F4 can be chosen. Type check and build pass.
+
+## Drivetrains tab (2026-12-04)
+Browser pane, pretend network and 14 fake teams, nothing sent to the real Sheet: Swerve showed 1:1, 5:1 (8 motors), 5:1 (4 motors), 19:1, then the team with no ratio last. Mecanum 1:1, 3.5:1, 12:1. Tank 5:1, 5.2:1, 19:1, then "20 to 1". Other showed its description. Each line had rank, team and name, ratio and motors. Type check and build pass.
+Not tested: the real Sheet (how long 30 or more teams take to load), a real laptop screen.

@@ -10,6 +10,7 @@ import { useSenderState } from '../../store/send';
 import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
 import { DefencePage } from './DefencePage';
+import { DrivetrainPage } from './DrivetrainPage';
 import { PitPage } from './PitPage';
 import { RankingPage } from './RankingPage';
 import { PredictionBar } from './PredictionBar';
@@ -22,6 +23,7 @@ const VIEWS: { id: CoachView; label: string }[] = [
   { id: 'teleop', label: 'Teleop and End game' },
   { id: 'fouls', label: 'Fouls' },
   { id: 'pit', label: 'Pit scouting' },
+  { id: 'drivetrain', label: 'Drivetrains' },
   { id: 'defence', label: 'Defence' },
   { id: 'ranking', label: 'Ranking' },
 ];
@@ -177,6 +179,8 @@ export function CoachPage() {
       )}
       {view === 'pit' ? (
         <PitPage />
+      ) : view === 'drivetrain' ? (
+        <DrivetrainPage />
       ) : view === 'defence' ? (
         <DefencePage />
       ) : view === 'ranking' ? (
