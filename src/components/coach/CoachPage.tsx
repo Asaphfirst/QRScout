@@ -17,6 +17,7 @@ import { TeamQuadrant } from './TeamQuadrant';
 
 const VIEWS: { id: CoachView; label: string }[] = [
   { id: 'all', label: 'All' },
+  { id: 'shooting', label: 'Shooting positions' },
   { id: 'auto', label: 'Auto' },
   { id: 'teleop', label: 'Teleop and End game' },
   { id: 'fouls', label: 'Fouls' },
@@ -170,7 +171,7 @@ export function CoachPage() {
         <RankingPage />
       ) : (
         <>
-          <PredictionBar />
+          {view !== 'shooting' && <PredictionBar />}
           {/* Reading order: top left, top right, bottom left, bottom right. Left is red, right is blue. */}
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             {[0, 1, 2, 3].map(i => (

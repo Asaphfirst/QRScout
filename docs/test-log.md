@@ -455,3 +455,7 @@ Not tested: Commit and the QR or send with a tile (the existing required check s
 ## Preferred tile on the coach page (2026-12-04)
 Sheet script, node: 80 pit checks pass including preferred tile saving, validation and the coach view. Type check and build pass. The coach page display was not opened in a browser with a fake pitView in this test.
 Not tested: the real Sheet after redeploy.
+
+## Shooting positions tab (2026-12-04)
+Browser pane, pretend network and passcode, nothing sent to the real Sheet: the tab appears between All and Auto. With teams 1111 and 2222 picked, 1111 (tiles B3, C4, preferred C4) showed "Shoots from: B3, C4. Prefers: C4 (orange)" and its picture loaded by itself; 2222 (no tiles) said no shooting positions were marked. Type check and build pass.
+Not tested: the real Sheet after redeploy, a real laptop screen layout of four pictures.

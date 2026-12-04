@@ -6,6 +6,7 @@ import type { CoachView, Expandable, TeamStats } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Button } from '../ui/button';
 import { PitAuto } from './PitAuto';
+import { PitShooting } from './PitShooting';
 import {
   Select,
   SelectContent,
@@ -535,7 +536,9 @@ export function TeamQuadrant({ index }: { index: number }) {
           Clear
         </Button>
       </div>
-      {!data ? (
+      {view === 'shooting' ? (
+        <PitShooting team={team} />
+      ) : !data ? (
         <p className="text-sm text-muted-foreground">
           The stats have not loaded yet.
         </p>
