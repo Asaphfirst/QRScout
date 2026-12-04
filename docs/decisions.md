@@ -413,3 +413,6 @@ On a wide screen the four team boxes on the Shooting positions tab sit in one ro
 
 ## D65. Red left, blue right on the Shooting positions tab (Asaph, 2026-12-04)
 In the one-row layout the boxes are shown red, red, blue, blue from the left (the two red teams are quadrants 1 and 3, the two blue are 2 and 4). The team pickers keep their quadrant numbers. On a narrow window the usual two by two layout is unchanged.
+
+## D66. Ties are grey in the comparison tables (Asaph, 2026-12-04)
+Where red and blue have the same value in a row of the Auto, Teleop and End game and Fouls tables, both cells now turn light grey. Before, a tie showed no colour at all. The green for the side that is ahead is unchanged. Rows that are not compared (such as FLOWER intake) stay plain. Two sides that both have 0 fouls count as a tie too.

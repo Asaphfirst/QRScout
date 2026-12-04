@@ -459,3 +459,6 @@ Not tested: the real Sheet after redeploy.
 ## Shooting positions tab (2026-12-04)
 Browser pane, pretend network and passcode, nothing sent to the real Sheet: the tab appears between All and Auto. With teams 1111 and 2222 picked, 1111 (tiles B3, C4, preferred C4) showed "Shoots from: B3, C4. Prefers: C4 (orange)" and its picture loaded by itself; 2222 (no tiles) said no shooting positions were marked. Type check and build pass.
 Not tested: the real Sheet after redeploy, a real laptop screen layout of four pictures.
+
+## Grey for ties (2026-12-04)
+Node check of the comparison code: equal values give "tie", 5 against 3 launches gives red, an unknown row gives nothing. Type check passes. Not looked at in a browser.

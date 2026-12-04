@@ -7,7 +7,7 @@ import type { NumberKey, TeamStats, TickKey } from './stats';
  * up (two teams that each average 2 launches make 4), rates are added up the
  * same way, and accuracy is pooled (all successful over all launches). The
  * side with the better value wins the row. Rows with no clear "better" (FLOWER
- * intake, played defence) are not compared. Equal values give no winner.
+ * intake, played defence) are not compared. Equal values are a tie, shown in grey.
  */
 export type Side = 'red' | 'blue';
 
@@ -78,11 +78,12 @@ export function rowWinner(
   id: string,
   red: TeamStats[],
   blue: TeamStats[],
-): Side | null {
+): Side | 'tie' | null {
   const m = METRICS[id];
   if (!m || red.length === 0 || blue.length === 0) return null;
   const r = m.value(red);
   const b = m.value(blue);
-  if (r === null || b === null || Math.abs(r - b) < 1e-9) return null;
+  if (r === null || b === null) return null;
+  if (Math.abs(r - b) < 1e-9) return 'tie';
   return r > b === m.higher ? 'red' : 'blue';
 }

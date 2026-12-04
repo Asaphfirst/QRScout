@@ -36,7 +36,7 @@ type Totals = { sum: number; max: number };
 /** Which side (if any) is ahead in each row, and which side this quadrant is on. */
 const WinnerContext = createContext<{
   mine: Side;
-  winner: (id: string) => Side | null;
+  winner: (id: string) => Side | 'tie' | null;
 }>({ mine: 'red', winner: () => null });
 
 /** A number cell. The side that is ahead in the row gets a light green tint and bold dark green text (the same green on both sides). */
@@ -52,7 +52,9 @@ function Cell({
   children: React.ReactNode;
 }) {
   const { mine, winner } = useContext(WinnerContext);
-  const ahead = winner(id) === mine;
+  const result = winner(id);
+  const ahead = result === mine;
+  const tied = result === 'tie';
   return (
     <td
       colSpan={colSpan}
@@ -63,7 +65,9 @@ function Cell({
               backgroundColor: 'rgba(22, 163, 74, 0.18)',
               color: '#166534',
             }
-          : undefined
+          : tied
+            ? { backgroundColor: 'rgba(100, 116, 139, 0.22)', color: '#334155' }
+            : undefined
       }
     >
       {children}
