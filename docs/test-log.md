@@ -483,3 +483,6 @@ Not tested: the real Sheet (how long 30 or more teams take to load), a real lapt
 
 ## Drivetrains tab layout (2026-12-04)
 Browser pane, fake teams: three boxes, Swerve top left, Tank below it and Mecanum on the right at twice the height (504 against 252 pixels). Two fake teams with Other or no drivetrain were left out and counted in the note. Type check and build pass.
+
+## Drivetrain ratios converted to times (2026-12-05)
+Node check of the new code: "Sat Dec 30 1899 19:01:00 GMT+1000 (...)" gives 19:1 (ranked 19), "...05:01:00" gives 5:1, "Sun Dec 31 1899 13:02:01 ..." gives 37:2:1 (not ranked), "Mon Jan 01 1900 02:00:00 ..." gives 50:0. Normal ratios (19:1, 5.2:1, 20 to 1, 1:1, 19) and text like "Gobilda 19.2:1" or "4;30" are unchanged. Type check passes. Not looked at in a browser, and not run against the real Sheet.

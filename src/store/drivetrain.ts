@@ -19,6 +19,8 @@ export interface DriveRow {
   group: DriveGroup;
   /** The ratio as the pit scout typed it, or empty. */
   ratioText: string;
+  /** True when the Sheet had turned the typed ratio into a time and it was rebuilt from that. */
+  converted: boolean;
   /** The ratio as one number for sorting (19:1 is 19, 1:1 is 1), or null if it cannot be read. */
   ratio: number | null;
   motors: number | null;
@@ -33,7 +35,7 @@ export interface DriveRow {
 export function parseRatio(text: string): number | null {
   const t = text.trim().toLowerCase();
   const pair = t.match(
-    /^(\d+(?:\.\d+)?)\s*(?::|\/|to|x)\s*(\d+(?:\.\d+)?)(?!\d)/,
+    /^(\d+(?:\.\d+)?)\s*(?::|\/|to|x)\s*(\d+(?:\.\d+)?)(?![\d.]|:\d)/,
   );
   if (pair) {
     const a = Number(pair[1]);
@@ -42,6 +44,36 @@ export function parseRatio(text: string): number | null {
   }
   const single = t.match(/^(\d+(?:\.\d+)?)$/);
   return single ? Number(single[1]) : null;
+}
+
+/**
+ * Google Sheets turns a typed ratio that looks like a time (5:1, 19:1, 13:2:1) into a time of
+ * day, and the Sheet script passes it on as text like "Sat Dec 30 1899 05:01:00 GMT+1000 (...)".
+ * This turns that text back into hours:minutes (and seconds when there are some), adding 24
+ * hours for each day after 30 Dec 1899. Any other text is returned as it is.
+ */
+export function fixConvertedTime(text: string): {
+  text: string;
+  converted: boolean;
+} {
+  const m = text
+    .trim()
+    .match(
+      /^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Dec|Jan) (\d{1,2}) (1899|1900) (\d{2}):(\d{2}):(\d{2}) GMT/,
+    );
+  if (!m) return { text, converted: false };
+  // 30 Dec 1899 is day 0, 31 Dec is day 1, 1 Jan 1900 is day 2, and so on.
+  const day = m[3] === '1899' ? Number(m[2]) - 30 : Number(m[2]) + 1;
+  const hours = Number(m[4]) + 24 * day;
+  const minutes = Number(m[5]);
+  const seconds = Number(m[6]);
+  return {
+    text:
+      seconds === 0
+        ? `${hours}:${minutes}`
+        : `${hours}:${minutes}:${seconds}`,
+    converted: true,
+  };
 }
 
 function groupOf(drivetrain: string): DriveGroup {
@@ -73,7 +105,8 @@ async function loadOne(team: number, force: boolean): Promise<DriveRow | null> {
   if (!view.found) return null;
   const answer = (label: string) =>
     view.answers.find(a => a.label === label)?.value ?? '';
-  const ratioText = answer('Drive Ratio').trim();
+  const fixed = fixConvertedTime(answer('Drive Ratio').trim());
+  const ratioText = fixed.text;
   const motorsText = answer('Drive Motors').trim();
   const motors = motorsText !== '' && Number.isFinite(Number(motorsText))
     ? Number(motorsText)
@@ -82,6 +115,7 @@ async function loadOne(team: number, force: boolean): Promise<DriveRow | null> {
     team,
     group: groupOf(answer('Drivetrain')),
     ratioText,
+    converted: fixed.converted,
     ratio: parseRatio(ratioText),
     motors,
     other: answer('Other Drivetrain Description').trim(),

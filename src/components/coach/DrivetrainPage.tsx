@@ -109,6 +109,13 @@ export function DrivetrainPage() {
           No team has been pit scouted yet.
         </p>
       )}
+      {rows.some(r => r.converted) && (
+        <p className="text-xs text-muted-foreground">
+          * The Sheet turned this ratio into a time when it was saved, so it was
+          rebuilt from that and may not be what was typed. Check it with the pit
+          scout or in the Pit Scouting tab.
+        </p>
+      )}
       {hidden > 0 && (
         <p className="text-xs text-muted-foreground">
           {hidden} team{hidden === 1 ? ' has' : 's have'} another drivetrain or
@@ -167,6 +174,7 @@ export function DrivetrainPage() {
                         </td>
                         <td className="px-2 py-1 text-right font-semibold">
                           {r.ratioText || '-'}
+                          {r.converted ? ' *' : ''}
                         </td>
                         <td className="py-1 pl-2 pr-3 text-right">
                           {r.motors ?? '-'}
