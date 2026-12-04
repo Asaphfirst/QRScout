@@ -97,6 +97,8 @@ interface CoachState {
   pitTeam: string;
   /** The team shown in the Defence tab. */
   defenceTeam: string;
+  /** Count practice matches in the numbers, graphs and calculations. Off by default. */
+  includePractice: boolean;
 }
 
 export const useCoachState = createStore<CoachState>(
@@ -106,6 +108,7 @@ export const useCoachState = createStore<CoachState>(
     expanded: { auto: false, teleop: false, fouls: false, comments: false },
     pitTeam: '',
     defenceTeam: '',
+    includePractice: false,
   },
   'qrScout.coach',
   { version: 1 },
@@ -195,8 +198,12 @@ function setMessage(message: string) {
 }
 
 /** Asks the Sheet for the stats. Safe to call at any time. */
-export async function refreshStats(): Promise<void> {
-  if (useStatsState.getState().loading) return;
+/** The newest request wins, so switching the practice tick quickly never shows old numbers. */
+let latestRequest = 0;
+
+export async function refreshStats(force = false): Promise<void> {
+  if (useStatsState.getState().loading && !force) return;
+  const requestId = ++latestRequest;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     setMessage('No internet. Showing the last numbers that were loaded.');
     return;
@@ -216,7 +223,11 @@ export async function refreshStats(): Promise<void> {
     const response = await fetch(SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ passcode, action: 'stats' }),
+      body: JSON.stringify({
+        passcode,
+        action: 'stats',
+        includePractice: useCoachState.getState().includePractice,
+      }),
       signal: controller.signal,
       redirect: 'follow',
     });
@@ -243,6 +254,7 @@ export async function refreshStats(): Promise<void> {
       );
       return;
     }
+    if (requestId !== latestRequest) return;
     const data = reply.status === 'ok' ? parseStats(reply) : null;
     if (!data) {
       setMessage(
@@ -261,7 +273,7 @@ export async function refreshStats(): Promise<void> {
     setMessage('Could not reach the Sheet. Showing the last numbers loaded.');
   } finally {
     clearTimeout(timer);
-    useStatsState.setState({ loading: false });
+    if (requestId === latestRequest) useStatsState.setState({ loading: false });
   }
 }
 

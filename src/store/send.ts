@@ -79,6 +79,7 @@ function toPayload(record: SavedRecord) {
   const tick = (code: string) => v[code] === 'true';
   return {
     matchNumber: num('matchNumber'),
+    practice: tick('practice'),
     teamNumber: num('teamNumber'),
     scouter: v.scouter,
     alliance: v.alliance,

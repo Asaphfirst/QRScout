@@ -25,6 +25,8 @@ export interface DefenceOpponent {
 
 export interface DefenceMatch {
   match: number;
+  /** True for a practice match (its number is separate from the real match with that number). */
+  practice: boolean;
   alliance: string;
   opponents: DefenceOpponent[];
 }
@@ -46,11 +48,19 @@ const maybe = (v: unknown): number | null =>
 const num = (v: unknown): number =>
   typeof v === 'number' && Number.isFinite(v) ? v : 0;
 
-export async function loadDefence(team: string): Promise<DefenceReport> {
-  const r = await ask({ action: 'defenceView', team: Number(team) });
+export async function loadDefence(
+  team: string,
+  includePractice = false,
+): Promise<DefenceReport> {
+  const r = await ask({
+    action: 'defenceView',
+    team: Number(team),
+    includePractice,
+  });
   const matches: DefenceMatch[] = Array.isArray(r.matches)
     ? (r.matches as Record<string, unknown>[]).map(m => ({
         match: num(m.match),
+        practice: m.practice === true,
         alliance: typeof m.alliance === 'string' ? m.alliance : '',
         opponents: Array.isArray(m.opponents)
           ? (m.opponents as Record<string, unknown>[]).map(o => ({

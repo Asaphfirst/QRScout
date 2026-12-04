@@ -419,3 +419,11 @@ Where red and blue have the same value in a row of the Auto, Teleop and End game
 
 ## D67. Start tiles depend on the alliance (Asaph, 2026-12-04)
 This answers the question left open in D59. Red can only start on the left half of the field (columns A, B, C) and Blue on the right half (D, E, F). On the outer ring that is 10 tiles each: Red A1 to A6, B1, C1, B6, C6. Blue D1, E1, F1 to F6, D6, E6. The other tiles are grey and ignore taps. If the scout changes the alliance after choosing a tile, a tile on the other side is cleared so a wrong tile can never be sent. The Sheet script still accepts any of the 20 ring tiles and does not check the alliance, so an old or hand typed row is not refused.
+
+## D68. Practice matches (Asaph, 2026-12-04)
+The match form has a new Practice match tick right under Match number (config code practice, off for every new match). In the Sheet it is saved in a new last column on Raw, Practice ("yes" for a practice match, empty for a real one). It is last so no column moves and old rows are untouched (they count as real matches). The script adds the heading itself the first time a record arrives.
+- A practice match 1 and a real match 1 for the same team and scouter are different, so one does not block the other. Sending the same practice match twice is still ignored, as is a repeat real match.
+- Coach page: a tick box, Include practice matches, in the bar under the tabs. It is off by default and the choice is remembered on that computer. Ticking it asks the Sheet for the numbers again with or without practice rows, and every tab (All, Auto, Teleop, Fouls, Defence, Ranking, the win estimate) follows. Pit scouting and Shooting positions have no practice data.
+- Defence tab: practice and real matches with the same number are kept apart, listed real first and titled Practice match N.
+- Config version full-9, store version 16 (phones pick up the new form, the old saved state is backed up first). Needs the new Code.gs pasted and redeployed.
+- The Latest match with data line and the Records in the Sheet count still include practice rows.

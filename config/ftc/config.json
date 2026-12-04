@@ -18,6 +18,15 @@
           "defaultValue": ""
         },
         {
+          "title": "Practice match",
+          "description": "Tick if this is a practice match. Practice matches are left out of the coach numbers unless the coach turns them on.",
+          "type": "boolean",
+          "required": false,
+          "code": "practice",
+          "formResetBehavior": "reset",
+          "defaultValue": false
+        },
+        {
           "title": "Team Number",
           "description": "The team of the robot you are scouting. The list comes from the master Sheet.",
           "type": "team-select",

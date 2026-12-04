@@ -43,6 +43,7 @@ function DataStatus() {
   const loadedAt = useStatsState(s => s.loadedAt);
   const message = useStatsState(s => s.message);
   const loading = useStatsState(s => s.loading);
+  const includePractice = useCoachState(s => s.includePractice);
   const [now, setNow] = useState(() => Date.now());
 
   // Re-check the age every 10 seconds so "old" appears without a reload.
@@ -94,11 +95,22 @@ function DataStatus() {
         </span>
       )}
       {message && <span className="font-semibold">{message}</span>}
+      <label className="ml-auto flex cursor-pointer items-center gap-2 font-semibold">
+        <input
+          type="checkbox"
+          className="h-4 w-4"
+          checked={includePractice}
+          onChange={e => {
+            useCoachState.setState({ includePractice: e.target.checked });
+            void refreshStats(true);
+          }}
+        />
+        Include practice matches
+      </label>
       <Button
         type="button"
         variant="secondary"
         size="sm"
-        className="ml-auto"
         disabled={loading}
         onClick={() => void refreshStats()}
       >

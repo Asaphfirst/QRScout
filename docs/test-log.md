@@ -465,3 +465,8 @@ Node check of the comparison code: equal values give "tie", 5 against 3 launches
 
 ## Start tiles by alliance (2026-12-04)
 Browser pane, match form: Red enables A1 to A6, B1, C1, B6, C6 and nothing else, and tapping F3 does nothing while tapping A6 chooses it. Switching to Blue clears A6 and enables D1, E1, F1 to F6, D6, E6. F3 can then be chosen, and switching back to Red clears it. Type check and build pass. Not tested: the Sheet with an alliance and tile saved together.
+
+## Practice matches (2026-12-04)
+Sheet script, node with a pretend Sheet: 14 new checks pass. The Practice heading is added to an older Raw tab. A practice match 1 is saved next to a real match 1 for the same team and scouter, a repeat of either is ignored, stats leave practice out by default and include it when asked, and the Defence report keeps practice and real match 1 apart. The earlier stats, defence, start tile and pit tests still pass.
+Browser pane: the form shows Practice match (No) under Match number. On the coach page the tick box is off at first, ticking it asks for stats with practice on and unticking asks without, and the choice is remembered. Type check and build pass.
+Not tested: a real phone saving a practice record to the real Sheet, how the numbers look with real practice data.

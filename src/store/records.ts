@@ -14,7 +14,7 @@ import { createStore } from './createStore';
 // Thin-stage constants. Change EVENT_NAME for another competition.
 // CONFIG_VERSION must change whenever the form fields change.
 export const EVENT_NAME = 'FTC National';
-export const CONFIG_VERSION = 'full-8';
+export const CONFIG_VERSION = 'full-9';
 export const APP_VERSION: string = pkg.version;
 
 const STORAGE_NAME = 'qrScout.records';
@@ -99,6 +99,7 @@ function sameKey(a: SavedRecord, b: SavedRecord): boolean {
   return (
     a.event === b.event &&
     a.values.matchNumber === b.values.matchNumber &&
+    (a.values.practice === 'true') === (b.values.practice === 'true') &&
     a.values.teamNumber === b.values.teamNumber &&
     a.values.scouter === b.values.scouter
   );

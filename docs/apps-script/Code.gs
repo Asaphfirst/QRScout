@@ -66,7 +66,8 @@ var FIELDS = [
   { key: 'recordId', heading: 'Record ID', type: 'id' },
   { key: 'correction', heading: 'Correction', type: 'yesno' },
 ];
-var EXTRA_HEADINGS = ['Received At', 'Status', 'Source'];
+// Practice is the last column so no older column moves. Empty means a normal match.
+var EXTRA_HEADINGS = ['Received At', 'Status', 'Source', 'Practice'];
 
 // Column positions (0 based) used for the duplicate checks.
 var COL = {};
@@ -76,6 +77,7 @@ FIELDS.forEach(function (f, i) {
 COL.receivedAt = FIELDS.length;
 COL.status = FIELDS.length + 1;
 COL.source = FIELDS.length + 2;
+COL.practice = FIELDS.length + 3;
 
 // Run this once by hand (Run button, choose "setup"). It writes the column headings.
 // It refuses if Raw already holds data rows, so it can never wipe anything.
@@ -130,12 +132,12 @@ function doPost(e) {
 
   // The coach page's Defence tab asking for one team's defence matches (read only).
   if (body.action === 'defenceView') {
-    return reply_(readDefence_(body.team));
+    return reply_(readDefence_(body.team, body.includePractice === true));
   }
 
   // The coach page asking for the totals of every team (read only).
   if (body.action === 'stats') {
-    return reply_(readStats_());
+    return reply_(readStats_(body.includePractice === true));
   }
 
   var checked = validate_(body.record);
@@ -156,6 +158,13 @@ function doPost(e) {
       return reply_({ status: 'error', reason: 'sheet is not set up, run setup' });
     }
 
+    // An older Raw tab has no Practice heading yet: add it (only if that cell is empty).
+    var practiceHeading = sheet.getRange(1, COL.practice + 1);
+    if (practiceHeading.getValue() === '') {
+      practiceHeading.setValue(EXTRA_HEADINGS[COL.practice - FIELDS.length]);
+    }
+    var isPractice = body.record && (body.record.practice === true || body.record.practice === 'yes');
+
     var width = FIELDS.length + EXTRA_HEADINGS.length;
     var lastRow = sheet.getLastRow();
     var data = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, width).getValues() : [];
@@ -173,6 +182,7 @@ function doPost(e) {
         Number(d[COL.matchNumber]) === row[COL.matchNumber] &&
         Number(d[COL.teamNumber]) === row[COL.teamNumber] &&
         String(d[COL.scouter]) === row[COL.scouter] &&
+        (String(d[COL.practice]) === 'yes') === !!isPractice &&
         d[COL.status] !== 'Replaced'
       ) {
         oldRowNumber = i + 2;
@@ -193,6 +203,7 @@ function doPost(e) {
     row.push(Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss'));
     row.push('Current');
     row.push('app');
+    row.push(isPractice ? 'yes' : '');
     sheet.getRange(lastRow + 1, 1, 1, row.length).setValues([row]);
     return reply_({ status: 'ok', recordId: row[COL.recordId] });
   } finally {
@@ -400,7 +411,7 @@ function timeText_(v) {
 // rows: the data rows of Raw (no heading row), oldest first. Rows are only ever
 // added at the bottom, so the last row is the most recently received. A row marked
 // Replaced (an old version that a correction replaced) is left out of the totals.
-function aggregateStats_(rows) {
+function aggregateStats_(rows, includePractice) {
   var teams = {};
   var highestMatch = 0;
   var latest = null;
@@ -418,6 +429,10 @@ function aggregateStats_(rows) {
       scoutedAt: String(r[COL.scoutedAt]),
     };
     if (r[COL.status] === 'Replaced') {
+      continue;
+    }
+    // Practice matches only count when the coach asks for them.
+    if (String(r[COL.practice]) === 'yes' && !includePractice) {
       continue;
     }
     if (match > highestMatch) {
@@ -457,7 +472,7 @@ function aggregateStats_(rows) {
   return { rows: rows.length, highestMatch: highestMatch, latest: latest, teams: teams };
 }
 
-function readStats_() {
+function readStats_(includePractice) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
   if (!sheet || sheet.getLastRow() < 1 || sheet.getRange(1, 1).getValue() !== FIELDS[0].heading) {
     return { status: 'error', reason: 'sheet is not set up, run setup' };
@@ -465,7 +480,7 @@ function readStats_() {
   var width = FIELDS.length + EXTRA_HEADINGS.length;
   var lastRow = sheet.getLastRow();
   var rows = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, width).getValues() : [];
-  var result = aggregateStats_(rows);
+  var result = aggregateStats_(rows, includePractice);
   result.status = 'ok';
   result.generatedAt = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss');
   // Team numbers that already have a Current pit record, for the coach page's Pit scouting
@@ -482,7 +497,7 @@ function readStats_() {
 // the robots on the other alliance in that match, what each scored there and what each
 // scores on average in its other matches. The form does not say who was defended, so every
 // opponent is listed. rows: the data rows of Raw. Replaced rows are left out. No names are sent.
-function defenceReport_(rows, team) {
+function defenceReport_(rows, team, includePractice) {
   team = Number(team);
   if (!Number.isInteger(team) || team < 1) {
     return { status: 'error', reason: 'bad team' };
@@ -496,14 +511,22 @@ function defenceReport_(rows, team) {
     if (!Number.isInteger(m) || !Number.isInteger(t) || r[COL.status] === 'Replaced') {
       continue;
     }
-    if (!perMatch[m]) {
-      perMatch[m] = {};
+    var isPractice = String(r[COL.practice]) === 'yes';
+    if (isPractice && !includePractice) {
+      continue;
     }
-    if (perMatch[m][t]) {
+    // A practice match 3 and a real match 3 are different matches.
+    var mk = (isPractice ? 'P' : 'Q') + m;
+    if (!perMatch[mk]) {
+      perMatch[mk] = {};
+    }
+    if (perMatch[mk][t]) {
       continue; // two scouters for one robot: keep the first
     }
     var rec = {
       match: m,
+      key: mk,
+      practice: isPractice,
       team: t,
       alliance: String(r[COL.alliance]),
       auto: Number(r[COL.autoSuccessful]) || 0,
@@ -511,7 +534,7 @@ function defenceReport_(rows, team) {
       failedDefence: Number(r[COL.teleFailedDefence]) || 0,
       defence: r[COL.playedDefence] === 'yes',
     };
-    perMatch[m][t] = rec;
+    perMatch[mk][t] = rec;
     if (!perTeam[t]) {
       perTeam[t] = [];
     }
@@ -524,17 +547,17 @@ function defenceReport_(rows, team) {
     return x.defence;
   });
   own.sort(function (a, b) {
-    return a.match - b.match;
+    return a.practice === b.practice ? a.match - b.match : a.practice ? 1 : -1;
   });
   own.forEach(function (mine) {
     var opponents = [];
-    Object.keys(perMatch[mine.match]).forEach(function (k) {
-      var o = perMatch[mine.match][k];
+    Object.keys(perMatch[mine.key]).forEach(function (k) {
+      var o = perMatch[mine.key][k];
       if (o.team === team || o.alliance === mine.alliance) {
         return;
       }
       var others = perTeam[o.team].filter(function (x) {
-        return x.match !== mine.match;
+        return x.key !== mine.key;
       });
       var item = {
         team: o.team,
@@ -565,7 +588,7 @@ function defenceReport_(rows, team) {
     opponents.sort(function (a, b) {
       return a.team - b.team;
     });
-    matches.push({ match: mine.match, alliance: mine.alliance, opponents: opponents });
+    matches.push({ match: mine.match, practice: mine.practice, alliance: mine.alliance, opponents: opponents });
   });
   return {
     status: 'ok',
@@ -581,7 +604,7 @@ function defenceReport_(rows, team) {
   };
 }
 
-function readDefence_(team) {
+function readDefence_(team, includePractice) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
   if (!sheet || sheet.getLastRow() < 1 || sheet.getRange(1, 1).getValue() !== FIELDS[0].heading) {
     return { status: 'error', reason: 'sheet is not set up, run setup' };
@@ -589,7 +612,7 @@ function readDefence_(team) {
   var width = FIELDS.length + EXTRA_HEADINGS.length;
   var lastRow = sheet.getLastRow();
   var rows = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, width).getValues() : [];
-  return defenceReport_(rows, team);
+  return defenceReport_(rows, team, includePractice);
 }
 
 // Checks every field. Returns {error: '...'} or {row: [...]} in column order.

@@ -36,6 +36,7 @@ function signed(n: number | null): string {
 /** The Defence tab: pick a team that played defence and see who it played against. */
 export function DefencePage() {
   const team = useCoachState(s => s.defenceTeam);
+  const includePractice = useCoachState(s => s.includePractice);
   const statsTeams = useStatsState(s => s.data?.teams);
   const teams = useTeamsState(s => s.teams);
 
@@ -65,7 +66,7 @@ export function DefencePage() {
     let cancelled = false;
     setLoading(true);
     setError('');
-    loadDefence(team)
+    loadDefence(team, includePractice)
       .then(r => {
         if (!cancelled) setReport(r);
       })
@@ -84,7 +85,7 @@ export function DefencePage() {
     setReport(null);
     return load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [team]);
+  }, [team, includePractice]);
 
   const s = report?.summary;
 
@@ -191,11 +192,12 @@ export function DefencePage() {
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {report.matches.map(m => (
               <section
-                key={m.match}
+                key={`${m.practice ? 'P' : 'Q'}${m.match}`}
                 className="rounded-lg border border-border bg-card"
               >
                 <h3 className="rounded-t-lg bg-[#475569] px-2 py-1 text-xs font-semibold uppercase text-white">
-                  Match {m.match}, team {team} on {m.alliance || '?'}
+                  {m.practice ? 'Practice match' : 'Match'} {m.match}, team {team} on{' '}
+                  {m.alliance || '?'}
                 </h3>
                 {m.opponents.length === 0 ? (
                   <p className="p-2 text-sm text-muted-foreground">
