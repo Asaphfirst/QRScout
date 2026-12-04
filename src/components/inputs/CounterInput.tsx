@@ -84,6 +84,17 @@ export default function CounterInput(props: ConfigurableInputProps) {
       >
         <Plus className="size-7" />
       </Button>
+      {data.bigStep ? (
+        <Button
+          type="button"
+          variant="outline"
+          aria-label={`More, ${data.bigStep} at a time`}
+          className="h-14 w-16 flex-none border-2 border-primary text-xl font-semibold text-primary"
+          onClick={() => handleChange(data.bigStep as number)}
+        >
+          +{data.bigStep}
+        </Button>
+      ) : null}
     </div>
   );
 }

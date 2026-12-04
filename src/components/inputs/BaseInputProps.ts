@@ -135,6 +135,10 @@ export const counterInputSchema = inputBaseSchema.extend({
   min: z.number().optional().describe('The minimum value'),
   max: z.number().optional().describe('The maximum value'),
   step: z.number().optional().describe('The step value').default(1),
+  bigStep: z
+    .number()
+    .optional()
+    .describe('Adds a second plus button that adds this many at a time, for example 4'),
   defaultValue: z.number().default(0).describe('The default value'),
 });
 

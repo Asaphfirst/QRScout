@@ -292,6 +292,10 @@
                       "type": "number",
                       "description": "The step value",
                       "default": 1
+                    },
+                    "bigStep": {
+                      "type": "number",
+                      "description": "Adds a second plus button that adds this many at a time, for example 4"
                     }
                   },
                   "required": [

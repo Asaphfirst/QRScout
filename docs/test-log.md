@@ -470,3 +470,6 @@ Browser pane, match form: Red enables A1 to A6, B1, C1, B6, C6 and nothing else,
 Sheet script, node with a pretend Sheet: 14 new checks pass. The Practice heading is added to an older Raw tab. A practice match 1 is saved next to a real match 1 for the same team and scouter, a repeat of either is ignored, stats leave practice out by default and include it when asked, and the Defence report keeps practice and real match 1 apart. The earlier stats, defence, start tile and pit tests still pass.
 Browser pane: the form shows Practice match (No) under Match number. On the coach page the tick box is off at first, ticking it asks for stats with practice on and unticking asks without, and the choice is remembered. Type check and build pass.
 Not tested: a real phone saving a practice record to the real Sheet, how the numbers look with real practice data.
+
+## +4 button (2026-12-04)
+Browser pane, match form: both Successful launches counters show +, then +4. In Auto, +4 twice then + gave 9; in Teleop, +4 once gave 4. The three buttons fit inside the card at the test width (1024 pixel window). Type check and build pass. Not tested: on a narrow phone screen (the row is three buttons wide plus the number).

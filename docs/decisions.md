@@ -427,3 +427,6 @@ The match form has a new Practice match tick right under Match number (config co
 - Defence tab: practice and real matches with the same number are kept apart, listed real first and titled Practice match N.
 - Config version full-9, store version 16 (phones pick up the new form, the old saved state is backed up first). Needs the new Code.gs pasted and redeployed.
 - The Latest match with data line and the Records in the Sheet count still include practice rows.
+
+## D69. A +4 button on the successful launches counters (Asaph, 2026-12-04)
+The Successful launches counter in Auto and in Teleop now has a second plus button, +4, after the ordinary +. It adds 4 at a time, for fast launches. The - button still takes away 1. Failed launches counters are unchanged. It is a counter setting, bigStep, in config/ftc/config.json, so any counter can get one. It respects the same minimum and maximum. Config version full-10, store version 17 (phones pick up the new form, the old saved state is backed up first). No Sheet script change.
