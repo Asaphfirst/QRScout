@@ -39,8 +39,10 @@ export function App() {
     const root = document.documentElement;
     if (alliance === 'Red') root.dataset.alliance = 'red';
     else if (alliance === 'Blue') root.dataset.alliance = 'blue';
+    // No alliance yet on the scouting form: black, as a reminder to pick one.
+    else if (!isCoach) root.dataset.alliance = 'none';
     else delete root.dataset.alliance;
-  }, [alliance]);
+  }, [alliance, isCoach]);
 
   return (
     <ThemeProvider>

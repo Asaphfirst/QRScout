@@ -398,3 +398,6 @@ Starting position in the match form is no longer a list of word buttons. The sco
 
 ## D60. Coach page shows the preferred shooting tile (Asaph, 2026-12-04)
 On the Pit scouting tab the line "Shoots from: ..." now ends with "Prefers: B3" in orange when the pit scout chose a preferred tile. The tiles picture shows it in orange. The Sheet script stores it in the Shooting Tiles cell ("Tiles B3,F6 preferred B3: link") and the coach view returns it as preferredTile. No new column. Needs the new Code.gs pasted and redeployed.
+
+## D61. Black page until an alliance is chosen (Madeleine King, 2026-12-04)
+On the match scouting form the page is black with white text until Red or Blue is picked, as a visual reminder. Picking an alliance switches to its colour as before. The coach page is not affected. Done in app.tsx (data-alliance="none") and index.css.

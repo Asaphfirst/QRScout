@@ -40,6 +40,27 @@ body {
   --primary: 212.6 100% 55% !important;
 }
 
+/* No alliance chosen yet: a black page, as a visual reminder to pick one. */
+:root[data-alliance="none"],
+:root.dark[data-alliance="none"] {
+  --background: 0 0% 0% !important;
+  --foreground: 0 0% 100% !important;
+  --card: 0 0% 4% !important;
+  --card-foreground: 0 0% 100% !important;
+  --popover: 0 0% 4% !important;
+  --popover-foreground: 0 0% 100% !important;
+  --primary: 0 0% 100% !important;
+  --primary-foreground: 0 0% 0% !important;
+  --secondary: 0 0% 14% !important;
+  --secondary-foreground: 0 0% 100% !important;
+  --muted: 0 0% 12% !important;
+  --muted-foreground: 0 0% 70% !important;
+  --accent: 0 0% 16% !important;
+  --accent-foreground: 0 0% 100% !important;
+  --border: 0 0% 30% !important;
+  --input: 0 0% 30% !important;
+}
+
 @layer base {
   @layer base {
     :root {
