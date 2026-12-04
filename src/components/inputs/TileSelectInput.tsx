@@ -27,6 +27,12 @@ const ALLIANCE_COLOURS: Record<string, string> = {
   Blue: '#002F67',
 };
 
+/** Red starts on the left half of the field (columns A to C), Blue on the right half (D to F). */
+const SIDE_COLUMNS: Record<string, string[]> = {
+  Red: ['A', 'B', 'C'],
+  Blue: ['D', 'E', 'F'],
+};
+
 /** The outer ring of tiles: the first and last column and the first and last row. */
 export const OUTER_RING = COLS.flatMap((c, ci) =>
   [1, 2, 3, 4, 5, 6]
@@ -59,11 +65,22 @@ export default function TileSelectInput(props: ConfigurableInputProps) {
 
   useEvent('resetFields', resetState);
 
+  // Changing the alliance clears a start tile that is on the other side of the field.
+  useEffect(() => {
+    const cols = alliance ? SIDE_COLUMNS[alliance] : undefined;
+    if (value && cols && !cols.includes(value[0])) setValue('');
+  }, [alliance]);
+
   if (!data) {
     return <div>Invalid input</div>;
   }
 
-  const allowed = new Set(data.allowedTiles ?? OUTER_RING);
+  const sideCols = alliance ? SIDE_COLUMNS[alliance] : undefined;
+  const allowed = new Set(
+    (data.allowedTiles ?? OUTER_RING).filter(
+      n => !sideCols || sideCols.includes(n[0]),
+    ),
+  );
   const colour = alliance ? ALLIANCE_COLOURS[alliance] : undefined;
 
   if (!colour) {
@@ -147,7 +164,7 @@ export default function TileSelectInput(props: ConfigurableInputProps) {
           </>
         ) : (
           <span className="text-muted-foreground">
-            Tap the tile the robot started on (grey tiles are not allowed).
+            Tap the tile the robot started on (grey tiles are not allowed: Red starts on the left half, Blue on the right half).
           </span>
         )}
       </p>

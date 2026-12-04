@@ -416,3 +416,6 @@ In the one-row layout the boxes are shown red, red, blue, blue from the left (th
 
 ## D66. Ties are grey in the comparison tables (Asaph, 2026-12-04)
 Where red and blue have the same value in a row of the Auto, Teleop and End game and Fouls tables, both cells now turn light grey. Before, a tie showed no colour at all. The green for the side that is ahead is unchanged. Rows that are not compared (such as FLOWER intake) stay plain. Two sides that both have 0 fouls count as a tie too.
+
+## D67. Start tiles depend on the alliance (Asaph, 2026-12-04)
+This answers the question left open in D59. Red can only start on the left half of the field (columns A, B, C) and Blue on the right half (D, E, F). On the outer ring that is 10 tiles each: Red A1 to A6, B1, C1, B6, C6. Blue D1, E1, F1 to F6, D6, E6. The other tiles are grey and ignore taps. If the scout changes the alliance after choosing a tile, a tile on the other side is cleared so a wrong tile can never be sent. The Sheet script still accepts any of the 20 ring tiles and does not check the alliance, so an old or hand typed row is not refused.

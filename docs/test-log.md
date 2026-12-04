@@ -462,3 +462,6 @@ Not tested: the real Sheet after redeploy, a real laptop screen layout of four p
 
 ## Grey for ties (2026-12-04)
 Node check of the comparison code: equal values give "tie", 5 against 3 launches gives red, an unknown row gives nothing. Type check passes. Not looked at in a browser.
+
+## Start tiles by alliance (2026-12-04)
+Browser pane, match form: Red enables A1 to A6, B1, C1, B6, C6 and nothing else, and tapping F3 does nothing while tapping A6 chooses it. Switching to Blue clears A6 and enables D1, E1, F1 to F6, D6, E6. F3 can then be chosen, and switching back to Red clears it. Type check and build pass. Not tested: the Sheet with an alliance and tile saved together.
