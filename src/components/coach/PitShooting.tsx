@@ -119,7 +119,7 @@ export function PitShooting({ team }: { team: string }) {
             <img
               src={picture}
               alt={`Shooting tiles for team ${team}`}
-              className="mt-1 w-full rounded-md border border-border"
+              className="mx-auto mt-1 max-h-[calc(100vh-22rem)] w-auto max-w-full rounded-md border border-border object-contain"
             />
           )}
         </>

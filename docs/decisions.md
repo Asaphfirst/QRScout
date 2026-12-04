@@ -407,3 +407,6 @@ On the coach Pit scouting tab, clicking a path to expand or minimise it now does
 
 ## D63. Shooting positions tab on the coach page (Asaph, 2026-12-04)
 A new tab, Shooting positions, sits between All and Auto. It uses the same four team boxes as the other tabs, so the teams picked in All stay picked. Each box shows the pit scout's shooting tiles picture (yellow tiles, orange preferred tile) straight away, with the tile names and "Prefers: X" above it. A team with no pit record, or no tiles marked, says so. The match stats tables and the win estimate bar are not shown on this tab. It needs no script change, it reads the same pit view as the Pit scouting tab.
+
+## D64. Shooting positions pictures fit four on one screen (Asaph, 2026-12-04)
+On a wide screen the four team boxes on the Shooting positions tab sit in one row instead of two by two, and each picture is capped so it cannot be taller than the window minus the top of the page. All four pictures are on screen without scrolling. On a narrow window it goes back to two columns.

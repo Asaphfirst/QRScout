@@ -173,7 +173,11 @@ export function CoachPage() {
         <>
           {view !== 'shooting' && <PredictionBar />}
           {/* Reading order: top left, top right, bottom left, bottom right. Left is red, right is blue. */}
-          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+          <div
+            className={`grid grid-cols-1 gap-2 md:grid-cols-2 ${
+              view === 'shooting' ? 'lg:grid-cols-4' : ''
+            }`}
+          >
             {[0, 1, 2, 3].map(i => (
               <TeamQuadrant key={i} index={i} />
             ))}
