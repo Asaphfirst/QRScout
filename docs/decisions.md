@@ -410,3 +410,6 @@ A new tab, Shooting positions, sits between All and Auto. It uses the same four 
 
 ## D64. Shooting positions pictures fit four on one screen (Asaph, 2026-12-04)
 On a wide screen the four team boxes on the Shooting positions tab sit in one row instead of two by two, and each picture is capped so it cannot be taller than the window minus the top of the page. All four pictures are on screen without scrolling. On a narrow window it goes back to two columns.
+
+## D65. Red left, blue right on the Shooting positions tab (Asaph, 2026-12-04)
+In the one-row layout the boxes are shown red, red, blue, blue from the left (the two red teams are quadrants 1 and 3, the two blue are 2 and 4). The team pickers keep their quadrant numbers. On a narrow window the usual two by two layout is unchanged.

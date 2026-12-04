@@ -179,7 +179,17 @@ export function CoachPage() {
             }`}
           >
             {[0, 1, 2, 3].map(i => (
-              <TeamQuadrant key={i} index={i} />
+              // In the one-row Shooting layout, red (0 and 2) goes left and blue (1 and 3) right.
+              <div
+                key={i}
+                className={
+                  view === 'shooting'
+                    ? ['lg:order-1', 'lg:order-3', 'lg:order-2', 'lg:order-4'][i]
+                    : ''
+                }
+              >
+                <TeamQuadrant index={i} />
+              </div>
             ))}
           </div>
         </>
