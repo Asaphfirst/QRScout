@@ -395,3 +395,6 @@ Starting position in the match form is no longer a list of word buttons. The sco
 - Sheet script: Starting Position accepts the 20 tile names. The six old words (Top, Top left and so on) are still accepted so a match saved on a phone before the change still sends. Old rows in the Sheet keep their words.
 - Config version full-8, store version 15 (phones pick up the new form, the old saved state is backed up first).
 - Nothing on the coach page used the starting position, so nothing there changed.
+
+## D60. Coach page shows the preferred shooting tile (Asaph, 2026-12-04)
+On the Pit scouting tab the line "Shoots from: ..." now ends with "Prefers: B3" in orange when the pit scout chose a preferred tile. The tiles picture shows it in orange. The Sheet script stores it in the Shooting Tiles cell ("Tiles B3,F6 preferred B3: link") and the coach view returns it as preferredTile. No new column. Needs the new Code.gs pasted and redeployed.

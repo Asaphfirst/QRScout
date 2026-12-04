@@ -25,6 +25,8 @@ export interface PitView {
   paths: { label: string }[];
   /** The shooting tiles the pit scout chose, like B3 and C4. */
   tiles: string[];
+  /** The one preferred tile (orange), or empty. */
+  preferredTile: string;
   /** True when the picture of those tiles is stored. */
   tilesPicture: boolean;
   updatedAt: string;
@@ -121,6 +123,8 @@ export async function loadPitView(
     tiles: Array.isArray(r.tiles)
       ? (r.tiles as unknown[]).filter((x): x is string => typeof x === 'string')
       : [],
+    preferredTile:
+      typeof r.preferredTile === 'string' ? r.preferredTile : '',
     tilesPicture: r.tilesPicture === true,
     updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : '',
   };

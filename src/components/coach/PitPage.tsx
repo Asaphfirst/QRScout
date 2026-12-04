@@ -397,6 +397,15 @@ export function PitPage() {
             ) : (
               <p className="text-sm">
                 Shoots from: <strong>{view.tiles.join(", ")}</strong>
+                {view.preferredTile ? (
+                  <>
+                    {". "}Prefers:{" "}
+                    <strong style={{ color: "#c2410c" }}>
+                      {view.preferredTile}
+                    </strong>{" "}
+                    (orange)
+                  </>
+                ) : null}
               </p>
             )}
             {view.tilesPicture && (

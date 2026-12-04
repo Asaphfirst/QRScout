@@ -262,8 +262,12 @@ function pitCurrentRow_(team) {
 function pitTiles_(text) {
   var s = String(text || '');
   var url = /https:\/\/drive\.google\.com\/[^\s]+/.exec(s);
-  var head = /^Tiles ([A-F1-6,]*): /.exec(s);
-  return { list: head && head[1] ? head[1].split(',') : [], url: url ? url[0] : '' };
+  var head = /^Tiles ([A-F1-6,]*)(?: preferred ([A-F][1-6]))?: /.exec(s);
+  return {
+    list: head && head[1] ? head[1].split(',') : [],
+    preferred: head && head[2] ? head[2] : '',
+    url: url ? url[0] : '',
+  };
 }
 
 // The links in a Photos or Auto Paths cell, one per line. Paths also carry a label.
@@ -315,6 +319,7 @@ function readPitView_(team) {
       return { label: p.label };
     }),
     tiles: tiles.list,
+    preferredTile: tiles.preferred,
     tilesPicture: !!tiles.url,
     updatedAt: String(row[PCOL.receivedAt] || ''),
   };
@@ -942,6 +947,11 @@ function savePitTiles_(t) {
   if (typeof t.tiles !== 'string' || !/^[A-F][1-6](,[A-F][1-6]){0,35}$/.test(t.tiles)) {
     return { status: 'error', reason: 'tiles must be tile names like B3,C4' };
   }
+  // The preferred tile is optional (older pit apps send none). When given it must be one of the tiles.
+  var preferred = t.preferred === undefined || t.preferred === null ? '' : t.preferred;
+  if (typeof preferred !== 'string' || (preferred !== '' && t.tiles.split(',').indexOf(preferred) === -1)) {
+    return { status: 'error', reason: 'preferred must be one of the tiles' };
+  }
   if (typeof t.data !== 'string' || t.data.length < 100 || t.data.length > PIT_MAX_PHOTO_CHARS) {
     return { status: 'error', reason: 'picture is missing or too large' };
   }
@@ -974,6 +984,6 @@ function savePitTiles_(t) {
   var file = existing.hasNext()
     ? existing.next()
     : folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', name));
-  sheet.getRange(rowNumber, PCOL.tiles + 1).setValue('Tiles ' + t.tiles + ': ' + file.getUrl());
+  sheet.getRange(rowNumber, PCOL.tiles + 1).setValue('Tiles ' + t.tiles + (preferred ? ' preferred ' + preferred : '') + ': ' + file.getUrl());
   return { status: 'ok', recordId: t.recordId };
 }
