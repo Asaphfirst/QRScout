@@ -77,14 +77,17 @@ function FoldedPicture({
   which,
   n,
   title,
+  startOpen = false,
 }: {
   team: string;
   version: string;
   which: 'photo' | 'path' | 'tiles';
   n: number;
   title: string;
+  /** Open from the start. Used by the Show all button. */
+  startOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
 
@@ -147,6 +150,8 @@ export function PitPage() {
   const [view, setView] = useState<PitView | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // The Show all and Minimise all buttons for the paths. A new epoch remakes the folds.
+  const [pathsAll, setPathsAll] = useState({ epoch: 0, open: false });
 
   const scoutedList = useStatsState(s => s.data?.pitScouted);
 
@@ -327,24 +332,58 @@ export function PitPage() {
           </section>
 
           <section className="flex flex-col gap-2">
-            <h3 className="text-xs font-semibold uppercase text-muted-foreground">
-              Auto paths ({view.paths.length})
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold uppercase text-muted-foreground">
+                Auto paths ({view.paths.length})
+              </h3>
+              {view.paths.length > 1 && (
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() =>
+                      setPathsAll(s => ({ epoch: s.epoch + 1, open: true }))
+                    }
+                  >
+                    Show all paths
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() =>
+                      setPathsAll(s => ({ epoch: s.epoch + 1, open: false }))
+                    }
+                  >
+                    Minimise all
+                  </Button>
+                </div>
+              )}
+            </div>
             {view.paths.length === 0 && (
               <p className="text-sm text-muted-foreground">
                 No auto paths drawn for this team.
               </p>
             )}
-            {view.paths.map((p, i) => (
-              <FoldedPicture
-                key={`${team}-path-${i}`}
-                team={team}
-                version={view.updatedAt}
-                which="path"
-                n={i + 1}
-                title={`Path ${i + 1}${p.label ? `: ${p.label}` : ''}`}
-              />
-            ))}
+            {/* Side by side: two across, three across on a wide screen. */}
+            <div
+              className={`grid grid-cols-1 items-start gap-3 ${
+                view.paths.length > 1 ? 'md:grid-cols-2' : ''
+              } ${view.paths.length > 2 ? 'xl:grid-cols-3' : ''}`}
+            >
+              {view.paths.map((p, i) => (
+                <FoldedPicture
+                  key={`${team}-path-${i}-${pathsAll.epoch}`}
+                  team={team}
+                  version={view.updatedAt}
+                  which="path"
+                  n={i + 1}
+                  title={`Path ${i + 1}${p.label ? `: ${p.label}` : ''}`}
+                  startOpen={pathsAll.open}
+                />
+              ))}
+            </div>
           </section>
 
           <section className="flex flex-col gap-2">

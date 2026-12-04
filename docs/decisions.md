@@ -383,3 +383,6 @@ Above the Ranking table, a vertical stacked bar per team in expected points per 
 
 ## D57. Shooting tiles on the coach page (Asaph, 2026-12-04)
 The pit app now records which field tiles a team shoots from (pit-scouting D14). The coach sees them the same way as the auto paths: in the Pit scouting tab, a "Shooting tiles" heading with the tile list ("Shoots from: B3, C4") and the picture folded until clicked, and in the Auto view's pit block as a "Shooting tiles" button next to the Path and Photo buttons. The picture is handed over by the existing read-only pitPicture action (which is now "tiles"), and pitView now carries the tile list and whether a picture exists. Needs the new Code.gs deployed. The Ranking, Defence and stats tabs are unchanged.
+
+## D58. Auto paths side by side in the Pit scouting tab (Asaph, 2026-12-04)
+The auto paths of a team now sit next to each other instead of in one column: two across on a medium screen and three across on a wide one (one column on a phone). Each path still starts folded and opens on a click. Two buttons, Show all paths and Minimise all, open or fold every path at once when a team has more than one. The Auto view's pit block is unchanged (it shows one picture at a time under its Path buttons, because the team boxes are narrow).

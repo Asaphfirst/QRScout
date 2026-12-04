@@ -442,3 +442,7 @@ Not tested: a full event of teams (the chart scrolls sideways), real data.
 ## Shooting tiles on the coach page (2026-12-04)
 Browser pane, coach page, pretend script and fake passcode, nothing sent to the real Sheet: in the Auto view the pit block shows a Shooting tiles button, and tapping it fetches only that picture and shows it; in the Pit scouting tab the heading says (3) and "Shoots from: A1, B3, E5", and the picture starts folded and opens on a click (it came from the cache, so it was not fetched twice). Type check and build pass. Script tests are listed in the pit-scouting test log.
 Not tested: the real Sheet and Drive, a laptop screen at real size.
+
+## Auto paths side by side (2026-12-04)
+Browser pane, coach Pit scouting tab, pretend script with three paths and fake passcode: at 1024 pixels wide the paths sit two across, at 1440 three across. Show all paths opens all three and fetches each picture once (path 1, 2, 3), Minimise all folds them again. Type check and build pass. The pictures in this test were 1 pixel fakes, so the real picture size across three columns is not checked.
+Not tested: real pictures on a real laptop screen.
