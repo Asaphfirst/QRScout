@@ -88,7 +88,7 @@ function doPost(e) {
   }
 
   // The pit scouting app has its own passcode (PIT_PASSCODE) and cannot read match data.
-  if (body && (body.pit || body.pitPhoto || body.pitPath || body.action === 'pitTeams')) {
+  if (body && (body.pit || body.pitPhoto || body.pitPath || body.pitTiles || body.action === 'pitTeams')) {
     return pitRequest_(body);
   }
 
@@ -243,6 +243,14 @@ function pitCurrentRow_(team) {
   return { row: found, team: n };
 }
 
+// The Shooting Tiles cell holds "Tiles B3,C3: <link>". Returns the tile names and the link.
+function pitTiles_(text) {
+  var s = String(text || '');
+  var url = /https:\/\/drive\.google\.com\/[^\s]+/.exec(s);
+  var head = /^Tiles ([A-F1-6,]*): /.exec(s);
+  return { list: head && head[1] ? head[1].split(',') : [], url: url ? url[0] : '' };
+}
+
 // The links in a Photos or Auto Paths cell, one per line. Paths also carry a label.
 function pitLinks_(text, isPath) {
   var out = [];
@@ -280,6 +288,7 @@ function readPitView_(team) {
   });
   var photos = pitLinks_(row[PCOL.photos], false);
   var paths = pitLinks_(row[PCOL.paths], true);
+  var tiles = pitTiles_(row[PCOL.tiles]);
   return {
     status: 'ok',
     found: true,
@@ -290,6 +299,8 @@ function readPitView_(team) {
     paths: paths.map(function (p) {
       return { label: p.label };
     }),
+    tiles: tiles.list,
+    tilesPicture: !!tiles.url,
     updatedAt: String(row[PCOL.receivedAt] || ''),
   };
 }
@@ -303,10 +314,16 @@ function readPitPicture_(team, which, n) {
   if (!found.row) {
     return { status: 'error', reason: 'no pit record for this team' };
   }
-  if (which !== 'photo' && which !== 'path') {
-    return { status: 'error', reason: 'which must be photo or path' };
+  if (which !== 'photo' && which !== 'path' && which !== 'tiles') {
+    return { status: 'error', reason: 'which must be photo, path or tiles' };
   }
-  var links = which === 'path' ? pitLinks_(found.row[PCOL.paths], true) : pitLinks_(found.row[PCOL.photos], false);
+  var links;
+  if (which === 'tiles') {
+    var tl = pitTiles_(found.row[PCOL.tiles]);
+    links = tl.url ? [{ url: tl.url, label: '' }] : [];
+  } else {
+    links = which === 'path' ? pitLinks_(found.row[PCOL.paths], true) : pitLinks_(found.row[PCOL.photos], false);
+  }
   if (!Number.isInteger(n) || n < 1 || n > links.length) {
     return { status: 'error', reason: 'no such picture' };
   }
@@ -657,7 +674,7 @@ var PIT_FIELDS = [
   { key: 'configVersion', heading: 'Config Version', type: 'text', max: 30 },
   { key: 'recordId', heading: 'Record ID', type: 'id' },
 ];
-var PIT_EXTRA_HEADINGS = ['Photos', 'Received At', 'Status', 'Source', 'Auto Paths'];
+var PIT_EXTRA_HEADINGS = ['Photos', 'Received At', 'Status', 'Source', 'Auto Paths', 'Shooting Tiles'];
 
 var PCOL = {};
 PIT_FIELDS.forEach(function (f, i) {
@@ -668,6 +685,7 @@ PCOL.receivedAt = PIT_FIELDS.length + 1;
 PCOL.status = PIT_FIELDS.length + 2;
 PCOL.source = PIT_FIELDS.length + 3;
 PCOL.paths = PIT_FIELDS.length + 4;
+PCOL.tiles = PIT_FIELDS.length + 5;
 
 function pitRequest_(body) {
   var expected = PropertiesService.getScriptProperties().getProperty('PIT_PASSCODE');
@@ -699,6 +717,9 @@ function pitRequest_(body) {
     if (body.pitPath) {
       return reply_(savePitPhoto_(body.pitPath, true));
     }
+    if (body.pitTiles) {
+      return reply_(savePitTiles_(body.pitTiles));
+    }
     return reply_(savePitPhoto_(body.pitPhoto, false));
   } catch (err) {
     // Any unexpected failure (for example no Drive permission yet) is sent back as a
@@ -724,12 +745,14 @@ function pitSheet_() {
   if (sheet.getRange(1, 1).getValue() !== PIT_FIELDS[0].heading) {
     return { error: 'the ' + PIT_SHEET_NAME + ' tab has other headings in row 1' };
   }
-  // The Auto Paths column was added after the others. Its heading is filled in only when
-  // that one cell is empty, so nothing is ever overwritten.
-  var pathHeading = sheet.getRange(1, PCOL.paths + 1);
-  if (pathHeading.getValue() === '') {
-    pathHeading.setValue(PIT_EXTRA_HEADINGS[PIT_EXTRA_HEADINGS.length - 1]);
-  }
+  // The Auto Paths and Shooting Tiles columns were added after the others. Each heading is
+  // filled in only when that one cell is empty, so nothing is ever overwritten.
+  [PCOL.paths, PCOL.tiles].forEach(function (col) {
+    var heading = sheet.getRange(1, col + 1);
+    if (heading.getValue() === '') {
+      heading.setValue(PIT_EXTRA_HEADINGS[col - PIT_FIELDS.length]);
+    }
+  });
   return { sheet: sheet };
 }
 
@@ -788,6 +811,7 @@ function savePitRecord_(record) {
   row.push(Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm:ss'));
   row.push('Current');
   row.push('pit app');
+  row.push('');
   row.push('');
   sheet.getRange(lastRow + 1, 1, 1, row.length).setValues([row]);
   return { status: 'ok', recordId: row[PCOL.recordId] };
@@ -884,4 +908,57 @@ function savePitPhoto_(photo, isPath) {
     cell.setValue(current ? current + '\n' + entry : entry);
   }
   return { status: 'ok', recordId: photo.recordId, index: index };
+}
+
+
+// The shooting tiles picture from the pit app: the field with the chosen tiles in yellow.
+// One per record. The tile names (for example "B3,C3") are checked and written next to the link.
+function savePitTiles_(t) {
+  if (!t || typeof t !== 'object') {
+    return { status: 'error', reason: 'no tiles' };
+  }
+  if (typeof t.recordId !== 'string' || !/^[A-Za-z0-9_-]{8,60}$/.test(t.recordId)) {
+    return { status: 'error', reason: 'recordId is not valid' };
+  }
+  var team = t.teamNumber;
+  if (!Number.isInteger(team) || team < 1 || team > 99999) {
+    return { status: 'error', reason: 'teamNumber is not valid' };
+  }
+  if (typeof t.tiles !== 'string' || !/^[A-F][1-6](,[A-F][1-6]){0,35}$/.test(t.tiles)) {
+    return { status: 'error', reason: 'tiles must be tile names like B3,C4' };
+  }
+  if (typeof t.data !== 'string' || t.data.length < 100 || t.data.length > PIT_MAX_PHOTO_CHARS) {
+    return { status: 'error', reason: 'picture is missing or too large' };
+  }
+  if (!/^[A-Za-z0-9+\/=]+$/.test(t.data)) {
+    return { status: 'error', reason: 'picture is not base64' };
+  }
+  var bytes = Utilities.base64Decode(t.data);
+  if (bytes.length < 100 || bytes[0] !== -1 || bytes[1] !== -40) {
+    return { status: 'error', reason: 'picture is not a JPEG' };
+  }
+  var found = pitSheet_();
+  if (found.error) {
+    return { status: 'error', reason: found.error };
+  }
+  var sheet = found.sheet;
+  var lastRow = sheet.getLastRow();
+  var ids = lastRow > 1 ? sheet.getRange(2, PCOL.recordId + 1, lastRow - 1, 1).getValues() : [];
+  var rowNumber = 0;
+  for (var i = 0; i < ids.length; i++) {
+    if (String(ids[i][0]) === t.recordId) {
+      rowNumber = i + 2;
+    }
+  }
+  if (!rowNumber) {
+    return { status: 'retry', reason: 'the record is not in the sheet yet' };
+  }
+  var name = 'team' + team + '_' + t.recordId.slice(0, 8) + '_tiles.jpg';
+  var folder = pitFolder_();
+  var existing = folder.getFilesByName(name);
+  var file = existing.hasNext()
+    ? existing.next()
+    : folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', name));
+  sheet.getRange(rowNumber, PCOL.tiles + 1).setValue('Tiles ' + t.tiles + ': ' + file.getUrl());
+  return { status: 'ok', recordId: t.recordId };
 }

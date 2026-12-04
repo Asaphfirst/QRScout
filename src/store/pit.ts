@@ -23,6 +23,10 @@ export interface PitView {
   photos: number;
   /** The auto path drawings, with what the pit scout wrote for each. */
   paths: { label: string }[];
+  /** The shooting tiles the pit scout chose, like B3 and C4. */
+  tiles: string[];
+  /** True when the picture of those tiles is stored. */
+  tilesPicture: boolean;
   updatedAt: string;
 }
 
@@ -114,6 +118,10 @@ export async function loadPitView(
           label: typeof p?.label === 'string' ? p.label : '',
         }))
       : [],
+    tiles: Array.isArray(r.tiles)
+      ? (r.tiles as unknown[]).filter((x): x is string => typeof x === 'string')
+      : [],
+    tilesPicture: r.tilesPicture === true,
     updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : '',
   };
   views.set(team, { at: Date.now(), view });
@@ -124,7 +132,7 @@ export async function loadPitView(
 export async function loadPitPicture(
   team: string,
   version: string,
-  which: 'photo' | 'path',
+  which: 'photo' | 'path' | 'tiles',
   n: number,
 ): Promise<string> {
   // The version (when the record arrived) is in the key, so a rescout shows new pictures.

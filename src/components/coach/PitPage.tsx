@@ -80,7 +80,7 @@ function FoldedPicture({
 }: {
   team: string;
   version: string;
-  which: 'photo' | 'path';
+  which: 'photo' | 'path' | 'tiles';
   n: number;
   title: string;
 }) {
@@ -345,6 +345,31 @@ export function PitPage() {
                 title={`Path ${i + 1}${p.label ? `: ${p.label}` : ''}`}
               />
             ))}
+          </section>
+
+          <section className="flex flex-col gap-2">
+            <h3 className="text-xs font-semibold uppercase text-muted-foreground">
+              Shooting tiles ({view.tiles.length})
+            </h3>
+            {view.tiles.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                No shooting tiles chosen for this team.
+              </p>
+            ) : (
+              <p className="text-sm">
+                Shoots from: <strong>{view.tiles.join(", ")}</strong>
+              </p>
+            )}
+            {view.tilesPicture && (
+              <FoldedPicture
+                key={`${team}-tiles`}
+                team={team}
+                version={view.updatedAt}
+                which="tiles"
+                n={1}
+                title="Shooting tiles on the field"
+              />
+            )}
           </section>
 
           <section className="flex flex-col gap-2">

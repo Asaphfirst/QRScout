@@ -380,3 +380,6 @@ Above the Ranking table, a vertical stacked bar per team in expected points per 
 - Bars follow the table's sort and filters. Teams below the minimum matches are left off.
 - Hover or tap a bar for the numbers. The chart scrolls sideways when there are many teams.
 - The table's own Auto and Teleop columns are launches per match, not points, so sorting by them can differ slightly from the bar heights.
+
+## D57. Shooting tiles on the coach page (Asaph, 2026-12-04)
+The pit app now records which field tiles a team shoots from (pit-scouting D14). The coach sees them the same way as the auto paths: in the Pit scouting tab, a "Shooting tiles" heading with the tile list ("Shoots from: B3, C4") and the picture folded until clicked, and in the Auto view's pit block as a "Shooting tiles" button next to the Path and Photo buttons. The picture is handed over by the existing read-only pitPicture action (which is now "tiles"), and pitView now carries the tile list and whether a picture exists. Needs the new Code.gs deployed. The Ranking, Defence and stats tabs are unchanged.

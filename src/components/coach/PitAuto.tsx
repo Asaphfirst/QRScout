@@ -6,7 +6,7 @@ import { Button } from '../ui/button';
 /** The pit answers that are about auto. Everything else stays in the Sheet. */
 const AUTO_ANSWERS = ['Auto Leave', 'Auto Park', 'Auto Launches Claimed'];
 
-type Pick = { which: 'path' | 'photo'; n: number };
+type Pick = { which: 'path' | 'photo' | 'tiles'; n: number };
 
 /**
  * Shown under a team's Auto numbers: what the team told the pit scout about its auto, the
@@ -91,7 +91,11 @@ export function PitAuto({ team }: { team: string }) {
       aria-pressed={pick?.which === p.which && pick.n === p.n}
       onClick={() => setPick(p)}
     >
-      {p.which === 'path' ? `Path ${p.n}` : `Photo ${p.n}`}
+      {p.which === 'path'
+        ? `Path ${p.n}`
+        : p.which === 'tiles'
+          ? 'Shooting tiles'
+          : `Photo ${p.n}`}
     </Button>
   );
 
@@ -138,15 +142,16 @@ export function PitAuto({ team }: { team: string }) {
             })}
           </p>
 
-          {view.paths.length === 0 && view.photos === 0 && (
+          {view.paths.length === 0 && view.photos === 0 && !view.tilesPicture && (
             <p className="py-1 text-sm text-muted-foreground">
               No auto paths or photos for this team.
             </p>
           )}
 
-          {(view.paths.length > 0 || view.photos > 0) && (
+          {(view.paths.length > 0 || view.photos > 0 || view.tilesPicture) && (
             <div className="flex flex-wrap gap-1">
               {view.paths.map((_, i) => choose({ which: 'path', n: i + 1 }))}
+              {view.tilesPicture && choose({ which: 'tiles', n: 1 })}
               {Array.from({ length: view.photos }, (_, i) =>
                 choose({ which: 'photo', n: i + 1 }),
               )}
@@ -172,7 +177,9 @@ export function PitAuto({ team }: { team: string }) {
               alt={
                 pick?.which === 'path'
                   ? `Auto path ${pick.n} for team ${team}`
-                  : `Robot photo ${pick?.n} for team ${team}`
+                  : pick?.which === 'tiles'
+                    ? `Shooting tiles for team ${team}`
+                    : `Robot photo ${pick?.n} for team ${team}`
               }
               className="mt-1 w-full rounded-md border border-border"
             />

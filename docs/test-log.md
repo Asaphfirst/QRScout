@@ -438,3 +438,7 @@ Not tested: the real Sheet with a full event of teams, a very long list on a pho
 ## Points chart on the Ranking tab (2026-12-03)
 Browser pane, pretend stats for four teams, fake passcode, nothing sent to the real Sheet: three bars for the three ranked teams (the one-match team is left off), in table order. Values match a hand calculation: team 100 auto 10.5, teleop 30, end game 2.5, total 43; team 200 8, 25, 5, total 38; team 400 3.7, 12.5, 0, total 16.2. The bar colours and legend show as blue, orange, green. Type check and build pass.
 Not tested: a full event of teams (the chart scrolls sideways), real data.
+
+## Shooting tiles on the coach page (2026-12-04)
+Browser pane, coach page, pretend script and fake passcode, nothing sent to the real Sheet: in the Auto view the pit block shows a Shooting tiles button, and tapping it fetches only that picture and shows it; in the Pit scouting tab the heading says (3) and "Shoots from: A1, B3, E5", and the picture starts folded and opens on a click (it came from the cache, so it was not fetched twice). Type check and build pass. Script tests are listed in the pit-scouting test log.
+Not tested: the real Sheet and Drive, a laptop screen at real size.
