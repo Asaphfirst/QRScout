@@ -401,3 +401,6 @@ On the Pit scouting tab the line "Shoots from: ..." now ends with "Prefers: B3" 
 
 ## D61. Black page until an alliance is chosen (Madeleine King, 2026-12-04)
 On the match scouting form the page is black with white text until Red or Blue is picked, as a visual reminder. Picking an alliance switches to its colour as before. The coach page is not affected. Done in app.tsx (data-alliance="none") and index.css.
+
+## D62. Opening one auto path opens them all (Asaph, 2026-12-04)
+On the coach Pit scouting tab, clicking a path to expand or minimise it now does the same to every auto path for that team. Show all paths and Minimise all still work. The tiles and robot photo boxes still open on their own.

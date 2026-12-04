@@ -78,6 +78,7 @@ function FoldedPicture({
   n,
   title,
   startOpen = false,
+  onToggle,
 }: {
   team: string;
   version: string;
@@ -86,6 +87,8 @@ function FoldedPicture({
   title: string;
   /** Open from the start. Used by the Show all button. */
   startOpen?: boolean;
+  /** When given, a click asks the parent to open or close the whole group. */
+  onToggle?: (nextOpen: boolean) => void;
 }) {
   const [open, setOpen] = useState(startOpen);
   const [url, setUrl] = useState('');
@@ -113,7 +116,7 @@ function FoldedPicture({
         type="button"
         className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm font-semibold"
         aria-expanded={open}
-        onClick={() => setOpen(o => !o)}
+        onClick={() => (onToggle ? onToggle(!open) : setOpen(o => !o))}
       >
         <span>{title}</span>
         <span className="text-xs font-normal text-muted-foreground">
@@ -381,6 +384,9 @@ export function PitPage() {
                   n={i + 1}
                   title={`Path ${i + 1}${p.label ? `: ${p.label}` : ''}`}
                   startOpen={pathsAll.open}
+                  onToggle={next =>
+                    setPathsAll(s => ({ epoch: s.epoch + 1, open: next }))
+                  }
                 />
               ))}
             </div>
