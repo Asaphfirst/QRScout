@@ -442,3 +442,6 @@ A new read only tab, Drivetrains, after Pit scouting. It changes no data and use
 - Each box scrolls on its own and is sized so all four fit on a laptop screen.
 - Teams with no pit record yet are not listed. Teams are asked for four at a time so the Sheet is not flooded. A Reload button asks again.
 - Ratio ties and the meaning of a ratio such as 1:19 (read as 0.05, so very fast) follow the simple rule above: first figure divided by the second.
+
+## D72. Drivetrains tab: no Other box, Mecanum gets the right side (Asaph, 2026-12-04)
+The Other and not stated box is gone and Mecanum now fills the whole right side (the top right and bottom right quadrants), because most teams have mecanum. Swerve stays top left and Tank bottom left. Teams with another drivetrain or none stated are not listed; a small line above the boxes says how many are hidden. The rest of D71 is unchanged.

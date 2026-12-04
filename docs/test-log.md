@@ -480,3 +480,6 @@ Browser pane, match form: Red enables A1, B1, C1, A3, A4, A5, A6, B6, C6 and tap
 ## Drivetrains tab (2026-12-04)
 Browser pane, pretend network and 14 fake teams, nothing sent to the real Sheet: Swerve showed 1:1, 5:1 (8 motors), 5:1 (4 motors), 19:1, then the team with no ratio last. Mecanum 1:1, 3.5:1, 12:1. Tank 5:1, 5.2:1, 19:1, then "20 to 1". Other showed its description. Each line had rank, team and name, ratio and motors. Type check and build pass.
 Not tested: the real Sheet (how long 30 or more teams take to load), a real laptop screen.
+
+## Drivetrains tab layout (2026-12-04)
+Browser pane, fake teams: three boxes, Swerve top left, Tank below it and Mecanum on the right at twice the height (504 against 252 pixels). Two fake teams with Other or no drivetrain were left out and counted in the note. Type check and build pass.

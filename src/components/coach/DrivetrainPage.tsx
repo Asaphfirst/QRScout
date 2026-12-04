@@ -1,22 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStatsState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
-import { DRIVE_GROUPS, loadDrivetrains, sortRows } from '../../store/drivetrain';
+import { loadDrivetrains, sortRows } from '../../store/drivetrain';
 import type { DriveGroup, DriveRow } from '../../store/drivetrain';
 import { Button } from '../ui/button';
 
-const HELP: Record<DriveGroup, string> = {
-  Swerve: 'Swerve',
-  Mecanum: 'Mecanum',
-  Tank: 'Tank',
-  Other: 'Other and not stated',
-};
+/** The groups that are shown. Teams with another or no drivetrain stated are left out. */
+const SHOWN: DriveGroup[] = ['Swerve', 'Tank', 'Mecanum'];
 
 /**
- * The Drivetrains tab: every pit scouted team in four boxes, Swerve top left, Mecanum top
- * right, Tank bottom left and Other bottom right. Inside a box the fastest drivetrain (the
- * lowest ratio, 1:1 beats 19:1) is first. Each box scrolls on its own, so all four fit on a
- * laptop screen. Read only: it only asks the Sheet for the pit answers it already gives.
+ * The Drivetrains tab: every pit scouted team with a Swerve, Mecanum or Tank drivetrain.
+ * Swerve is top left, Tank is bottom left and Mecanum has the whole right side (it has the
+ * most teams). Inside a box the fastest drivetrain (the lowest ratio, 1:1 beats 19:1) is
+ * first. Each box scrolls on its own, so all of them fit on a laptop screen. Read only: it
+ * only asks the Sheet for the pit answers it already gives.
  */
 export function DrivetrainPage() {
   const pitScouted = useStatsState(s => s.data?.pitScouted);
@@ -67,9 +64,11 @@ export function DrivetrainPage() {
       Other: [],
     };
     for (const r of rows) out[r.group].push(r);
-    for (const g of DRIVE_GROUPS) out[g] = sortRows(out[g]);
+    for (const g of SHOWN) out[g] = sortRows(out[g]);
     return out;
   }, [rows]);
+
+  const hidden = groups.Other.length;
 
   return (
     <div className="flex flex-col gap-2">
@@ -110,16 +109,26 @@ export function DrivetrainPage() {
           No team has been pit scouted yet.
         </p>
       )}
+      {hidden > 0 && (
+        <p className="text-xs text-muted-foreground">
+          {hidden} team{hidden === 1 ? ' has' : 's have'} another drivetrain or
+          none stated and {hidden === 1 ? 'is' : 'are'} not shown.
+        </p>
+      )}
 
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-        {DRIVE_GROUPS.map(g => (
+        {SHOWN.map(g => (
           <section
             key={g}
-            className="flex h-[calc((100vh-16.5rem)/2)] min-h-[14rem] flex-col overflow-hidden rounded-xl border border-border bg-card"
-            aria-label={`${HELP[g]} drivetrains`}
+            className={`flex min-h-[14rem] flex-col overflow-hidden rounded-xl border border-border bg-card ${
+              g === 'Mecanum'
+                ? 'h-[calc(100vh-16.5rem)] md:col-start-2 md:row-span-2 md:row-start-1'
+                : 'h-[calc((100vh-16.5rem)/2)]'
+            }`}
+            aria-label={`${g} drivetrains`}
           >
             <h2 className="bg-[#475569] px-3 py-1 text-sm font-semibold uppercase tracking-wide text-white">
-              {HELP[g]}{' '}
+              {g}{' '}
               <span className="font-normal normal-case">
                 ({groups[g].length} {groups[g].length === 1 ? 'team' : 'teams'})
               </span>
@@ -155,11 +164,6 @@ export function DrivetrainPage() {
                         <td className="py-1 pr-1 text-left">
                           <strong>{r.team}</strong>
                           {names.get(r.team) ? `  ${names.get(r.team)}` : ''}
-                          {g === 'Other' && r.other && (
-                            <span className="block text-xs text-muted-foreground">
-                              {r.other}
-                            </span>
-                          )}
                         </td>
                         <td className="px-2 py-1 text-right font-semibold">
                           {r.ratioText || '-'}
