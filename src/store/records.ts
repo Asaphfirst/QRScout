@@ -14,7 +14,7 @@ import { createStore } from './createStore';
 // Thin-stage constants. Change EVENT_NAME for another competition.
 // CONFIG_VERSION must change whenever the form fields change.
 export const EVENT_NAME = 'FTC National';
-export const CONFIG_VERSION = 'full-13';
+export const CONFIG_VERSION = 'full-14';
 export const APP_VERSION: string = pkg.version;
 
 const STORAGE_NAME = 'qrScout.records';

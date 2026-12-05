@@ -477,3 +477,8 @@ A tick box under each intake counter, to say the robot tried to intake from that
 - Raw columns after AL: AM Auto Intake Attempt Blue Top Garden, AN Auto Intake Attempt Blue Right Flower, AO Auto Intake Attempt Blue Bottom, AP Auto Intake Attempt Red Bottom Garden, AQ Auto Intake Attempt Red Left Flower, AR Auto Intake Attempt Red Top Flower.
 - Values are yes or no for the scout's own alliance and blank for the other alliance (and for records from an older app). The tick and the count are independent: the form does not tick the box when the count goes up, and a count above 0 with the box off is saved as it is.
 - Code.gs: six more LATE_FIELDS of a new type, optYesNo (empty, yes or no, anything else is refused). The older columns, AG to AL and AC to AF included, are unchanged.
+
+## D80. "Tried" tick beside the intake counter (Asaph, 2026-12-06)
+The tick from D79 now sits on the same row as its counter, in the same card, as a short "Tried" button after the + button. This replaces the separate card under each counter, so the Auto section is shorter. Nothing changes in the Sheet: the same columns AM to AR and the same values.
+- New config property besideCode (on the tick, set to the counter's code). The form draws that tick inside the counter's card. Any input can use it. If the counter is hidden (the other alliance), the tick is hidden with it.
+- Config full-14, store version 21. The tick keeps its full name for screen readers ("Tried to intake: Left flower").

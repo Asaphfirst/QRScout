@@ -18,6 +18,8 @@ export interface ConfigurableInputProps {
   section: string;
   code: string;
   type: InputTypes;
+  /** A small version, for a tick shown beside another input. */
+  compact?: boolean;
 }
 
 export default function ConfigurableInput(props: ConfigurableInputProps) {

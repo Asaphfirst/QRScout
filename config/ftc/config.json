@@ -141,7 +141,8 @@
           "code": "autoTryBlueTopGarden",
           "formResetBehavior": "reset",
           "defaultValue": false,
-          "showWhenAlliance": "Blue"
+          "showWhenAlliance": "Blue",
+          "besideCode": "autoCountBlueTopGarden"
         },
         {
           "title": "Intake count: Right flower",
@@ -163,7 +164,8 @@
           "code": "autoTryBlueRightFlower",
           "formResetBehavior": "reset",
           "defaultValue": false,
-          "showWhenAlliance": "Blue"
+          "showWhenAlliance": "Blue",
+          "besideCode": "autoCountBlueRightFlower"
         },
         {
           "title": "Intake count: Bottom",
@@ -185,7 +187,8 @@
           "code": "autoTryBlueBottom",
           "formResetBehavior": "reset",
           "defaultValue": false,
-          "showWhenAlliance": "Blue"
+          "showWhenAlliance": "Blue",
+          "besideCode": "autoCountBlueBottom"
         },
         {
           "title": "Intake count: Bottom garden",
@@ -207,7 +210,8 @@
           "code": "autoTryRedBottomGarden",
           "formResetBehavior": "reset",
           "defaultValue": false,
-          "showWhenAlliance": "Red"
+          "showWhenAlliance": "Red",
+          "besideCode": "autoCountRedBottomGarden"
         },
         {
           "title": "Intake count: Left flower",
@@ -229,7 +233,8 @@
           "code": "autoTryRedLeftFlower",
           "formResetBehavior": "reset",
           "defaultValue": false,
-          "showWhenAlliance": "Red"
+          "showWhenAlliance": "Red",
+          "besideCode": "autoCountRedLeftFlower"
         },
         {
           "title": "Intake count: Top flower",
@@ -251,7 +256,8 @@
           "code": "autoTryRedTopFlower",
           "formResetBehavior": "reset",
           "defaultValue": false,
-          "showWhenAlliance": "Red"
+          "showWhenAlliance": "Red",
+          "besideCode": "autoCountRedTopFlower"
         }
       ]
     },

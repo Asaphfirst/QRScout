@@ -45,26 +45,54 @@ export default function FormSection(props: SectionProps) {
 
   return (
     <Section title={props.name}>
-      {inputs?.map((input: InputBase) => (
-        <InputCard
-          title={input.title}
-          required={input.required}
-          hasValue={
-            getFieldValue(input.code) !== null &&
-            getFieldValue(input.code) !== undefined &&
-            getFieldValue(input.code) !== ''
-          }
-          description={input.description}
-          image={input.image}
-          key={`${props.name}_${input.title}`}
-        >
-          <ConfigurableInput
-            section={props.name}
-            code={input.code}
-            type={input.type}
-          />
-        </InputCard>
-      ))}
+      {inputs
+        ?.filter(
+          // A tick with besideCode is drawn inside its counter's card, not in a card of its own.
+          (input: InputBase) =>
+            !input.besideCode ||
+            !inputs.some(other => other.code === input.besideCode),
+        )
+        .map((input: InputBase) => {
+          const beside = inputs.find(other => other.besideCode === input.code);
+          return (
+            <InputCard
+              title={input.title}
+              required={input.required}
+              hasValue={
+                getFieldValue(input.code) !== null &&
+                getFieldValue(input.code) !== undefined &&
+                getFieldValue(input.code) !== ''
+              }
+              description={input.description}
+              image={input.image}
+              key={`${props.name}_${input.title}`}
+            >
+              {beside ? (
+                <div className="flex items-center gap-1 pr-2">
+                  <div className="min-w-0 flex-1">
+                    <ConfigurableInput
+                      section={props.name}
+                      code={input.code}
+                      type={input.type}
+                    />
+                  </div>
+                  <ConfigurableInput
+                    section={props.name}
+                    code={beside.code}
+                    type={beside.type}
+                    compact
+                  />
+                </div>
+              ) : (
+                <ConfigurableInput
+                  section={props.name}
+                  code={input.code}
+                  type={input.type}
+                />
+              )}
+            </InputCard>
+          );
+        })}
     </Section>
   );
 }

@@ -39,6 +39,12 @@ export const inputBaseSchema = z.object({
     .describe(
       'Show this input only when the alliance field has this value (for example Red). It is reset to its default while hidden.',
     ),
+  besideCode: z
+    .string()
+    .optional()
+    .describe(
+      'Show this input beside the input with this code, inside its card, instead of in a card of its own. Use it for a small tick that belongs to a counter.',
+    ),
   formResetBehavior: z
     .enum(['reset', 'preserve', 'increment'])
     .default('reset')

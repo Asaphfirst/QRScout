@@ -503,3 +503,6 @@ Browser pane: Blue shows only Top garden, Right flower, Bottom counters. Red sho
 Script, node: 25 checks pass in the late-columns test (now 44 columns: 12 empty columns added to a 32 column tab, AM to AR headings filled, Blue and Red attempt values land in the right columns with the other alliance blank, a wrong value is refused, old-app records leave AM to AR blank). Older tests still pass (stats 17, defence 15, start 11, pit 80, practice 14).
 Browser pane, Red: each tick sits under its counter. A Red record with the Left flower tick on sent Red attempts false, true, false and Blue empty, config full-13. Type check and build pass.
 Not tested: the real Sheet. (In the browser test two very fast taps counted as one, because both ran before the page redrew. A person tapping is slower and earlier tests counted correctly.)
+
+## Tick beside the counter (2026-12-06)
+Browser pane at phone width (375 px): the Tried tick sits to the right of each counter inside the same card, nothing runs off the screen (tick right edge 326 px inside a card ending at 334 px), no sideways scrolling. Tapping Tried turns it on. Switching to Blue shows the Blue ticks all off, and switching back to Red shows the Red ticks all off (a tick does not carry over). Type check and build pass. Not tested: a real phone.

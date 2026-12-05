@@ -265,6 +265,10 @@
                       "type": "string",
                       "description": "Show this input only when the alliance field has this value (for example Red). It is reset to its default while hidden."
                     },
+                    "besideCode": {
+                      "type": "string",
+                      "description": "Show this input beside the input with this code, inside its card, instead of in a card of its own. Use it for a small tick that belongs to a counter."
+                    },
                     "formResetBehavior": {
                       "type": "string",
                       "enum": [
@@ -334,6 +338,9 @@
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -378,6 +385,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -435,6 +445,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -497,6 +510,9 @@
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -549,6 +565,9 @@
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -593,6 +612,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -668,6 +690,9 @@
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -720,6 +745,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -775,6 +803,9 @@
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -828,6 +859,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -887,6 +921,9 @@
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
                     },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
+                    },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
                     },
@@ -931,6 +968,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -985,6 +1025,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
@@ -1042,6 +1085,9 @@
                     },
                     "showWhenAlliance": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/showWhenAlliance"
+                    },
+                    "besideCode": {
+                      "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/besideCode"
                     },
                     "formResetBehavior": {
                       "$ref": "#/properties/sections/items/properties/fields/items/anyOf/0/properties/formResetBehavior"
