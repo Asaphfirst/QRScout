@@ -466,3 +466,8 @@ New counters in the Auto section, shown by alliance. Blue: Top garden, Right flo
 - Code.gs: LATE_FIELDS list, an optional whole number 0 to 50 (anything else is refused and nothing is written). It adds empty columns at the right edge if the tab is short, and fills a late heading only if that cell is empty, so headings Asaph types by hand are kept. Old columns, the duplicate check and the stats are unchanged.
 - Config version full-11, store version 18. Only the Raw tab columns were asked for. The coach page does not show these counts yet.
 - "Bottom" for Blue is named exactly as asked (not "Bottom flower"), so nothing is assumed.
+
+## D78. Old FLOWER intake ticks removed from the form (Asaph, 2026-12-06)
+The four yes/no ticks (Intake from FLOWER: Left, Top, Bottom, Right) are no longer on the form, because the intake counts (D77) replace them. Config full-12, store version 19.
+- The four Raw columns (Auto Intake Left, Top, Bottom, Right) stay, and old rows keep their values. New records save "no" in them, because the phone still sends the four ticks as false.
+- Known effect: the coach Auto tab still shows "Intake L/T/B/R" as a share of matches. New matches count as "no", so those shares fall. They are only accurate for matches scouted before this change. The fix is to show the new counts there, which needs a Code.gs change and was not asked for yet.

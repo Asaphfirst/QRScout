@@ -122,46 +122,6 @@
           "defaultValue": false
         },
         {
-          "title": "Intake from FLOWER: Left",
-          "description": "Red only. Tick if it took elements from the left of the FLOWER.",
-          "type": "boolean",
-          "required": false,
-          "code": "autoIntakeLeft",
-          "formResetBehavior": "reset",
-          "defaultValue": false,
-          "showWhenAlliance": "Red"
-        },
-        {
-          "title": "Intake from FLOWER: Top",
-          "description": "Red only. Tick if it took elements from the top of the FLOWER.",
-          "type": "boolean",
-          "required": false,
-          "code": "autoIntakeTop",
-          "formResetBehavior": "reset",
-          "defaultValue": false,
-          "showWhenAlliance": "Red"
-        },
-        {
-          "title": "Intake from FLOWER: Bottom",
-          "description": "Blue only. Tick if it took elements from the bottom of the FLOWER.",
-          "type": "boolean",
-          "required": false,
-          "code": "autoIntakeBottom",
-          "formResetBehavior": "reset",
-          "defaultValue": false,
-          "showWhenAlliance": "Blue"
-        },
-        {
-          "title": "Intake from FLOWER: Right",
-          "description": "Blue only. Tick if it took elements from the right of the FLOWER.",
-          "type": "boolean",
-          "required": false,
-          "code": "autoIntakeRight",
-          "formResetBehavior": "reset",
-          "defaultValue": false,
-          "showWhenAlliance": "Blue"
-        },
-        {
           "title": "Intake count: Top garden",
           "description": "Blue only. How many times it took elements from the top garden in AUTO. Tap once for each one.",
           "type": "counter",
