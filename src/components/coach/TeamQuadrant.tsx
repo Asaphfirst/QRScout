@@ -505,7 +505,15 @@ export function TeamQuadrant({ index }: { index: number }) {
     useCoachState.setState({ picks: next });
   };
 
-  const picker = (
+  // The Comments tab only shows the teams picked in All. They are chosen and cleared there.
+  const readOnly = view === 'comments';
+  const pickedLabel = options.find(o => o.value === team)?.label ?? team;
+
+  const picker = readOnly ? (
+    <p className="flex h-8 items-center px-1 text-sm font-semibold">
+      {pickedLabel}
+    </p>
+  ) : (
     <Select value={team} onValueChange={choose}>
       <SelectTrigger
         className="h-8"
@@ -533,7 +541,13 @@ export function TeamQuadrant({ index }: { index: number }) {
         <p className="text-sm font-semibold" style={{ color: colour }}>
           {sideName}
         </p>
-        <div className="w-full max-w-xs">{picker}</div>
+        {readOnly ? (
+          <p className="text-sm text-muted-foreground">
+            No team chosen. Choose teams in the All tab.
+          </p>
+        ) : (
+          <div className="w-full max-w-xs">{picker}</div>
+        )}
       </section>
     );
   }
@@ -564,14 +578,16 @@ export function TeamQuadrant({ index }: { index: number }) {
       </p>
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">{picker}</div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => choose('')}
-        >
-          Clear
-        </Button>
+        {!readOnly && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => choose('')}
+          >
+            Clear
+          </Button>
+        )}
       </div>
       {view === 'shooting' ? (
         <PitShooting team={team} />

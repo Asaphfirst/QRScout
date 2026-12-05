@@ -452,3 +452,6 @@ Google Sheets converts a typed ratio that looks like a time (5:1, 19:1, 13:2:1) 
 ## D74. Comments tab on the coach page (Asaph, 2026-12-05)
 A new tab, Comments, between Teleop and End game and Fouls. It uses the same four team boxes as the other tabs, so the teams picked in All stay picked. Each box lists the comments the match scouts wrote about that team, one line per comment, sorted by match ("Match 7: Slow intake"). If there are none the box says "No comments made". Two scouts commenting on the same match each get their own line. The win estimate bar is hidden on this tab. Comments from practice matches only appear when Include practice matches is ticked. Scouter names are not sent or shown.
 - The stats the page already loads only held the latest 3 comments per team. COMMENTS_PER_TEAM in Code.gs is now 30, a one line change, so every match shows. Until the new Code.gs is pasted and redeployed the tab shows only the latest 3. The other tabs use the same list for their Show latest comments button, which now shows more.
+
+## D75. Comments tab cannot pick or clear teams (Asaph, 2026-12-05)
+On the Comments tab the team lists and Clear buttons are gone. Each box shows the team picked in All as plain text, and an empty box says "No team chosen. Choose teams in the All tab." Only All picks teams.
