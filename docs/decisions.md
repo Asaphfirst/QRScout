@@ -455,3 +455,6 @@ A new tab, Comments, between Teleop and End game and Fouls. It uses the same fou
 
 ## D75. Comments tab cannot pick or clear teams (Asaph, 2026-12-05)
 On the Comments tab the team lists and Clear buttons are gone. Each box shows the team picked in All as plain text, and an empty box says "No team chosen. Choose teams in the All tab." Only All picks teams.
+
+## D76. Ranking "Overall" is total expected points (Asaph, 2026-12-05)
+The Overall column, the default sort and the order of the Expected points per match chart now use total expected points per match (Auto + Teleop + End game, same values as the red against blue bar). Before it was successful launches per match, so the chart bars were not in order of their totals.

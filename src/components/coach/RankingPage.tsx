@@ -21,7 +21,7 @@ const COLUMNS: {
   {
     key: 'overall',
     label: 'Overall',
-    help: 'Successful launches per match, auto and teleop together',
+    help: 'Total expected points per match: auto, teleop and end game together. The ranking and the chart use this.',
     show: r => one(r.overall),
     high: true,
   },

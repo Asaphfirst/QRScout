@@ -12,6 +12,7 @@ export interface RankRow {
   matches: number;
   auto: number;
   tele: number;
+  /** Total expected points per match: Auto, Teleop and End game points added together. */
   overall: number;
   bestTele: number;
   /** Successful launches as a share of all launches, 0 to 1. Null if no launches. */
@@ -53,13 +54,19 @@ export function buildRows(
     const foulPin = num.foulPinning.sum;
     const foulOther = num.foulOther.sum;
     const team = Number(k);
+    const autoPts =
+      (autoOk / n) * POINTS_PER_LAUNCH +
+      (t.ticks.autoLeave / n) * POINTS.leave +
+      (t.ticks.autoPark / n) * POINTS.autoPark;
+    const telePts = (teleOk / n) * POINTS_PER_LAUNCH;
+    const endPts = (t.ticks.endPark / n) * POINTS.endPark;
     return {
       team,
       name: names.get(team) ?? '',
       matches: t.matches,
       auto: autoOk / n,
       tele: teleOk / n,
-      overall: (autoOk + teleOk) / n,
+      overall: autoPts + telePts + endPts,
       bestTele: num.teleSuccessful.max,
       accuracy: attempts > 0 ? (autoOk + teleOk) / attempts : null,
       leave: t.ticks.autoLeave / n,
@@ -71,12 +78,9 @@ export function buildRows(
       foulOther: foulOther / n,
       lostToDefence: num.teleFailedDefence.sum / n,
       pitScouted: done.has(team),
-      autoPts:
-        (autoOk / n) * POINTS_PER_LAUNCH +
-        (t.ticks.autoLeave / n) * POINTS.leave +
-        (t.ticks.autoPark / n) * POINTS.autoPark,
-      telePts: (teleOk / n) * POINTS_PER_LAUNCH,
-      endPts: (t.ticks.endPark / n) * POINTS.endPark,
+      autoPts,
+      telePts,
+      endPts,
     };
   });
 }
