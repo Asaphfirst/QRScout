@@ -117,6 +117,8 @@ interface CoachState {
   defenceTeam: string;
   /** Count practice matches in the numbers, graphs and calculations. Off by default. */
   includePractice: boolean;
+  /** Hide the Fouls table in the All tab, so Auto and Teleop get more room. Off by default. */
+  hideFouls?: boolean;
 }
 
 export const useCoachState = createStore<CoachState>(
@@ -127,6 +129,7 @@ export const useCoachState = createStore<CoachState>(
     pitTeam: '',
     defenceTeam: '',
     includePractice: false,
+    hideFouls: false,
   },
   'qrScout.coach',
   { version: 1 },

@@ -21,6 +21,7 @@ export function MatchPicker() {
   const data = useStatsState(s => s.data);
   const teams = useTeamsState(s => s.teams);
   const picks = useCoachState(s => s.picks);
+  const hideFouls = useCoachState(s => !!s.hideFouls);
   const [match, setMatch] = useState('');
   const [applied, setApplied] = useState<string[] | null>(null);
 
@@ -82,6 +83,17 @@ export function MatchPicker() {
         top (expected points per match). You can still change any team by hand.{' '}
         {SCHEDULE_NOTE}.
       </span>
+      <label className="ml-auto flex cursor-pointer items-center gap-2 text-sm font-semibold">
+        <input
+          type="checkbox"
+          className="h-4 w-4"
+          checked={!hideFouls}
+          onChange={e =>
+            useCoachState.setState({ hideFouls: !e.target.checked })
+          }
+        />
+        Show fouls
+      </label>
     </div>
   );
 }

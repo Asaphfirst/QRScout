@@ -245,7 +245,16 @@ function IntakeRows({ team }: { team: TeamStats }) {
   );
 }
 
-function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
+function Tables({
+  view,
+  team,
+  hideFouls = false,
+}: {
+  view: CoachView;
+  team: TeamStats;
+  /** In the All tab only: leave the Fouls table out. */
+  hideFouls?: boolean;
+}) {
   const n = team.matches;
   const t = team.numbers;
   const autoS = t.autoSuccessful.sum;
@@ -445,10 +454,12 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
   if (view === 'fouls') return fouls;
   return (
     <CompactContext.Provider value={true}>
-      <div className="grid grid-cols-3 items-start gap-2">
+      <div
+        className={`grid items-start gap-2 ${hideFouls ? 'grid-cols-2' : 'grid-cols-3'}`}
+      >
         {auto}
         {teleop}
-        {fouls}
+        {!hideFouls && fouls}
       </div>
       {comments}
     </CompactContext.Provider>
@@ -498,6 +509,7 @@ function CommentList({
 export function TeamQuadrant({ index }: { index: number }) {
   const picks = useCoachState(s => s.picks);
   const view = useCoachState(s => s.view);
+  const hideFouls = useCoachState(s => !!s.hideFouls);
   const team = picks[index];
   const teams = useTeamsState(s => s.teams);
   const data = useStatsState(s => s.data);
@@ -627,7 +639,7 @@ export function TeamQuadrant({ index }: { index: number }) {
             <WinnerContext.Provider
               value={{ mine: red ? 'red' : 'blue', winner }}
             >
-              <Tables view={view} team={stats} />
+              <Tables view={view} team={stats} hideFouls={hideFouls} />
             </WinnerContext.Provider>
           </div>
         </>

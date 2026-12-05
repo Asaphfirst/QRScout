@@ -522,3 +522,6 @@ Official qualification page re-read: 33 matches. Matches 1 to 29 identical to th
 
 ## Schedule from the PDF, 63 matches (2026-12-06)
 Copied from Asaph's saved PDF of the official page (7 pages). Checks that pass: 63 matches in order, four different teams in each, 42 teams, each team plays exactly 6 matches (63 x 4 = 252 = 42 x 6, which also guards against a mistyped team number), every match has a start time, each of Pymble Kids, Pymble Pride, Pymble Bees and Rice is in 6 listed matches (19 matches in the list), and the earlier ordering checks. Matches 1 to 33 are identical to the earlier copy. Type check and build pass. Not checked in the browser again: the picker only gained the start time in each label.
+
+## Hide fouls in coach All tab (2026-12-06)
+Browser pane, fake stats for teams 111 and 222: with "Show fouls" ticked each box had 3 tables (Auto, Teleop, Fouls). Unticking it left 2 tables, the grid became two columns, and hideFouls true was saved in the stored coach settings. Ticking it again brought the Fouls table back. Type check and build pass. Test storage cleared afterwards.
