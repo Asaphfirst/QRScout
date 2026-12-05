@@ -519,3 +519,6 @@ Not tested: the real Sheet's stats, and matches added to the official schedule l
 
 ## Schedule update to match 33 (2026-12-06)
 Official qualification page re-read: 33 matches. Matches 1 to 29 identical to the copy in the app, 30 to 33 added. Ordering test re-run with 33 matches: all pass. Playoffs: the official site reported none yet. Type check and build pass.
+
+## Schedule from the PDF, 63 matches (2026-12-06)
+Copied from Asaph's saved PDF of the official page (7 pages). Checks that pass: 63 matches in order, four different teams in each, 42 teams, each team plays exactly 6 matches (63 x 4 = 252 = 42 x 6, which also guards against a mistyped team number), every match has a start time, each of Pymble Kids, Pymble Pride, Pymble Bees and Rice is in 6 listed matches (19 matches in the list), and the earlier ordering checks. Matches 1 to 33 are identical to the earlier copy. Type check and build pass. Not checked in the browser again: the picker only gained the start time in each label.

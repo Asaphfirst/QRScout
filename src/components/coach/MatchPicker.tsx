@@ -71,7 +71,7 @@ export function MatchPicker() {
           <SelectContent>
             {options.map(o => (
               <SelectItem key={o.match.match} value={String(o.match.match)}>
-                {`Match ${o.match.match}: ${o.ours.join(', ')}`}
+                {`Match ${o.match.match} (${o.match.time}): ${o.ours.join(', ')}`}
               </SelectItem>
             ))}
           </SelectContent>
