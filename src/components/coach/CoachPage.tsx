@@ -11,6 +11,7 @@ import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
 import { DefencePage } from './DefencePage';
 import { DrivetrainPage } from './DrivetrainPage';
+import { MatchPicker } from './MatchPicker';
 import { PitPage } from './PitPage';
 import { RankingPage } from './RankingPage';
 import { PredictionBar } from './PredictionBar';
@@ -172,6 +173,7 @@ export function CoachPage() {
         </Button>
       </div>
       <DataStatus />
+      {view === 'all' && <MatchPicker />}
       {!hasData && (
         <p className="text-sm text-muted-foreground">
           The numbers appear here once they load. If nothing happens, check the
