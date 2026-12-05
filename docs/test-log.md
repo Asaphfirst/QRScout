@@ -493,5 +493,5 @@ Not tested: the real Sheet, a team with 30 or more comments.
 
 ## Auto intake counts (2026-12-06)
 Script, node, pretend Sheet with 32 columns (as the real Raw tab is now): 18 new checks pass. Blue counts land in AG to AI, Red in AJ to AL, the other alliance is blank, an old-app record leaves all six blank, 6 empty columns are added at the right edge, a heading typed by hand is kept, a negative, text or over 50 count is refused and writes nothing, stats still read the wider rows, repeats still ignored. Older tests still pass (stats 17, defence 15, start 11, pit 80, practice 14), after adding the two new Sheet methods to their pretend Sheet.
-Browser pane: Red shows Bottom corner, Left flower, Top flower; Blue shows Top corner, Right flower, Bottom. Blue record with counts 2, 0 and 3: the phone sent Blue 2, 0, 3 and Red empty, config full-11. Type check and build pass.
+Browser pane: Red shows Bottom garden, Left flower, Top flower; Blue shows Top garden, Right flower, Bottom. Blue record with counts 2, 0 and 3: the phone sent Blue 2, 0, 3 and Red empty, config full-11. Type check and build pass.
 Not tested: the real Sheet and a Red record in the form (the Red path is the same code, tested in the script).

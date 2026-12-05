@@ -115,10 +115,10 @@ function toPayload(record: SavedRecord) {
     correction: record.correction,
     // Intake counts after the Practice column. Only the scout's own alliance has them, so
     // the other alliance's counts are sent empty (they stay blank in the Sheet).
-    autoCountBlueTopCorner: forAlliance('Blue', 'autoCountBlueTopCorner'),
+    autoCountBlueTopGarden: forAlliance('Blue', 'autoCountBlueTopGarden'),
     autoCountBlueRightFlower: forAlliance('Blue', 'autoCountBlueRightFlower'),
     autoCountBlueBottom: forAlliance('Blue', 'autoCountBlueBottom'),
-    autoCountRedBottomCorner: forAlliance('Red', 'autoCountRedBottomCorner'),
+    autoCountRedBottomGarden: forAlliance('Red', 'autoCountRedBottomGarden'),
     autoCountRedLeftFlower: forAlliance('Red', 'autoCountRedLeftFlower'),
     autoCountRedTopFlower: forAlliance('Red', 'autoCountRedTopFlower'),
   };

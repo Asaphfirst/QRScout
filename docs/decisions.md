@@ -460,8 +460,8 @@ On the Comments tab the team lists and Clear buttons are gone. Each box shows th
 The Overall column, the default sort and the order of the Expected points per match chart now use total expected points per match (Auto + Teleop + End game, same values as the red against blue bar). Before it was successful launches per match, so the chart bars were not in order of their totals.
 
 ## D77. Auto intake counts, columns AG to AL (Asaph, 2026-12-06)
-New counters in the Auto section, shown by alliance. Blue: Top corner, Right flower, Bottom. Red: Bottom corner, Left flower, Top flower. The old yes/no FLOWER intake ticks stay (their data and the coach page use them).
-- Raw gets six new columns after Practice, so no older column moves and no data is touched: AG Auto Intake Blue Top Corner, AH Auto Intake Blue Right Flower, AI Auto Intake Blue Bottom, AJ Auto Intake Red Bottom Corner, AK Auto Intake Red Left Flower, AL Auto Intake Red Top Flower.
+New counters in the Auto section, shown by alliance. Blue: Top garden, Right flower, Bottom. Red: Bottom garden, Left flower, Top flower. The old yes/no FLOWER intake ticks stay (their data and the coach page use them).
+- Raw gets six new columns after Practice, so no older column moves and no data is touched: AG Auto Intake Blue Top Garden, AH Auto Intake Blue Right Flower, AI Auto Intake Blue Bottom, AJ Auto Intake Red Bottom Garden, AK Auto Intake Red Left Flower, AL Auto Intake Red Top Flower.
 - A scout only has their own alliance's three. The other three are left blank, not 0, so a blank means "not that alliance". A 0 means the scout saw none. Records saved before this (or from an old app) leave all six blank.
 - Code.gs: LATE_FIELDS list, an optional whole number 0 to 50 (anything else is refused and nothing is written). It adds empty columns at the right edge if the tab is short, and fills a late heading only if that cell is empty, so headings Asaph types by hand are kept. Old columns, the duplicate check and the stats are unchanged.
 - Config version full-11, store version 18. Only the Raw tab columns were asked for. The coach page does not show these counts yet.

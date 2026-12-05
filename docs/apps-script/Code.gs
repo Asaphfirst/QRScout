@@ -73,10 +73,10 @@ var EXTRA_HEADINGS = ['Received At', 'Status', 'Source', 'Practice'];
 // AUTO intake counts. A scout only has the three for their own alliance, so the other three are
 // left blank. A record from an older app version has none and all six are blank.
 var LATE_FIELDS = [
-  { key: 'autoCountBlueTopCorner', heading: 'Auto Intake Blue Top Corner', type: 'optInt', min: 0, max: 50 },
+  { key: 'autoCountBlueTopGarden', heading: 'Auto Intake Blue Top Garden', type: 'optInt', min: 0, max: 50 },
   { key: 'autoCountBlueRightFlower', heading: 'Auto Intake Blue Right Flower', type: 'optInt', min: 0, max: 50 },
   { key: 'autoCountBlueBottom', heading: 'Auto Intake Blue Bottom', type: 'optInt', min: 0, max: 50 },
-  { key: 'autoCountRedBottomCorner', heading: 'Auto Intake Red Bottom Corner', type: 'optInt', min: 0, max: 50 },
+  { key: 'autoCountRedBottomGarden', heading: 'Auto Intake Red Bottom Garden', type: 'optInt', min: 0, max: 50 },
   { key: 'autoCountRedLeftFlower', heading: 'Auto Intake Red Left Flower', type: 'optInt', min: 0, max: 50 },
   { key: 'autoCountRedTopFlower', heading: 'Auto Intake Red Top Flower', type: 'optInt', min: 0, max: 50 },
 ];

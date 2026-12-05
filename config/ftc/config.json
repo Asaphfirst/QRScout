@@ -162,11 +162,11 @@
           "showWhenAlliance": "Blue"
         },
         {
-          "title": "Intake count: Top corner",
-          "description": "Blue only. How many times it took elements from the top corner in AUTO. Tap once for each one.",
+          "title": "Intake count: Top garden",
+          "description": "Blue only. How many times it took elements from the top garden in AUTO. Tap once for each one.",
           "type": "counter",
           "required": false,
-          "code": "autoCountBlueTopCorner",
+          "code": "autoCountBlueTopGarden",
           "formResetBehavior": "reset",
           "min": 0,
           "step": 1,
@@ -198,11 +198,11 @@
           "showWhenAlliance": "Blue"
         },
         {
-          "title": "Intake count: Bottom corner",
-          "description": "Red only. How many times it took elements from the bottom corner in AUTO. Tap once for each one.",
+          "title": "Intake count: Bottom garden",
+          "description": "Red only. How many times it took elements from the bottom garden in AUTO. Tap once for each one.",
           "type": "counter",
           "required": false,
-          "code": "autoCountRedBottomCorner",
+          "code": "autoCountRedBottomGarden",
           "formResetBehavior": "reset",
           "min": 0,
           "step": 1,
