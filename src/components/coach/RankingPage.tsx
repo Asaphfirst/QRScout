@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { buildRows, rankRows } from '../../store/ranking';
 import type { RankFilters, RankRow, SortKey } from '../../store/ranking';
+import { lastMatches } from '../../store/recent';
 import { useStatsState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Input } from '../ui/input';
@@ -125,6 +126,8 @@ export function RankingPage() {
 
   const [sort, setSort] = useState<SortKey>('overall');
   const [descending, setDescending] = useState(true);
+  // 'all' counts every match, '3' only each team's last 3 matches (by match number).
+  const [window, setWindow] = useState<'all' | '3'>('all');
   const [filters, setFilters] = useState<RankFilters>({
     search: '',
     minMatches: 2,
@@ -132,12 +135,17 @@ export function RankingPage() {
     pit: 'all',
   });
 
+  const counted = useMemo(
+    () => (data && window === '3' ? lastMatches(data, 3) : data),
+    [data, window],
+  );
+  const needsScript = window === '3' && !!data && counted === null;
   const rows = useMemo(
     () =>
-      data
-        ? buildRows(data, new Map(teams.map(t => [t.number, t.name])))
+      counted
+        ? buildRows(counted, new Map(teams.map(t => [t.number, t.name])))
         : [],
-    [data, teams],
+    [counted, teams],
   );
   const list = useMemo(
     () => rankRows(rows, filters, sort, descending),
@@ -167,6 +175,18 @@ export function RankingPage() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end gap-3 text-sm">
+        <label className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground">Matches counted</span>
+          <select
+            value={window}
+            onChange={e => setWindow(e.target.value as 'all' | '3')}
+            className="h-10 rounded-md border border-input bg-background px-2"
+            aria-label="Matches counted"
+          >
+            <option value="all">All matches</option>
+            <option value="3">Last 3 matches</option>
+          </select>
+        </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Search</span>
           <Input
@@ -214,6 +234,14 @@ export function RankingPage() {
           Played defence only
         </label>
       </div>
+
+      {window === '3' && (
+        <p className="text-xs text-muted-foreground">
+          {needsScript
+            ? 'Needs the new script in the Sheet (paste the latest Code.gs and redeploy) before the last 3 matches can be worked out.'
+            : 'Only the last 3 scouted matches of each team count, the 3 highest match numbers (the order they were played in, not the order they were entered). The Matches column shows how many of those each team has.'}
+        </p>
+      )}
 
       <p className="text-xs text-muted-foreground">
         {list.length} of {rows.length} teams. Click a heading to sort, click

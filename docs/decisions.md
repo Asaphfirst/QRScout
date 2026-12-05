@@ -509,3 +509,12 @@ In the All tab's "Pick a match" list, a match whose four robots are all scouted 
 - Scouted means a current record exists in Raw for that match number and team (replaced rows are left out; practice rows only count when "Include practice matches" is ticked, same as the rest of the page).
 - Code.gs now also sends matchTeams (the team numbers scouted in each match). It needs the new Code.gs pasted and redeployed. With the old script nothing is coloured and the list works as before.
 - It goes by the match number typed on the scouting form, so a mis-numbered record (see the 7 known ones) marks the wrong match until it is corrected.
+
+## D85. Last 3 matches in the Ranking tab (Asaph, 2026-12-06)
+A "Matches counted" list on the Ranking tab: "All matches" (as before) or "Last 3 matches". The table, the ranking order and the chart then use only each team's last 3 scouted matches, to show how they are doing now.
+- "Last" goes by MATCH NUMBER, the order matches are played in, not the order records were entered or received. A team's last 3 are its 3 highest scouted match numbers. A record scanned late or sent in the wrong order still sits in its right place.
+- A team with fewer than 3 scouted matches uses what it has (the Matches column shows how many). The "Minimum matches to rank" box still applies (default 2).
+- If a match has two records for the same robot (two scouts), both count, the same as in the all-matches totals.
+- Code.gs now also sends perMatch (one entry per record: match number, the numbers and ticks). It needs pasting and redeploying. With the old script the page says "Needs the new script" for this option and All matches still works.
+- Only the Ranking tab has it. Other tabs, the match list and the red against blue bar still use all matches.
+- A wrongly numbered record is treated as that match number until the Sheet is corrected. With "Include practice matches" ticked, practice and real matches share numbers, so "last" can mix them.

@@ -48,6 +48,12 @@ export type IntakeKey = (typeof INTAKE_SPOTS)[number]['key'];
 export type NumberKey = (typeof NUMBER_KEYS)[number];
 export type TickKey = (typeof TICK_KEYS)[number];
 
+export interface PerMatch {
+  match: number;
+  numbers: Record<NumberKey, number>;
+  ticks: Record<TickKey, number>;
+}
+
 export interface TeamStats {
   /** How many matches of this team are in the data (replaced rows left out). */
   matches: number;
@@ -60,6 +66,11 @@ export interface TeamStats {
    * 0, count: total taken. Missing when the Sheet's script is older.
    */
   intake?: Record<IntakeKey, { seen: number; tried: number; count: number }>;
+  /**
+   * One entry per record (match number, the numbers and ticks of that record), so the last few
+   * matches can be worked out. Missing when the Sheet's script is older.
+   */
+  perMatch?: PerMatch[];
   /** The latest few comments, oldest first. */
   comments: { match: number; text: string }[];
 }
@@ -146,6 +157,22 @@ function isNumber(v: unknown): v is number {
   return typeof v === 'number' && Number.isFinite(v);
 }
 
+function parsePerMatch(raw: unknown): PerMatch[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: PerMatch[] = [];
+  for (const e of raw as Record<string, unknown>[]) {
+    if (!e || !isNumber(e.match)) return undefined;
+    const nums = (e.numbers ?? {}) as Record<string, unknown>;
+    const ticks = (e.ticks ?? {}) as Record<string, unknown>;
+    const numbers = {} as PerMatch['numbers'];
+    const tk = {} as PerMatch['ticks'];
+    for (const k of NUMBER_KEYS) numbers[k] = isNumber(nums[k]) ? nums[k] : 0;
+    for (const k of TICK_KEYS) tk[k] = isNumber(ticks[k]) ? ticks[k] : 0;
+    out.push({ match: e.match, numbers, ticks: tk });
+  }
+  return out;
+}
+
 function parseMatchTeams(raw: unknown): Record<string, number[]> {
   const out: Record<string, number[]> = {};
   if (!raw || typeof raw !== 'object') return out;
@@ -218,7 +245,14 @@ export function parseStats(reply: unknown): StatsData | null {
       }
       if (good) intake = out;
     }
-    teams[team] = { matches: t.matches, numbers, ticks, intake, comments };
+    teams[team] = {
+      matches: t.matches,
+      numbers,
+      ticks,
+      intake,
+      perMatch: parsePerMatch(t.perMatch),
+      comments,
+    };
   }
   const latestRaw = r.latest as Record<string, unknown> | null | undefined;
   const latest =

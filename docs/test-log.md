@@ -528,3 +528,6 @@ Browser pane, fake stats for teams 111 and 222: with "Show fouls" ticked each bo
 
 ## Scouted matches in green (2026-12-06)
 Code.gs test (vm): matchTeams lists each scouted team once per match and leaves out bad match numbers (stats test 18 checks, others unchanged and pass). Browser pane, fake stats: match 3 with all four robots scouted had a green background and "(scouted)"; match 7 with 2 robots said "(2 of 4 scouted)" with no colour; others unchanged. Type check and build pass. Not tested: the real Sheet (needs the new script).
+
+## Last 3 matches in Ranking (2026-12-06)
+Logic test (esbuild bundle, 7 checks): records entered in the order 9, 5, 1, 7, 2 give last 3 = matches 9, 7, 5 (not the last entered 2, 7, 1); sum, best, end park and comments only from those; a team with one match keeps it; old script data gives null. Code.gs test: perMatch has one entry per current record, replaced rows left out; all older script tests pass. Browser pane, fake stats for team 111: All matches showed 5 matches, 4.8 teleop launches, 12 overall pts; Last 3 showed 3 matches, 7 launches, 17.5 pts (9, 7 and 5). Type check and build pass. Not tested: the real Sheet (needs the new script).

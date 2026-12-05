@@ -509,7 +509,7 @@ function aggregateStats_(rows, includePractice) {
     }
     var t = teams[team];
     if (!t) {
-      t = teams[team] = { matches: 0, numbers: {}, ticks: {}, intake: {}, comments: [] };
+      t = teams[team] = { matches: 0, numbers: {}, ticks: {}, intake: {}, perMatch: [], comments: [] };
       INTAKE_SPOTS.forEach(function (s) {
         t.intake[s.key] = { seen: 0, tried: 0, count: 0 };
       });
@@ -521,14 +521,19 @@ function aggregateStats_(rows, includePractice) {
       });
     }
     t.matches++;
+    // One entry per record, so the coach page can work out the last few matches by match number.
+    var pm = { match: match, numbers: {}, ticks: {} };
+    t.perMatch.push(pm);
     STAT_NUMBERS.forEach(function (k) {
       var n = Number(r[COL[k]]) || 0;
+      pm.numbers[k] = n;
       t.numbers[k].sum += n;
       if (n > t.numbers[k].max) {
         t.numbers[k].max = n;
       }
     });
     STAT_TICKS.forEach(function (k) {
+      pm.ticks[k] = r[COL[k]] === 'yes' ? 1 : 0;
       if (r[COL[k]] === 'yes') {
         t.ticks[k]++;
       }
