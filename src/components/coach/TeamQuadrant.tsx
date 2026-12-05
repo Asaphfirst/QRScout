@@ -437,6 +437,39 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
   );
 }
 
+/** The Comments tab: what the scouts wrote about this team, one line per comment, by match. */
+function CommentList({
+  comments,
+  loaded,
+}: {
+  comments: { match: number; text: string }[];
+  loaded: boolean;
+}) {
+  if (!loaded) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        The stats have not loaded yet.
+      </p>
+    );
+  }
+  if (comments.length === 0) {
+    return <p className="p-2 text-sm text-muted-foreground">No comments made</p>;
+  }
+  const sorted = [...comments].sort((a, b) => a.match - b.match);
+  return (
+    <div className="max-h-[calc((100vh-14rem)/2)] min-h-[8rem] overflow-y-auto rounded-lg border border-border bg-card">
+      {sorted.map((c, i) => (
+        <p
+          key={`${c.match}-${i}`}
+          className="border-b border-border/60 px-2 py-1.5 text-left text-sm last:border-0 odd:bg-muted/50"
+        >
+          <span className="font-semibold">Match {c.match}:</span> {c.text}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 /**
  * One quarter of the coach page. The left column (quadrants 0 and 2) is the
  * red alliance and the right column (1 and 3) is blue. Before a team is picked,
@@ -542,6 +575,8 @@ export function TeamQuadrant({ index }: { index: number }) {
       </div>
       {view === 'shooting' ? (
         <PitShooting team={team} />
+      ) : view === 'comments' ? (
+        <CommentList comments={stats?.comments ?? []} loaded={!!data} />
       ) : !data ? (
         <p className="text-sm text-muted-foreground">
           The stats have not loaded yet.

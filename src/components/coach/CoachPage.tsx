@@ -21,6 +21,7 @@ const VIEWS: { id: CoachView; label: string }[] = [
   { id: 'shooting', label: 'Shooting positions' },
   { id: 'auto', label: 'Auto' },
   { id: 'teleop', label: 'Teleop and End game' },
+  { id: 'comments', label: 'Comments' },
   { id: 'fouls', label: 'Fouls' },
   { id: 'pit', label: 'Pit scouting' },
   { id: 'drivetrain', label: 'Drivetrains' },
@@ -187,7 +188,7 @@ export function CoachPage() {
         <RankingPage />
       ) : (
         <>
-          {view !== 'shooting' && <PredictionBar />}
+          {view !== 'shooting' && view !== 'comments' && <PredictionBar />}
           {/* Reading order: top left, top right, bottom left, bottom right. Left is red, right is blue. */}
           <div
             className={`grid grid-cols-1 gap-2 md:grid-cols-2 ${

@@ -398,7 +398,7 @@ var STAT_TICKS = [
   'playedDefence',
   'endPark',
 ];
-var COMMENTS_PER_TEAM = 3;
+var COMMENTS_PER_TEAM = 30;
 
 // Cells holding a date come back as Date objects, so turn either kind into text.
 function timeText_(v) {

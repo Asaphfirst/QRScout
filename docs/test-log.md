@@ -486,3 +486,7 @@ Browser pane, fake teams: three boxes, Swerve top left, Tank below it and Mecanu
 
 ## Drivetrain ratios converted to times (2026-12-05)
 Node check of the new code: "Sat Dec 30 1899 19:01:00 GMT+1000 (...)" gives 19:1 (ranked 19), "...05:01:00" gives 5:1, "Sun Dec 31 1899 13:02:01 ..." gives 37:2:1 (not ranked), "Mon Jan 01 1900 02:00:00 ..." gives 50:0. Normal ratios (19:1, 5.2:1, 20 to 1, 1:1, 19) and text like "Gobilda 19.2:1" or "4;30" are unchanged. Type check passes. Not looked at in a browser, and not run against the real Sheet.
+
+## Comments tab (2026-12-05)
+Script, node: the stats test now expects all 4 comments kept (the old limit of 3 is 30), and all 17 stats checks pass. Browser pane, fake stats: the tab sits between Teleop and End game and Fouls. A team with three comments showed them in match order (Match 2 twice, then Match 7), and teams with none showed "No comments made". Type check and build pass.
+Not tested: the real Sheet, a team with 30 or more comments.
