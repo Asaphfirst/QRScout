@@ -77,6 +77,12 @@ function toPayload(record: SavedRecord) {
   const v = record.values;
   const num = (code: string) => Number(v[code]);
   const tick = (code: string) => v[code] === 'true';
+  // A number for this alliance's counters. Empty for the other alliance, and for a record
+  // saved on a phone before the counters existed.
+  const forAlliance = (side: string, code: string) =>
+    v.alliance === side && v[code] !== undefined && v[code] !== ''
+      ? Number(v[code])
+      : '';
   return {
     matchNumber: num('matchNumber'),
     practice: tick('practice'),
@@ -107,6 +113,14 @@ function toPayload(record: SavedRecord) {
     configVersion: record.configVersion,
     recordId: record.recordId,
     correction: record.correction,
+    // Intake counts after the Practice column. Only the scout's own alliance has them, so
+    // the other alliance's counts are sent empty (they stay blank in the Sheet).
+    autoCountBlueTopCorner: forAlliance('Blue', 'autoCountBlueTopCorner'),
+    autoCountBlueRightFlower: forAlliance('Blue', 'autoCountBlueRightFlower'),
+    autoCountBlueBottom: forAlliance('Blue', 'autoCountBlueBottom'),
+    autoCountRedBottomCorner: forAlliance('Red', 'autoCountRedBottomCorner'),
+    autoCountRedLeftFlower: forAlliance('Red', 'autoCountRedLeftFlower'),
+    autoCountRedTopFlower: forAlliance('Red', 'autoCountRedTopFlower'),
   };
 }
 

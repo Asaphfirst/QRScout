@@ -160,6 +160,78 @@
           "formResetBehavior": "reset",
           "defaultValue": false,
           "showWhenAlliance": "Blue"
+        },
+        {
+          "title": "Intake count: Top corner",
+          "description": "Blue only. How many times it took elements from the top corner in AUTO. Tap once for each one.",
+          "type": "counter",
+          "required": false,
+          "code": "autoCountBlueTopCorner",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0,
+          "showWhenAlliance": "Blue"
+        },
+        {
+          "title": "Intake count: Right flower",
+          "description": "Blue only. How many times it took elements from the right flower in AUTO. Tap once for each one.",
+          "type": "counter",
+          "required": false,
+          "code": "autoCountBlueRightFlower",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0,
+          "showWhenAlliance": "Blue"
+        },
+        {
+          "title": "Intake count: Bottom",
+          "description": "Blue only. How many times it took elements from the bottom in AUTO. Tap once for each one.",
+          "type": "counter",
+          "required": false,
+          "code": "autoCountBlueBottom",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0,
+          "showWhenAlliance": "Blue"
+        },
+        {
+          "title": "Intake count: Bottom corner",
+          "description": "Red only. How many times it took elements from the bottom corner in AUTO. Tap once for each one.",
+          "type": "counter",
+          "required": false,
+          "code": "autoCountRedBottomCorner",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0,
+          "showWhenAlliance": "Red"
+        },
+        {
+          "title": "Intake count: Left flower",
+          "description": "Red only. How many times it took elements from the left flower in AUTO. Tap once for each one.",
+          "type": "counter",
+          "required": false,
+          "code": "autoCountRedLeftFlower",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0,
+          "showWhenAlliance": "Red"
+        },
+        {
+          "title": "Intake count: Top flower",
+          "description": "Red only. How many times it took elements from the top flower in AUTO. Tap once for each one.",
+          "type": "counter",
+          "required": false,
+          "code": "autoCountRedTopFlower",
+          "formResetBehavior": "reset",
+          "min": 0,
+          "step": 1,
+          "defaultValue": 0,
+          "showWhenAlliance": "Red"
         }
       ]
     },

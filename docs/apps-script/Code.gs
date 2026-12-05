@@ -69,6 +69,18 @@ var FIELDS = [
 // Practice is the last column so no older column moves. Empty means a normal match.
 var EXTRA_HEADINGS = ['Received At', 'Status', 'Source', 'Practice'];
 
+// Columns added later, after Practice (columns AG to AL), so no older column moves. They are the
+// AUTO intake counts. A scout only has the three for their own alliance, so the other three are
+// left blank. A record from an older app version has none and all six are blank.
+var LATE_FIELDS = [
+  { key: 'autoCountBlueTopCorner', heading: 'Auto Intake Blue Top Corner', type: 'optInt', min: 0, max: 50 },
+  { key: 'autoCountBlueRightFlower', heading: 'Auto Intake Blue Right Flower', type: 'optInt', min: 0, max: 50 },
+  { key: 'autoCountBlueBottom', heading: 'Auto Intake Blue Bottom', type: 'optInt', min: 0, max: 50 },
+  { key: 'autoCountRedBottomCorner', heading: 'Auto Intake Red Bottom Corner', type: 'optInt', min: 0, max: 50 },
+  { key: 'autoCountRedLeftFlower', heading: 'Auto Intake Red Left Flower', type: 'optInt', min: 0, max: 50 },
+  { key: 'autoCountRedTopFlower', heading: 'Auto Intake Red Top Flower', type: 'optInt', min: 0, max: 50 },
+];
+
 // Column positions (0 based) used for the duplicate checks.
 var COL = {};
 FIELDS.forEach(function (f, i) {
@@ -78,6 +90,9 @@ COL.receivedAt = FIELDS.length;
 COL.status = FIELDS.length + 1;
 COL.source = FIELDS.length + 2;
 COL.practice = FIELDS.length + 3;
+LATE_FIELDS.forEach(function (f, i) {
+  COL[f.key] = FIELDS.length + EXTRA_HEADINGS.length + i;
+});
 
 // Run this once by hand (Run button, choose "setup"). It writes the column headings.
 // It refuses if Raw already holds data rows, so it can never wipe anything.
@@ -91,7 +106,9 @@ function setup() {
   }
   var headings = FIELDS.map(function (f) {
     return f.heading;
-  }).concat(EXTRA_HEADINGS);
+  }).concat(EXTRA_HEADINGS, LATE_FIELDS.map(function (f) {
+    return f.heading;
+  }));
   sheet.getRange(1, 1, 1, headings.length).setValues([headings]);
   sheet.setFrozenRows(1);
 }
@@ -145,6 +162,10 @@ function doPost(e) {
     return reply_({ status: 'error', reason: checked.error });
   }
   var row = checked.row;
+  var lateChecked = validate_(body.record, LATE_FIELDS);
+  if (lateChecked.error) {
+    return reply_({ status: 'error', reason: lateChecked.error });
+  }
 
   var lock = LockService.getScriptLock();
   try {
@@ -204,6 +225,26 @@ function doPost(e) {
     row.push('Current');
     row.push('app');
     row.push(isPractice ? 'yes' : '');
+    row = row.concat(lateChecked.row);
+    // The tab needs enough columns for the late ones. Adding empty columns at the right edge
+    // moves nothing and deletes nothing.
+    if (sheet.getMaxColumns() < row.length) {
+      sheet.insertColumnsAfter(sheet.getMaxColumns(), row.length - sheet.getMaxColumns());
+    }
+    // A heading cell for a late column is filled in only if it is empty, so headings typed by
+    // hand are left as they are.
+    var lateHeadings = sheet.getRange(1, FIELDS.length + EXTRA_HEADINGS.length + 1, 1, LATE_FIELDS.length);
+    var lateValues = lateHeadings.getValues()[0];
+    var changed = false;
+    LATE_FIELDS.forEach(function (f, i) {
+      if (lateValues[i] === '') {
+        lateValues[i] = f.heading;
+        changed = true;
+      }
+    });
+    if (changed) {
+      lateHeadings.setValues([lateValues]);
+    }
     sheet.getRange(lastRow + 1, 1, 1, row.length).setValues([row]);
     return reply_({ status: 'ok', recordId: row[COL.recordId] });
   } finally {
@@ -632,6 +673,17 @@ function validate_(record, fields) {
         return { error: f.key + ' must be a whole number from ' + f.min + ' to ' + f.max };
       }
       row.push(n);
+    } else if (f.type === 'optInt') {
+      // A whole number, or empty (left blank in the Sheet).
+      if (v === undefined || v === null || v === '') {
+        row.push('');
+      } else {
+        var on = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+        if (!Number.isInteger(on) || on < f.min || on > f.max) {
+          return { error: f.key + ' must be empty or a whole number from ' + f.min + ' to ' + f.max };
+        }
+        row.push(on);
+      }
     } else if (f.type === 'choice') {
       if (f.choices.indexOf(v) === -1) {
         return { error: f.key + ' must be one of ' + f.choices.join(', ') };
