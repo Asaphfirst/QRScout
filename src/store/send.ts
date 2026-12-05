@@ -83,6 +83,8 @@ function toPayload(record: SavedRecord) {
     v.alliance === side && v[code] !== undefined && v[code] !== ''
       ? Number(v[code])
       : '';
+  const tickForAlliance = (side: string, code: string) =>
+    v.alliance === side && v[code] !== undefined ? v[code] === 'true' : '';
   return {
     matchNumber: num('matchNumber'),
     practice: tick('practice'),
@@ -121,6 +123,13 @@ function toPayload(record: SavedRecord) {
     autoCountRedBottomGarden: forAlliance('Red', 'autoCountRedBottomGarden'),
     autoCountRedLeftFlower: forAlliance('Red', 'autoCountRedLeftFlower'),
     autoCountRedTopFlower: forAlliance('Red', 'autoCountRedTopFlower'),
+    // "Tried to intake" ticks, after the counts. Same rule: only the scout's own alliance.
+    autoTryBlueTopGarden: tickForAlliance('Blue', 'autoTryBlueTopGarden'),
+    autoTryBlueRightFlower: tickForAlliance('Blue', 'autoTryBlueRightFlower'),
+    autoTryBlueBottom: tickForAlliance('Blue', 'autoTryBlueBottom'),
+    autoTryRedBottomGarden: tickForAlliance('Red', 'autoTryRedBottomGarden'),
+    autoTryRedLeftFlower: tickForAlliance('Red', 'autoTryRedLeftFlower'),
+    autoTryRedTopFlower: tickForAlliance('Red', 'autoTryRedTopFlower'),
   };
 }
 

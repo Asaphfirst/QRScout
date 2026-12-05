@@ -134,6 +134,16 @@
           "showWhenAlliance": "Blue"
         },
         {
+          "title": "Tried to intake: Top garden",
+          "description": "Blue only. Tick if it tried to take elements from the top garden in AUTO, even if it got none.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoTryBlueTopGarden",
+          "formResetBehavior": "reset",
+          "defaultValue": false,
+          "showWhenAlliance": "Blue"
+        },
+        {
           "title": "Intake count: Right flower",
           "description": "Blue only. How many times it took elements from the right flower in AUTO. Tap once for each one.",
           "type": "counter",
@@ -143,6 +153,16 @@
           "min": 0,
           "step": 1,
           "defaultValue": 0,
+          "showWhenAlliance": "Blue"
+        },
+        {
+          "title": "Tried to intake: Right flower",
+          "description": "Blue only. Tick if it tried to take elements from the right flower in AUTO, even if it got none.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoTryBlueRightFlower",
+          "formResetBehavior": "reset",
+          "defaultValue": false,
           "showWhenAlliance": "Blue"
         },
         {
@@ -158,6 +178,16 @@
           "showWhenAlliance": "Blue"
         },
         {
+          "title": "Tried to intake: Bottom",
+          "description": "Blue only. Tick if it tried to take elements from the bottom in AUTO, even if it got none.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoTryBlueBottom",
+          "formResetBehavior": "reset",
+          "defaultValue": false,
+          "showWhenAlliance": "Blue"
+        },
+        {
           "title": "Intake count: Bottom garden",
           "description": "Red only. How many times it took elements from the bottom garden in AUTO. Tap once for each one.",
           "type": "counter",
@@ -167,6 +197,16 @@
           "min": 0,
           "step": 1,
           "defaultValue": 0,
+          "showWhenAlliance": "Red"
+        },
+        {
+          "title": "Tried to intake: Bottom garden",
+          "description": "Red only. Tick if it tried to take elements from the bottom garden in AUTO, even if it got none.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoTryRedBottomGarden",
+          "formResetBehavior": "reset",
+          "defaultValue": false,
           "showWhenAlliance": "Red"
         },
         {
@@ -182,6 +222,16 @@
           "showWhenAlliance": "Red"
         },
         {
+          "title": "Tried to intake: Left flower",
+          "description": "Red only. Tick if it tried to take elements from the left flower in AUTO, even if it got none.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoTryRedLeftFlower",
+          "formResetBehavior": "reset",
+          "defaultValue": false,
+          "showWhenAlliance": "Red"
+        },
+        {
           "title": "Intake count: Top flower",
           "description": "Red only. How many times it took elements from the top flower in AUTO. Tap once for each one.",
           "type": "counter",
@@ -191,6 +241,16 @@
           "min": 0,
           "step": 1,
           "defaultValue": 0,
+          "showWhenAlliance": "Red"
+        },
+        {
+          "title": "Tried to intake: Top flower",
+          "description": "Red only. Tick if it tried to take elements from the top flower in AUTO, even if it got none.",
+          "type": "boolean",
+          "required": false,
+          "code": "autoTryRedTopFlower",
+          "formResetBehavior": "reset",
+          "defaultValue": false,
           "showWhenAlliance": "Red"
         }
       ]

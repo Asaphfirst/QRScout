@@ -498,3 +498,8 @@ Not tested: the real Sheet and a Red record in the form (the Red path is the sam
 
 ## Old intake ticks removed (2026-12-06)
 Browser pane: Blue shows only Top garden, Right flower, Bottom counters. Red shows only Bottom garden, Left flower, Top flower. The four old ticks are gone. Type check and build pass. Not tested: the real Sheet.
+
+## Tried to intake ticks (2026-12-06)
+Script, node: 25 checks pass in the late-columns test (now 44 columns: 12 empty columns added to a 32 column tab, AM to AR headings filled, Blue and Red attempt values land in the right columns with the other alliance blank, a wrong value is refused, old-app records leave AM to AR blank). Older tests still pass (stats 17, defence 15, start 11, pit 80, practice 14).
+Browser pane, Red: each tick sits under its counter. A Red record with the Left flower tick on sent Red attempts false, true, false and Blue empty, config full-13. Type check and build pass.
+Not tested: the real Sheet. (In the browser test two very fast taps counted as one, because both ran before the page redrew. A person tapping is slower and earlier tests counted correctly.)

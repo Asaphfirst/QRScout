@@ -471,3 +471,9 @@ New counters in the Auto section, shown by alliance. Blue: Top garden, Right flo
 The four yes/no ticks (Intake from FLOWER: Left, Top, Bottom, Right) are no longer on the form, because the intake counts (D77) replace them. Config full-12, store version 19.
 - The four Raw columns (Auto Intake Left, Top, Bottom, Right) stay, and old rows keep their values. New records save "no" in them, because the phone still sends the four ticks as false.
 - Known effect: the coach Auto tab still shows "Intake L/T/B/R" as a share of matches. New matches count as "no", so those shares fall. They are only accurate for matches scouted before this change. The fix is to show the new counts there, which needs a Code.gs change and was not asked for yet.
+
+## D79. "Tried to intake" ticks, columns AM to AR (Asaph, 2026-12-06)
+A tick box under each intake counter, to say the robot tried to intake from that spot even if the count is 0. Blue: Top garden, Right flower, Bottom. Red: Bottom garden, Left flower, Top flower. Shown by alliance like the counters. Config full-13, store version 20.
+- Raw columns after AL: AM Auto Intake Attempt Blue Top Garden, AN Auto Intake Attempt Blue Right Flower, AO Auto Intake Attempt Blue Bottom, AP Auto Intake Attempt Red Bottom Garden, AQ Auto Intake Attempt Red Left Flower, AR Auto Intake Attempt Red Top Flower.
+- Values are yes or no for the scout's own alliance and blank for the other alliance (and for records from an older app). The tick and the count are independent: the form does not tick the box when the count goes up, and a count above 0 with the box off is saved as it is.
+- Code.gs: six more LATE_FIELDS of a new type, optYesNo (empty, yes or no, anything else is refused). The older columns, AG to AL and AC to AF included, are unchanged.

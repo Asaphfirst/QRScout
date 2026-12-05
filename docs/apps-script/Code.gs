@@ -79,6 +79,14 @@ var LATE_FIELDS = [
   { key: 'autoCountRedBottomGarden', heading: 'Auto Intake Red Bottom Garden', type: 'optInt', min: 0, max: 50 },
   { key: 'autoCountRedLeftFlower', heading: 'Auto Intake Red Left Flower', type: 'optInt', min: 0, max: 50 },
   { key: 'autoCountRedTopFlower', heading: 'Auto Intake Red Top Flower', type: 'optInt', min: 0, max: 50 },
+  // "Tried to intake" ticks (columns AM to AR): yes or no for the scout's own alliance, blank for
+  // the other alliance and for records from an older app.
+  { key: 'autoTryBlueTopGarden', heading: 'Auto Intake Attempt Blue Top Garden', type: 'optYesNo' },
+  { key: 'autoTryBlueRightFlower', heading: 'Auto Intake Attempt Blue Right Flower', type: 'optYesNo' },
+  { key: 'autoTryBlueBottom', heading: 'Auto Intake Attempt Blue Bottom', type: 'optYesNo' },
+  { key: 'autoTryRedBottomGarden', heading: 'Auto Intake Attempt Red Bottom Garden', type: 'optYesNo' },
+  { key: 'autoTryRedLeftFlower', heading: 'Auto Intake Attempt Red Left Flower', type: 'optYesNo' },
+  { key: 'autoTryRedTopFlower', heading: 'Auto Intake Attempt Red Top Flower', type: 'optYesNo' },
 ];
 
 // Column positions (0 based) used for the duplicate checks.
@@ -683,6 +691,17 @@ function validate_(record, fields) {
           return { error: f.key + ' must be empty or a whole number from ' + f.min + ' to ' + f.max };
         }
         row.push(on);
+      }
+    } else if (f.type === 'optYesNo') {
+      // yes or no, or empty (left blank in the Sheet).
+      if (v === undefined || v === null || v === '') {
+        row.push('');
+      } else if (v === true || v === 'yes') {
+        row.push('yes');
+      } else if (v === false || v === 'no') {
+        row.push('no');
+      } else {
+        return { error: f.key + ' must be empty, yes or no' };
       }
     } else if (f.type === 'choice') {
       if (f.choices.indexOf(v) === -1) {
