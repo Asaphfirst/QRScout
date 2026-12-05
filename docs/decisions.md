@@ -482,3 +482,10 @@ A tick box under each intake counter, to say the robot tried to intake from that
 The tick from D79 now sits on the same row as its counter, in the same card, as a short "Tried" button after the + button. This replaces the separate card under each counter, so the Auto section is shorter. Nothing changes in the Sheet: the same columns AM to AR and the same values.
 - New config property besideCode (on the tick, set to the counter's code). The form draws that tick inside the counter's card. Any input can use it. If the counter is hidden (the other alliance), the tick is hidden with it.
 - Config full-14, store version 21. The tick keeps its full name for screen readers ("Tried to intake: Left flower").
+
+## D81. Coach Auto tab shows the new intake data only (Asaph, 2026-12-06)
+The four rows "Intake L/T/B/R" (0 of 3) are replaced by rows built only from the new columns (AG to AR). The old yes/no FLOWER ticks and the new counts were collected in different ways (a tick per flower against a count and a Tried tick per spot, with different spots), so they are not mixed.
+- A spot is listed only if the robot tried it: the Tried tick was on, or the count was above 0, in at least one match. Spots with no tick and a count of 0 are left out. Each row reads "Intake: Top garden (Blue)  tried 1 of 2, took 3": matches tried, out of matches where that spot was recorded, and the total taken.
+- The "of N" counts only matches that have the new data. A blank in the new columns (every match scouted before the change, and any record from an old app) is not a 0, so older matches cannot make a robot look like it did not try. The old columns and old rows are not used or changed.
+- If a team has no new data yet the row says "No intake data yet". With data but no spot tried it says "None tried". If the Sheet's script is the old one, "Needs the new script".
+- Code.gs: stats now carry intake {seen, tried, count} per spot per team (INTAKE_SPOTS) and read the late columns (as far as the tab has them). Coach page: stats.ts keeps the new intake field, TeamQuadrant shows it under Show more in Auto. Needs the new Code.gs pasted and redeployed.

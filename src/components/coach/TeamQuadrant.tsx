@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo } from 'react';
 import { rowWinner } from '../../store/compare';
 import type { Side } from '../../store/compare';
-import { useCoachState, useStatsState } from '../../store/stats';
+import { INTAKE_SPOTS, useCoachState, useStatsState } from '../../store/stats';
 import type { CoachView, Expandable, TeamStats } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Button } from '../ui/button';
@@ -208,6 +208,43 @@ function Category({
   );
 }
 
+/**
+ * AUTO intake rows. Only spots the robot tried (the Tried tick, or a count above 0) are listed, and
+ * the "of N" is the matches where that spot was recorded at all. Matches scouted before the intake
+ * counts existed have no intake data, so they are left out instead of counting as "did not try".
+ */
+function IntakeRows({ team }: { team: TeamStats }) {
+  const intake = team.intake;
+  if (!intake) {
+    return (
+      <ValueRow label="Intake" short="Intake" value="Needs the new script" />
+    );
+  }
+  const seenMost = Math.max(0, ...INTAKE_SPOTS.map(s => intake[s.key].seen));
+  const tried = INTAKE_SPOTS.filter(s => intake[s.key].tried > 0);
+  if (tried.length === 0) {
+    return (
+      <ValueRow
+        label="Intake"
+        short="Intake"
+        value={seenMost === 0 ? 'No intake data yet' : 'None tried'}
+      />
+    );
+  }
+  return (
+    <>
+      {tried.map(s => (
+        <ValueRow
+          key={s.key}
+          label={`Intake: ${s.label}`}
+          short={s.label}
+          value={`tried ${intake[s.key].tried} of ${intake[s.key].seen}, took ${intake[s.key].count}`}
+        />
+      ))}
+    </>
+  );
+}
+
 function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
   const n = team.matches;
   const t = team.numbers;
@@ -260,26 +297,7 @@ function Tables({ view, team }: { view: CoachView; team: TeamStats }) {
             short="Parked"
             value={outOf(team.ticks.autoPark)}
           />
-          <ValueRow
-            label="Intake from FLOWER: Left"
-            short="Intake L"
-            value={outOf(team.ticks.autoIntakeLeft)}
-          />
-          <ValueRow
-            label="Intake from FLOWER: Top"
-            short="Intake T"
-            value={outOf(team.ticks.autoIntakeTop)}
-          />
-          <ValueRow
-            label="Intake from FLOWER: Bottom"
-            short="Intake B"
-            value={outOf(team.ticks.autoIntakeBottom)}
-          />
-          <ValueRow
-            label="Intake from FLOWER: Right"
-            short="Intake R"
-            value={outOf(team.ticks.autoIntakeRight)}
-          />
+          <IntakeRows team={team} />
         </>
       }
     />
@@ -453,7 +471,9 @@ function CommentList({
     );
   }
   if (comments.length === 0) {
-    return <p className="p-2 text-sm text-muted-foreground">No comments made</p>;
+    return (
+      <p className="p-2 text-sm text-muted-foreground">No comments made</p>
+    );
   }
   const sorted = [...comments].sort((a, b) => a.match - b.match);
   return (

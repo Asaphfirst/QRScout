@@ -449,6 +449,20 @@ var STAT_TICKS = [
 ];
 var COMMENTS_PER_TEAM = 30;
 
+// AUTO intake spots (the late columns AG to AR). For each team and spot the stats say in how many
+// matches the spot was recorded at all (seen: the tick or the count was filled in), in how many the
+// scout ticked Tried or counted more than 0 (tried), and the total count. A blank is not a 0:
+// matches scouted before these columns existed are not counted in seen, so they cannot make
+// an intake look worse than it was.
+var INTAKE_SPOTS = [
+  { key: 'blueTopGarden', count: 'autoCountBlueTopGarden', tried: 'autoTryBlueTopGarden' },
+  { key: 'blueRightFlower', count: 'autoCountBlueRightFlower', tried: 'autoTryBlueRightFlower' },
+  { key: 'blueBottom', count: 'autoCountBlueBottom', tried: 'autoTryBlueBottom' },
+  { key: 'redBottomGarden', count: 'autoCountRedBottomGarden', tried: 'autoTryRedBottomGarden' },
+  { key: 'redLeftFlower', count: 'autoCountRedLeftFlower', tried: 'autoTryRedLeftFlower' },
+  { key: 'redTopFlower', count: 'autoCountRedTopFlower', tried: 'autoTryRedTopFlower' },
+];
+
 // Cells holding a date come back as Date objects, so turn either kind into text.
 function timeText_(v) {
   if (v instanceof Date) {
@@ -489,7 +503,10 @@ function aggregateStats_(rows, includePractice) {
     }
     var t = teams[team];
     if (!t) {
-      t = teams[team] = { matches: 0, numbers: {}, ticks: {}, comments: [] };
+      t = teams[team] = { matches: 0, numbers: {}, ticks: {}, intake: {}, comments: [] };
+      INTAKE_SPOTS.forEach(function (s) {
+        t.intake[s.key] = { seen: 0, tried: 0, count: 0 };
+      });
       STAT_NUMBERS.forEach(function (k) {
         t.numbers[k] = { sum: 0, max: 0 };
       });
@@ -510,6 +527,22 @@ function aggregateStats_(rows, includePractice) {
         t.ticks[k]++;
       }
     });
+    INTAKE_SPOTS.forEach(function (s) {
+      var tick = r[COL[s.tried]];
+      var raw = r[COL[s.count]];
+      var hasTick = tick === 'yes' || tick === 'no';
+      var hasCount = raw !== '' && raw !== undefined && raw !== null && isFinite(Number(raw));
+      if (!hasTick && !hasCount) {
+        return;
+      }
+      var n = hasCount ? Number(raw) : 0;
+      var spot = t.intake[s.key];
+      spot.seen++;
+      spot.count += n;
+      if (tick === 'yes' || n > 0) {
+        spot.tried++;
+      }
+    });
     var text = String(r[COL.comment] === undefined || r[COL.comment] === null ? '' : r[COL.comment]).trim();
     if (text) {
       t.comments.push({ match: match, text: text });
@@ -526,7 +559,12 @@ function readStats_(includePractice) {
   if (!sheet || sheet.getLastRow() < 1 || sheet.getRange(1, 1).getValue() !== FIELDS[0].heading) {
     return { status: 'error', reason: 'sheet is not set up, run setup' };
   }
-  var width = FIELDS.length + EXTRA_HEADINGS.length;
+  // Also read the late columns (intake), as far as the tab has them. A tab with fewer columns
+  // just has blank intake.
+  var width = Math.min(
+    FIELDS.length + EXTRA_HEADINGS.length + LATE_FIELDS.length,
+    sheet.getMaxColumns(),
+  );
   var lastRow = sheet.getLastRow();
   var rows = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, width).getValues() : [];
   var result = aggregateStats_(rows, includePractice);

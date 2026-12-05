@@ -33,6 +33,18 @@ export const TICK_KEYS = [
   'endPark',
 ] as const;
 
+/** The AUTO intake spots, in the order they are shown. The words are what the scouts see. */
+export const INTAKE_SPOTS = [
+  { key: 'blueTopGarden', label: 'Top garden (Blue)' },
+  { key: 'blueRightFlower', label: 'Right flower (Blue)' },
+  { key: 'blueBottom', label: 'Bottom (Blue)' },
+  { key: 'redBottomGarden', label: 'Bottom garden (Red)' },
+  { key: 'redLeftFlower', label: 'Left flower (Red)' },
+  { key: 'redTopFlower', label: 'Top flower (Red)' },
+] as const;
+
+export type IntakeKey = (typeof INTAKE_SPOTS)[number]['key'];
+
 export type NumberKey = (typeof NUMBER_KEYS)[number];
 export type TickKey = (typeof TICK_KEYS)[number];
 
@@ -42,6 +54,12 @@ export interface TeamStats {
   numbers: Record<NumberKey, { sum: number; max: number }>;
   /** How many matches the tick was on. */
   ticks: Record<TickKey, number>;
+  /**
+   * AUTO intake per spot. seen: matches where the spot was recorded at all (matches scouted before
+   * the intake counts existed are not in it), tried: matches with the Tried tick or a count above
+   * 0, count: total taken. Missing when the Sheet's script is older.
+   */
+  intake?: Record<IntakeKey, { seen: number; tried: number; count: number }>;
   /** The latest few comments, oldest first. */
   comments: { match: number; text: string }[];
 }
@@ -163,7 +181,30 @@ export function parseStats(reply: unknown): StatsData | null {
           )
           .map(c => ({ match: c.match, text: c.text }))
       : [];
-    teams[team] = { matches: t.matches, numbers, ticks, comments };
+    // Intake comes from the newer script. An older script sends none, and that is fine.
+    let intake: TeamStats['intake'];
+    const rawIntake = t.intake as
+      | Record<string, { seen?: unknown; tried?: unknown; count?: unknown }>
+      | undefined;
+    if (rawIntake && typeof rawIntake === 'object') {
+      const out = {} as NonNullable<TeamStats['intake']>;
+      let good = true;
+      for (const s of INTAKE_SPOTS) {
+        const v = rawIntake[s.key];
+        if (
+          v &&
+          isNumber(v.seen) &&
+          isNumber(v.tried) &&
+          isNumber(v.count)
+        ) {
+          out[s.key] = { seen: v.seen, tried: v.tried, count: v.count };
+        } else {
+          good = false;
+        }
+      }
+      if (good) intake = out;
+    }
+    teams[team] = { matches: t.matches, numbers, ticks, intake, comments };
   }
   const latestRaw = r.latest as Record<string, unknown> | null | undefined;
   const latest =

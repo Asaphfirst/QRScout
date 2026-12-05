@@ -506,3 +506,8 @@ Not tested: the real Sheet. (In the browser test two very fast taps counted as o
 
 ## Tick beside the counter (2026-12-06)
 Browser pane at phone width (375 px): the Tried tick sits to the right of each counter inside the same card, nothing runs off the screen (tick right edge 326 px inside a card ending at 334 px), no sideways scrolling. Tapping Tried turns it on. Switching to Blue shows the Blue ticks all off, and switching back to Red shows the Red ticks all off (a tick does not carry over). Type check and build pass. Not tested: a real phone.
+
+## Coach intake rows (2026-12-06)
+Script, node: 7 new stats checks pass, all in a 4 match team where match 1 is an old style record: the old match is not counted in "seen", a count of 2 with no tick counts as tried, a tick with a count of 0 counts as tried, no tick and 0 is seen but not tried, a team with only old style data has seen 0 everywhere. Older tests pass (stats 17, defence 15, start 11, pit 80, practice 14) and the late column tests (25).
+Browser pane, fake stats: team 111 listed only the three tried spots ("tried 1 of 2, took 3" and so on) and left out the spot with no tick and 0. A team with spots recorded but none tried showed "None tried". A team with no new data showed "No intake data yet". A team from an old script showed "Needs the new script". First attempt showed "Needs the new script" for everyone because the page's own check dropped the intake field; fixed in parseStats. Type check and build pass.
+Not tested: the real Sheet.
