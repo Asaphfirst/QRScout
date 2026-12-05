@@ -516,3 +516,6 @@ Not tested: the real Sheet.
 Ordering and schedule, node (bundled with esbuild): 10 checks pass. The schedule is matches 1 to 29 with four different teams each. The list holds exactly the matches with Kids, Pride, Bees or Rice: 3, 7, 12, 14, 16, 22 and 29. Better red goes top left and better blue top right. A better second blue team takes the top. A team with no data goes below. No stats gives schedule order. Equal teams keep schedule order.
 Browser pane, fake stats: the list showed those 7 matches with the right team names. Picking match 14 put 18359 (top left, better red), 12993 (top right, better blue), 29550 (bottom left) and 18360 (bottom right). Clearing a team by hand reset the list to its placeholder. Type check and build pass.
 Not tested: the real Sheet's stats, and matches added to the official schedule later.
+
+## Schedule update to match 33 (2026-12-06)
+Official qualification page re-read: 33 matches. Matches 1 to 29 identical to the copy in the app, 30 to 33 added. Ordering test re-run with 33 matches: all pass. Playoffs: the official site reported none yet. Type check and build pass.

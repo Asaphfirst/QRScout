@@ -1,7 +1,7 @@
 /**
  * The official qualification schedule, copied from
  * https://ftc-events.firstinspires.org/2026/AUCMP/qualifications on 2026-12-06.
- * It holds matches 1 to 29, which is what the official site had published then. The official
+ * It holds matches 1 to 33, which is what the official site had published then. The official
  * site adds matches as the event goes on, so this list needs updating when more appear.
  * The first two teams are the red alliance and the last two are blue (checked against the
  * alliance colours scouts recorded). It is bundled with the app because the official site cannot
@@ -13,7 +13,7 @@ export interface ScheduledMatch {
   blue: [number, number];
 }
 
-export const SCHEDULE_NOTE = 'Qualification matches 1 to 29, copied 6 Dec 2026';
+export const SCHEDULE_NOTE = 'Qualification matches 1 to 33, copied 6 Dec 2026';
 
 export const SCHEDULE: ScheduledMatch[] = [
   { match: 1, red: [35755, 11147], blue: [11148, 29550] },
@@ -45,4 +45,8 @@ export const SCHEDULE: ScheduledMatch[] = [
   { match: 27, red: [15144, 34174], blue: [30781, 29081] },
   { match: 28, red: [37615, 26000], blue: [11148, 11258] },
   { match: 29, red: [18439, 30405], blue: [18363, 36752] },
+  { match: 30, red: [11146, 18228], blue: [10517, 37617] },
+  { match: 31, red: [18359, 35750], blue: [19341, 21657] },
+  { match: 32, red: [11143, 34174], blue: [24736, 31784] },
+  { match: 33, red: [23636, 14380], blue: [36605, 11147] },
 ];
