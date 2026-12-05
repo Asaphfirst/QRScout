@@ -477,6 +477,7 @@ function timeText_(v) {
 function aggregateStats_(rows, includePractice) {
   var teams = {};
   var highestMatch = 0;
+  var matchTeams = {};
   var latest = null;
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
@@ -500,6 +501,11 @@ function aggregateStats_(rows, includePractice) {
     }
     if (match > highestMatch) {
       highestMatch = match;
+    }
+    // Which robots are scouted in each match, for the coach page's match list.
+    var mt = matchTeams[match] || (matchTeams[match] = []);
+    if (mt.indexOf(team) < 0) {
+      mt.push(team);
     }
     var t = teams[team];
     if (!t) {
@@ -551,7 +557,13 @@ function aggregateStats_(rows, includePractice) {
       }
     }
   }
-  return { rows: rows.length, highestMatch: highestMatch, latest: latest, teams: teams };
+  return {
+    rows: rows.length,
+    highestMatch: highestMatch,
+    latest: latest,
+    teams: teams,
+    matchTeams: matchTeams,
+  };
 }
 
 function readStats_(includePractice) {

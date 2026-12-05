@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SCHEDULE, SCHEDULE_NOTE } from '../../data/schedule';
-import { pickableMatches, picksForMatch } from '../../store/matchPick';
+import { pickableMatches, picksForMatch, scoutedCount } from '../../store/matchPick';
 import { useCoachState, useStatsState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import {
@@ -70,17 +70,30 @@ export function MatchPicker() {
             <SelectValue placeholder="Kids, Pride, Bees or Rice matches" />
           </SelectTrigger>
           <SelectContent>
-            {options.map(o => (
-              <SelectItem key={o.match.match} value={String(o.match.match)}>
-                {`Match ${o.match.match} (${o.match.time}): ${o.ours.join(', ')}`}
-              </SelectItem>
-            ))}
+            {options.map(o => {
+              const n = scoutedCount(o.match, data);
+              const full = n === 4;
+              return (
+                <SelectItem
+                  key={o.match.match}
+                  value={String(o.match.match)}
+                  className={
+                    full ? 'bg-green-100 font-medium text-green-900' : undefined
+                  }
+                >
+                  {`Match ${o.match.match} (${o.match.time}): ${o.ours.join(', ')}`}
+                  {n !== null && n > 0 && !full ? ` (${n} of 4 scouted)` : ''}
+                  {full ? ' (scouted)' : ''}
+                </SelectItem>
+              );
+            })}
           </SelectContent>
         </Select>
       </div>
       <span className="text-xs text-muted-foreground">
         Red on the left, blue on the right, the better team of each alliance on
-        top (expected points per match). You can still change any team by hand.{' '}
+        top (expected points per match). Green means all four robots are
+        scouted. You can still change any team by hand.{' '}
         {SCHEDULE_NOTE}.
       </span>
       <label className="ml-auto flex cursor-pointer items-center gap-2 text-sm font-semibold">

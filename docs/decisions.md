@@ -503,3 +503,9 @@ Update (2026-12-06, later): the schedule now holds all 63 qualification matches,
 A "Show fouls" tick box sits at the right of the "Pick a match" row in the All tab. Ticked (the default) shows Auto, Teleop and Fouls as before. Unticked hides the Fouls table in all four team boxes, and Auto and Teleop then share the width in two columns, so the numbers are larger and easier to compare.
 - It only affects the All tab. The separate Fouls tab is unchanged.
 - The choice is remembered on the device with the other coach settings (hideFouls in the coach store). Old saved settings have no value, which counts as "show".
+
+## D84. Scouted matches shown in green in the match list (Asaph, 2026-12-06)
+In the All tab's "Pick a match" list, a match whose four robots are all scouted has a green background and "(scouted)" after it. A match with some robots scouted says, for example, "(2 of 4 scouted)" and is not green. Matches with none scouted look as before.
+- Scouted means a current record exists in Raw for that match number and team (replaced rows are left out; practice rows only count when "Include practice matches" is ticked, same as the rest of the page).
+- Code.gs now also sends matchTeams (the team numbers scouted in each match). It needs the new Code.gs pasted and redeployed. With the old script nothing is coloured and the list works as before.
+- It goes by the match number typed on the scouting form, so a mis-numbered record (see the 7 known ones) marks the wrong match until it is corrected.

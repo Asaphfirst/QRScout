@@ -525,3 +525,6 @@ Copied from Asaph's saved PDF of the official page (7 pages). Checks that pass: 
 
 ## Hide fouls in coach All tab (2026-12-06)
 Browser pane, fake stats for teams 111 and 222: with "Show fouls" ticked each box had 3 tables (Auto, Teleop, Fouls). Unticking it left 2 tables, the grid became two columns, and hideFouls true was saved in the stored coach settings. Ticking it again brought the Fouls table back. Type check and build pass. Test storage cleared afterwards.
+
+## Scouted matches in green (2026-12-06)
+Code.gs test (vm): matchTeams lists each scouted team once per match and leaves out bad match numbers (stats test 18 checks, others unchanged and pass). Browser pane, fake stats: match 3 with all four robots scouted had a green background and "(scouted)"; match 7 with 2 robots said "(2 of 4 scouted)" with no colour; others unchanged. Type check and build pass. Not tested: the real Sheet (needs the new script).

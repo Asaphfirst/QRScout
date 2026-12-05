@@ -50,3 +50,13 @@ export function picksForMatch(
   const [b1, b2] = order(m.blue);
   return [String(r1), String(b1), String(r2), String(b2)];
 }
+
+/**
+ * How many of the four robots of a match are scouted, or null when the Sheet's script is too old
+ * to say (it sends no per-match list).
+ */
+export function scoutedCount(m: ScheduledMatch, data: StatsData | null): number | null {
+  if (!data || !data.matchTeams || Object.keys(data.matchTeams).length === 0) return null;
+  const done = data.matchTeams[String(m.match)] ?? [];
+  return [...m.red, ...m.blue].filter(t => done.includes(t)).length;
+}

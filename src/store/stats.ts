@@ -76,6 +76,8 @@ export interface StatsData {
   } | null;
   /** Keyed by team number as text. */
   teams: Record<string, TeamStats>;
+  /** Team numbers scouted in each match (keyed by match number as text). Empty if the script is older. */
+  matchTeams: Record<string, number[]>;
   /** The Sheet's own clock when it answered. */
   generatedAt: string;
   /** Team numbers that already have a pit scouting record. Empty if the script is older. */
@@ -142,6 +144,15 @@ const NEED_PASSCODE_MESSAGE =
 
 function isNumber(v: unknown): v is number {
   return typeof v === 'number' && Number.isFinite(v);
+}
+
+function parseMatchTeams(raw: unknown): Record<string, number[]> {
+  const out: Record<string, number[]> = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [m, list] of Object.entries(raw as object)) {
+    if (Array.isArray(list)) out[m] = (list as unknown[]).filter(isNumber);
+  }
+  return out;
 }
 
 /** Checks the Sheet's answer. Returns null if it is not usable. */
@@ -229,6 +240,7 @@ export function parseStats(reply: unknown): StatsData | null {
     latest,
     teams,
     generatedAt: typeof r.generatedAt === 'string' ? r.generatedAt : '',
+    matchTeams: parseMatchTeams(r.matchTeams),
     pitScouted: Array.isArray(r.pitScouted)
       ? (r.pitScouted as unknown[]).filter(isNumber)
       : [],
