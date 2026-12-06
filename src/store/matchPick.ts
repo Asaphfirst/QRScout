@@ -52,6 +52,25 @@ export function picksForMatch(
 }
 
 /**
+ * Two teams of one alliance, the better one first (higher expected points per match, a team with
+ * no scouted matches last, ties keep their order).
+ */
+export function orderPair(
+  pair: [number, number],
+  data: StatsData | null,
+  names: Map<number, string> = new Map(),
+): [number, number] {
+  const score = new Map<number, number>();
+  if (data) {
+    for (const r of buildRows(data, names)) {
+      score.set(r.team, r.matches > 0 ? r.overall : -1);
+    }
+  }
+  const [a, b] = pair;
+  return (score.get(b) ?? -1) > (score.get(a) ?? -1) ? [b, a] : [a, b];
+}
+
+/**
  * How many of the four robots of a match are scouted, or null when the Sheet's script is too old
  * to say (it sends no per-match list).
  */

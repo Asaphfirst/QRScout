@@ -537,3 +537,6 @@ Logic test (16 checks, esbuild bundle): records entered out of order 9, 5, 1, 7,
 
 ## Team matches chart (2026-12-06)
 Browser pane, fake stats (team 111 with matches 9, 5, 1, 7, 2 entered in that order, 1 auto launch and leave each, teleop launches equal to the match number): clicking 111 under its bar showed 5 bars in match order M1, M2, M5, M7, M9 with totals 8, 10.5, 18, 23, 28 (hand sums match). With Last 2 chosen, M1, M2 and M5 were faded and M7 and M9 full. Back to all teams restored the normal chart. Type check and build pass. Not tested: the real Sheet.
+
+## Alliance pickers in the All tab (2026-12-06)
+Browser pane, fake stats (14380 better than 23636, 26000 with data, 11146 none): the list showed 8 alliances in the form "Alliance 1: 26000 - Theseus, 11146 - Barker Redbacks". Red set to Alliance 2 put 14380 (better) on top and 23636 below in the left column. Blue set to Alliance 1 put 26000 on top and 11146 below in the right column, leaving the red column alone. Both lists then showed their alliance. Type check and build pass. Not tested: with the real Sheet's stats.

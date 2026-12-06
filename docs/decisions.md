@@ -532,3 +532,8 @@ On the Ranking tab, clicking a team number (under a bar in the chart, or in the 
 - Hover or tap a bar for the points per phase and the launches in auto and teleop. A match with two records for the robot shows their average.
 - All of the team's scouted matches are shown. Matches that the "Matches counted" choice (last N, ignore best or worst) leaves out are faded, so the bars you see are the ones behind the table numbers.
 - Needs the same Code.gs as D85 (perMatch). With the old script it says "Needs the new script".
+
+## D88. Pick the final alliances in the coach All tab (Asaph, 2026-12-06)
+Under the "Pick a match" list in the All tab there are two lists, "Red alliance (left)" and "Blue alliance (right)". Each lists the 8 final alliances as "Alliance 2: 23636 - Pymble Bees, 14380 - Blue BotBuilders". Picking one fills that column's two boxes, the better team (expected points per match) on top. Choosing one alliance for red and another for blue lets two alliances be compared side by side. The other column is left as it is, and any box can still be changed by hand.
+- The alliances (seeds 1 to 8, captain and Round 1 pick) are copied from the alliance table Asaph shared and ship with the app in src/data/alliances.ts, with the names from that table. They are not read from the official site, so a change (a team declining, a third robot) means updating that file and pushing.
+- If the boxes are changed by hand, the list goes back to "Pick an alliance".
