@@ -14,7 +14,13 @@ const one = (n: number) => (Math.round(n * 10) / 10).toString();
  * One vertical bar per team, split into Auto, Teleop and End game, in expected points per
  * match. Bars come in the same order as the table below.
  */
-export function RankingChart({ rows }: { rows: RankRow[] }) {
+export function RankingChart({
+  rows,
+  onSelect,
+}: {
+  rows: RankRow[];
+  onSelect?: (team: number) => void;
+}) {
   const max = Math.max(1, ...rows.map(r => r.autoPts + r.telePts + r.endPts));
 
   return (
@@ -78,9 +84,14 @@ export function RankingChart({ rows }: { rows: RankRow[] }) {
                       />
                     ))}
                   </div>
-                  <span className="pt-1 text-[11px] font-semibold tabular-nums">
+                  <button
+                    type="button"
+                    onClick={() => onSelect?.(r.team)}
+                    title={`Show each match of team ${r.team}`}
+                    className="pt-1 text-[11px] font-semibold tabular-nums underline decoration-dotted underline-offset-2"
+                  >
                     {r.team}
-                  </span>
+                  </button>
                 </div>
               );
             })}
@@ -90,7 +101,8 @@ export function RankingChart({ rows }: { rows: RankRow[] }) {
       <p className="pt-2 text-xs text-muted-foreground">
         Points use the same values as the red against blue estimate. Auto is
         launches plus leave and auto park. Teleop is launches. End game is the
-        end park. Hover or tap a bar for the numbers.
+        end park. Hover or tap a bar for the numbers. Click a team number to see
+        each of its matches.
       </p>
     </section>
   );

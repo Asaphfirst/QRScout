@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { buildRows, rankRows } from '../../store/ranking';
 import type { RankFilters, RankRow, SortKey } from '../../store/ranking';
-import { windowedStats } from '../../store/recent';
+import { matchBars, windowedStats } from '../../store/recent';
+import { TeamMatchesChart } from './TeamMatchesChart';
 import { useStatsState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Input } from '../ui/input';
@@ -130,6 +131,8 @@ export function RankingPage() {
   const [window, setWindow] = useState<'all' | '3' | '2' | '1'>('all');
   const [dropBest, setDropBest] = useState(false);
   const [dropWorst, setDropWorst] = useState(false);
+  // The team whose matches are shown one by one in the chart, or null for the all-teams chart.
+  const [selected, setSelected] = useState<number | null>(null);
   const [filters, setFilters] = useState<RankFilters>({
     search: '',
     minMatches: 2,
@@ -277,7 +280,24 @@ export function RankingPage() {
         {filters.minMatches} matches scouted, so they are not ranked.
       </p>
 
-      <RankingChart rows={list.filter(x => x.ranked).map(x => x.row)} />
+      {selected !== null ? (
+        <TeamMatchesChart
+          team={selected}
+          name={teams.find(t => t.number === selected)?.name ?? ''}
+          bars={matchBars(data.teams[String(selected)]?.perMatch ?? [], {
+            last: window === 'all' ? Infinity : Number(window),
+            dropBest,
+            dropWorst,
+          })}
+          needsScript={!data.teams[String(selected)]?.perMatch}
+          onBack={() => setSelected(null)}
+        />
+      ) : (
+        <RankingChart
+          rows={list.filter(x => x.ranked).map(x => x.row)}
+          onSelect={setSelected}
+        />
+      )}
 
       <div className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full min-w-[900px] text-sm tabular-nums">
@@ -323,7 +343,14 @@ export function RankingPage() {
                     {ranked ? rank : '-'}
                   </td>
                   <th scope="row" className="px-2 py-1 text-left font-normal">
-                    <span className="font-semibold">{row.team}</span>
+                    <button
+                      type="button"
+                      className="font-semibold underline decoration-dotted underline-offset-2"
+                      title={`Show each match of team ${row.team} in the chart`}
+                      onClick={() => setSelected(row.team)}
+                    >
+                      {row.team}
+                    </button>
                     {row.name ? (
                       <span className="ml-1 text-xs text-muted-foreground">
                         {row.name}

@@ -78,6 +78,46 @@ export function windowedStats(data: StatsData, w: MatchWindow): StatsData | null
   return { ...data, teams };
 }
 
+export interface MatchBar {
+  match: number;
+  autoPts: number;
+  telePts: number;
+  endPts: number;
+  autoLaunches: number;
+  teleLaunches: number;
+  /** False when the current "Matches counted" choice leaves this match out. */
+  counted: boolean;
+}
+
+/**
+ * One bar per match of one team, in match number order, with the same points as the ranking
+ * chart. A match with two records for the robot shows their average. `counted` says whether the
+ * match is in the current window (last N, ignoring best or worst).
+ */
+export function matchBars(all: PerMatch[], w: MatchWindow): MatchBar[] {
+  const counted = new Set(chooseRecords(all, w).map(p => p.match));
+  const numbers = [...new Set(all.map(p => p.match))].sort((a, b) => a - b);
+  return numbers.map(m => {
+    const rs = all.filter(p => p.match === m);
+    const avg = (f: (p: PerMatch) => number) =>
+      rs.reduce((a, r) => a + f(r), 0) / rs.length;
+    return {
+      match: m,
+      autoPts: avg(
+        p =>
+          p.numbers.autoSuccessful * POINTS_PER_LAUNCH +
+          p.ticks.autoLeave * POINTS.leave +
+          p.ticks.autoPark * POINTS.autoPark,
+      ),
+      telePts: avg(p => p.numbers.teleSuccessful * POINTS_PER_LAUNCH),
+      endPts: avg(p => p.ticks.endPark * POINTS.endPark),
+      autoLaunches: avg(p => p.numbers.autoSuccessful),
+      teleLaunches: avg(p => p.numbers.teleSuccessful),
+      counted: counted.has(m),
+    };
+  });
+}
+
 /** Kept for the simple case: only the last N matches. */
 export function lastMatches(data: StatsData, n: number): StatsData | null {
   return windowedStats(data, { last: n, dropBest: false, dropWorst: false });

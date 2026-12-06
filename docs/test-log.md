@@ -534,3 +534,6 @@ Logic test (esbuild bundle, 7 checks): records entered in the order 9, 5, 1, 7, 
 
 ## Last 1/2/3, ignore best/worst (2026-12-06)
 Logic test (16 checks, esbuild bundle): records entered out of order 9, 5, 1, 7, 2 give last 3 = 5, 7, 9; last 2 = 7, 9; last 1 = 9; ignore best drops 9; ignore worst drops 1; both drop 9 and 1; last 3 with ignore best = 5, 7; last 3 with both = 7; last 1 drops nothing; a one-match team keeps it; two records of one match go together; old script gives null. Browser pane, fake stats for team 111 (launches per match 9, 5, 1, 7, 2): all 5 matches 4.8 launches; last 3 7; last 2 8; last 1 9; ignore best 3.8 (4 matches); ignore best and worst 4.7 (3 matches); last 3 with both 7 (1 match). All match hand sums. Type check and build pass. Not tested: the real Sheet.
+
+## Team matches chart (2026-12-06)
+Browser pane, fake stats (team 111 with matches 9, 5, 1, 7, 2 entered in that order, 1 auto launch and leave each, teleop launches equal to the match number): clicking 111 under its bar showed 5 bars in match order M1, M2, M5, M7, M9 with totals 8, 10.5, 18, 23, 28 (hand sums match). With Last 2 chosen, M1, M2 and M5 were faded and M7 and M9 full. Back to all teams restored the normal chart. Type check and build pass. Not tested: the real Sheet.

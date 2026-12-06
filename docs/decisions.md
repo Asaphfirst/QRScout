@@ -526,3 +526,9 @@ The Ranking tab's "Matches counted" list now has All matches, Last 3, Last 2 and
 - A team never loses its only remaining match. With 1 match nothing is dropped, with 2 only one can be, so Last 1 or Last 2 with both boxes ticked still leaves a match. On a tie the earlier match is the one left out.
 - Best is dropped first, then the worst of what is left.
 - Judging by points means a match with a bad result for a reason outside the robot's control (broke down, defended) is not told apart from a weak one. It is a simple rule, not a reason.
+
+## D87. Click a team number to see each of its matches (Asaph, 2026-12-06)
+On the Ranking tab, clicking a team number (under a bar in the chart, or in the table) swaps the chart for that team's own matches: one bar per scouted match in match number order, split into Auto, Teleop and End game points with the same values as the ranking chart. "Back to all teams" returns to the normal chart.
+- Hover or tap a bar for the points per phase and the launches in auto and teleop. A match with two records for the robot shows their average.
+- All of the team's scouted matches are shown. Matches that the "Matches counted" choice (last N, ignore best or worst) leaves out are faded, so the bars you see are the ones behind the table numbers.
+- Needs the same Code.gs as D85 (perMatch). With the old script it says "Needs the new script".
