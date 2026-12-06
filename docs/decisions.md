@@ -537,3 +537,11 @@ On the Ranking tab, clicking a team number (under a bar in the chart, or in the 
 Under the "Pick a match" list in the All tab there are two lists, "Red alliance (left)" and "Blue alliance (right)". Each lists the 8 final alliances as "Alliance 2: 23636 - Pymble Bees, 14380 - Blue BotBuilders". Picking one fills that column's two boxes, the better team (expected points per match) on top. Choosing one alliance for red and another for blue lets two alliances be compared side by side. The other column is left as it is, and any box can still be changed by hand.
 - The alliances (seeds 1 to 8, captain and Round 1 pick) are copied from the alliance table Asaph shared and ship with the app in src/data/alliances.ts, with the names from that table. They are not read from the official site, so a change (a team declining, a third robot) means updating that file and pushing.
 - If the boxes are changed by hand, the list goes back to "Pick an alliance".
+
+## D89. Alliances tab: alliance strength ranking (Asaph, 2026-12-06)
+A new "Alliances" tab ranks the 8 final alliances (src/data/alliances.ts) by strength, in expected points per match.
+- Strength = Auto + Teleop + End game. Auto uses only the BETTER auto of the alliance's two robots; the other robot's auto is not used for anything. Teleop and End game add both robots together.
+- A robot's points are the same as on the Ranking tab (Overall pts split into auto, teleop and end game), from all its scouted matches. A robot with no scouted matches counts as 0 and is listed in a red note.
+- The tab shows a stacked chart (Auto, Teleop, End game) and a table with the alliance number, both teams as "number - name", the Auto points and which robot they came from, Teleop, End game, Strength and the matches scouted for each robot. Strongest first, ties in seed order.
+- Not included: the Matches counted options (last 3, ignore best or worst) from the Ranking tab. It always uses all matches. It adds no script change.
+- Limit: it adds the robots' averages, so it does not know about robots that get in each other's way, defence, or who scores the shared elements.

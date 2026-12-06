@@ -11,6 +11,7 @@ import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
 import { DefencePage } from './DefencePage';
 import { DrivetrainPage } from './DrivetrainPage';
+import { AllianceRankingPage } from './AllianceRankingPage';
 import { AlliancePicker } from './AlliancePicker';
 import { MatchPicker } from './MatchPicker';
 import { PitPage } from './PitPage';
@@ -29,6 +30,7 @@ const VIEWS: { id: CoachView; label: string }[] = [
   { id: 'drivetrain', label: 'Drivetrains' },
   { id: 'defence', label: 'Defence' },
   { id: 'ranking', label: 'Ranking' },
+  { id: 'alliances', label: 'Alliances' },
 ];
 
 /** A time like 2026-12-05T01:02:03.000Z shown in this computer's time. */
@@ -188,6 +190,8 @@ export function CoachPage() {
         <DrivetrainPage />
       ) : view === 'defence' ? (
         <DefencePage />
+      ) : view === 'alliances' ? (
+        <AllianceRankingPage />
       ) : view === 'ranking' ? (
         <RankingPage />
       ) : (
