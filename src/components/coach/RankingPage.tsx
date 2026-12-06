@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { buildRows, rankRows } from '../../store/ranking';
 import type { RankFilters, RankRow, SortKey } from '../../store/ranking';
-import { lastMatches } from '../../store/recent';
+import { windowedStats } from '../../store/recent';
 import { useStatsState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Input } from '../ui/input';
@@ -126,8 +126,10 @@ export function RankingPage() {
 
   const [sort, setSort] = useState<SortKey>('overall');
   const [descending, setDescending] = useState(true);
-  // 'all' counts every match, '3' only each team's last 3 matches (by match number).
-  const [window, setWindow] = useState<'all' | '3'>('all');
+  // 'all' counts every match, or only each team's last 3, 2 or 1 matches (by match number).
+  const [window, setWindow] = useState<'all' | '3' | '2' | '1'>('all');
+  const [dropBest, setDropBest] = useState(false);
+  const [dropWorst, setDropWorst] = useState(false);
   const [filters, setFilters] = useState<RankFilters>({
     search: '',
     minMatches: 2,
@@ -135,11 +137,19 @@ export function RankingPage() {
     pit: 'all',
   });
 
+  const filtered = window !== 'all' || dropBest || dropWorst;
   const counted = useMemo(
-    () => (data && window === '3' ? lastMatches(data, 3) : data),
-    [data, window],
+    () =>
+      data && filtered
+        ? windowedStats(data, {
+            last: window === 'all' ? Infinity : Number(window),
+            dropBest,
+            dropWorst,
+          })
+        : data,
+    [data, filtered, window, dropBest, dropWorst],
   );
-  const needsScript = window === '3' && !!data && counted === null;
+  const needsScript = filtered && !!data && counted === null;
   const rows = useMemo(
     () =>
       counted
@@ -179,13 +189,31 @@ export function RankingPage() {
           <span className="text-xs text-muted-foreground">Matches counted</span>
           <select
             value={window}
-            onChange={e => setWindow(e.target.value as 'all' | '3')}
+            onChange={e => setWindow(e.target.value as 'all' | '3' | '2' | '1')}
             className="h-10 rounded-md border border-input bg-background px-2"
             aria-label="Matches counted"
           >
             <option value="all">All matches</option>
             <option value="3">Last 3 matches</option>
+            <option value="2">Last 2 matches</option>
+            <option value="1">Last 1 match</option>
           </select>
+        </label>
+        <label className="flex h-10 items-center gap-2">
+          <input
+            type="checkbox"
+            checked={dropBest}
+            onChange={e => setDropBest(e.target.checked)}
+          />
+          Ignore best match
+        </label>
+        <label className="flex h-10 items-center gap-2">
+          <input
+            type="checkbox"
+            checked={dropWorst}
+            onChange={e => setDropWorst(e.target.checked)}
+          />
+          Ignore worst match
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Search</span>
@@ -235,11 +263,11 @@ export function RankingPage() {
         </label>
       </div>
 
-      {window === '3' && (
+      {filtered && (
         <p className="text-xs text-muted-foreground">
           {needsScript
-            ? 'Needs the new script in the Sheet (paste the latest Code.gs and redeploy) before the last 3 matches can be worked out.'
-            : 'Only the last 3 scouted matches of each team count, the 3 highest match numbers (the order they were played in, not the order they were entered). The Matches column shows how many of those each team has.'}
+            ? 'Needs the new script in the Sheet (paste the latest Code.gs and redeploy) before this can be worked out.'
+            : `${window === 'all' ? 'All scouted matches' : `Only the last ${window} scouted match${window === '1' ? '' : 'es'} of each team`} count${dropBest || dropWorst ? `, leaving out each team's ${[dropBest && 'best', dropWorst && 'worst'].filter(Boolean).join(' and ')} match (by points, never a team's only match)` : ''}. Last means the highest match numbers (the order played in, not the order entered). The Matches column shows how many each team has left.`}
         </p>
       )}
 

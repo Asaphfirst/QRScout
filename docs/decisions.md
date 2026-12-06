@@ -518,3 +518,11 @@ A "Matches counted" list on the Ranking tab: "All matches" (as before) or "Last 
 - Code.gs now also sends perMatch (one entry per record: match number, the numbers and ticks). It needs pasting and redeploying. With the old script the page says "Needs the new script" for this option and All matches still works.
 - Only the Ranking tab has it. Other tabs, the match list and the red against blue bar still use all matches.
 - A wrongly numbered record is treated as that match number until the Sheet is corrected. With "Include practice matches" ticked, practice and real matches share numbers, so "last" can mix them.
+
+## D86. Last 3, 2 or 1 matches, and ignore best or worst match (Asaph, 2026-12-06)
+The Ranking tab's "Matches counted" list now has All matches, Last 3, Last 2 and Last 1. Two tick boxes, "Ignore best match" and "Ignore worst match", can be used with any of them and with each other. Needs the same new Code.gs as D85 (no further script change).
+- Order of working: first pick the last N matches by match number (D85), then leave out the best and/or worst of those.
+- Best and worst are judged by the points the match was worth: launches (2.5 each), LEAVE 3, auto park 5, end park 5, the same values as the Overall pts column. A match with two records for the robot (two scouts) is judged on their average and both records go together.
+- A team never loses its only remaining match. With 1 match nothing is dropped, with 2 only one can be, so Last 1 or Last 2 with both boxes ticked still leaves a match. On a tie the earlier match is the one left out.
+- Best is dropped first, then the worst of what is left.
+- Judging by points means a match with a bad result for a reason outside the robot's control (broke down, defended) is not told apart from a weak one. It is a simple rule, not a reason.
