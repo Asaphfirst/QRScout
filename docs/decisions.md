@@ -545,3 +545,11 @@ A new "Alliances" tab ranks the 8 final alliances (src/data/alliances.ts) by str
 - The tab shows a stacked chart (Auto, Teleop, End game) and a table with the alliance number, both teams as "number - name", the Auto points and which robot they came from, Teleop, End game, Strength and the matches scouted for each robot. Strongest first, ties in seed order.
 - Not included: the Matches counted options (last 3, ignore best or worst) from the Ranking tab. It always uses all matches. It adds no script change.
 - Limit: it adds the robots' averages, so it does not know about robots that get in each other's way, defence, or who scores the shared elements.
+
+## D90. "Matches counted" applies to every coach tab (Asaph, 2026-12-06)
+The "Matches counted" choice (All matches, Last 3, 2 or 1, ignore best, ignore worst) moved from the Ranking tab to a bar under the status line, so it works on the All tab and the other number tabs too: team boxes, the red against blue estimate, the match and alliance pickers (which team is on top), Ranking, Alliances, Comments, Fouls, Auto, Teleop and Shooting positions. It is hidden on Pit scouting, Drivetrains and Defence, which do not use it. The choice is saved on the device.
+- It uses the same rules as D85 and D86 and the same Code.gs. With the old script it says "Needs the new script" and shows all matches.
+- The one thing it cannot narrow is the AUTO intake rows (tried 1 of 2, took 3). The Sheet sends intake only as totals, so those still cover all matches. A note on the bar says so.
+- Comments only show the ones from the counted matches. Practice matches follow the "Include practice matches" box as before.
+- The Ranking tab's one-team chart (D87) still shows all of that team's matches, with the left-out ones faded.
+- The "Matches scouted" figures in the team boxes now count only the matches that are counted.

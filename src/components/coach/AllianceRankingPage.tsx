@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { allianceStrengths } from '../../store/allianceStrength';
-import { useStatsState } from '../../store/stats';
+import { useCoachData } from '../../store/coachData';
 import { useTeamsState } from '../../store/teams';
 
 const one = (n: number) => (Math.round(n * 10) / 10).toString();
@@ -15,7 +15,7 @@ const CHART_HEIGHT = 200;
 
 /** The Alliances tab: the 8 final alliances ranked by combined strength. */
 export function AllianceRankingPage() {
-  const data = useStatsState(s => s.data);
+  const { data } = useCoachData();
   const teams = useTeamsState(s => s.teams);
   const list = useMemo(
     () =>

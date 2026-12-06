@@ -543,3 +543,6 @@ Browser pane, fake stats (14380 better than 23636, 26000 with data, 11146 none):
 
 ## Alliances tab (2026-12-06)
 Browser pane, fake stats: Alliance 1 (26000: 4 auto and 5 teleop launches a match; 11146: 2 auto, 4 teleop, end park 2 of 2): Auto 10 from 26000 (11146's auto left out), Teleop 12.5 + 10 = 22.5, End game 5, Strength 37.5, which matches the hand sum. Alliance 3 (18359 and 11143): Auto 7.5 from 11143, Teleop 7.5, End game 2.5, Strength 17.5, correct. Alliances with no data show 0 and are listed in the red note, ordered by seed after the others. Ranked 1, 2, 3 by strength. Type check and build pass. Not tested: the real Sheet's stats.
+
+## Matches counted on every coach tab (2026-12-06)
+Browser pane, fake stats for team 111 (matches 9, 5, 1, 7, 2 entered in that order, teleop launches equal to the match number): in the All tab the team box said 5 matches with All, 3 with Last 3 and 1 with Last 1. With Last 3 the Teleop table showed average 7 and best 9 (matches 9, 7, 5). The Ranking tab used the same choice (3 matches, 7 launches) with only one control on the page. The bar is hidden on Pit scouting. The choice was saved in the stored coach settings and the note appeared. Logic tests unchanged and pass. Type check and build pass. Not tested: the real Sheet.

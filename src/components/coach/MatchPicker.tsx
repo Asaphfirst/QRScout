@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SCHEDULE, SCHEDULE_NOTE } from '../../data/schedule';
 import { pickableMatches, picksForMatch, scoutedCount } from '../../store/matchPick';
-import { useCoachState, useStatsState } from '../../store/stats';
+import { useCoachData } from '../../store/coachData';
+import { useCoachState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import {
   Select,
@@ -18,7 +19,7 @@ import {
  * boxes no longer match it.
  */
 export function MatchPicker() {
-  const data = useStatsState(s => s.data);
+  const { data } = useCoachData();
   const teams = useTeamsState(s => s.teams);
   const picks = useCoachState(s => s.picks);
   const hideFouls = useCoachState(s => !!s.hideFouls);

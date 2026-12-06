@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { ALLIANCES, allianceLabel } from '../../data/alliances';
 import { orderPair } from '../../store/matchPick';
-import { useCoachState, useStatsState } from '../../store/stats';
+import { useCoachData } from '../../store/coachData';
+import { useCoachState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import {
   Select,
@@ -18,7 +19,7 @@ import {
  * picked, because the boxes no longer match it.
  */
 export function AlliancePicker() {
-  const data = useStatsState(s => s.data);
+  const { data } = useCoachData();
   const teams = useTeamsState(s => s.teams);
   const picks = useCoachState(s => s.picks);
   const names = useMemo(

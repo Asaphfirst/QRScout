@@ -11,6 +11,7 @@ import { startTeams } from '../../store/teams';
 import { Button } from '../ui/button';
 import { DefencePage } from './DefencePage';
 import { DrivetrainPage } from './DrivetrainPage';
+import { MatchesCounted } from './MatchesCounted';
 import { AllianceRankingPage } from './AllianceRankingPage';
 import { AlliancePicker } from './AlliancePicker';
 import { MatchPicker } from './MatchPicker';
@@ -176,6 +177,9 @@ export function CoachPage() {
         </Button>
       </div>
       <DataStatus />
+      {view !== 'pit' && view !== 'drivetrain' && view !== 'defence' && (
+        <MatchesCounted />
+      )}
       {view === 'all' && <MatchPicker />}
       {view === 'all' && <AlliancePicker />}
       {!hasData && (

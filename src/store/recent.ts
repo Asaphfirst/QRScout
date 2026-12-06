@@ -71,6 +71,8 @@ export function windowedStats(data: StatsData, w: MatchWindow): StatsData | null
       matches: rows.length,
       numbers,
       ticks,
+      // The Sheet sends intake as totals, so it cannot be narrowed to these matches.
+      intake: t.intake,
       perMatch: rows,
       comments: t.comments.filter(c => kept.has(c.match)),
     };

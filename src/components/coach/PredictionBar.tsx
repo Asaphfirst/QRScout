@@ -6,7 +6,8 @@ import {
   TOO_CLOSE_SHARE,
 } from '../../store/prediction';
 import type { PickedTeam, SideEstimate } from '../../store/prediction';
-import { useCoachState, useStatsState } from '../../store/stats';
+import { useCoachData } from '../../store/coachData';
+import { useCoachState } from '../../store/stats';
 
 export const RED = '#B31217';
 export const BLUE = '#002F67';
@@ -39,7 +40,7 @@ function Notes({ side, name }: { side: SideEstimate; name: string }) {
  */
 export function PredictionBar() {
   const picks = useCoachState(s => s.picks);
-  const data = useStatsState(s => s.data);
+  const { data } = useCoachData();
 
   const prediction = useMemo(() => {
     const pick = (i: number): PickedTeam => ({

@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { buildRows, rankRows } from '../../store/ranking';
 import type { RankFilters, RankRow, SortKey } from '../../store/ranking';
-import { matchBars, windowedStats } from '../../store/recent';
+import { useCoachData } from '../../store/coachData';
+import { matchBars } from '../../store/recent';
 import { TeamMatchesChart } from './TeamMatchesChart';
-import { useStatsState } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Input } from '../ui/input';
 import { RankingChart } from './RankingChart';
@@ -122,15 +122,12 @@ const COLUMNS: {
 
 /** The Ranking tab: every team in one table that can be sorted and filtered. */
 export function RankingPage() {
-  const data = useStatsState(s => s.data);
+  // data has the Matches counted choice applied; raw has every match (for the one-team chart).
+  const { data, raw, window: matchWindow } = useCoachData();
   const teams = useTeamsState(s => s.teams);
 
   const [sort, setSort] = useState<SortKey>('overall');
   const [descending, setDescending] = useState(true);
-  // 'all' counts every match, or only each team's last 3, 2 or 1 matches (by match number).
-  const [window, setWindow] = useState<'all' | '3' | '2' | '1'>('all');
-  const [dropBest, setDropBest] = useState(false);
-  const [dropWorst, setDropWorst] = useState(false);
   // The team whose matches are shown one by one in the chart, or null for the all-teams chart.
   const [selected, setSelected] = useState<number | null>(null);
   const [filters, setFilters] = useState<RankFilters>({
@@ -140,25 +137,12 @@ export function RankingPage() {
     pit: 'all',
   });
 
-  const filtered = window !== 'all' || dropBest || dropWorst;
-  const counted = useMemo(
-    () =>
-      data && filtered
-        ? windowedStats(data, {
-            last: window === 'all' ? Infinity : Number(window),
-            dropBest,
-            dropWorst,
-          })
-        : data,
-    [data, filtered, window, dropBest, dropWorst],
-  );
-  const needsScript = filtered && !!data && counted === null;
   const rows = useMemo(
     () =>
-      counted
-        ? buildRows(counted, new Map(teams.map(t => [t.number, t.name])))
+      data
+        ? buildRows(data, new Map(teams.map(t => [t.number, t.name])))
         : [],
-    [counted, teams],
+    [data, teams],
   );
   const list = useMemo(
     () => rankRows(rows, filters, sort, descending),
@@ -188,36 +172,6 @@ export function RankingPage() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end gap-3 text-sm">
-        <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Matches counted</span>
-          <select
-            value={window}
-            onChange={e => setWindow(e.target.value as 'all' | '3' | '2' | '1')}
-            className="h-10 rounded-md border border-input bg-background px-2"
-            aria-label="Matches counted"
-          >
-            <option value="all">All matches</option>
-            <option value="3">Last 3 matches</option>
-            <option value="2">Last 2 matches</option>
-            <option value="1">Last 1 match</option>
-          </select>
-        </label>
-        <label className="flex h-10 items-center gap-2">
-          <input
-            type="checkbox"
-            checked={dropBest}
-            onChange={e => setDropBest(e.target.checked)}
-          />
-          Ignore best match
-        </label>
-        <label className="flex h-10 items-center gap-2">
-          <input
-            type="checkbox"
-            checked={dropWorst}
-            onChange={e => setDropWorst(e.target.checked)}
-          />
-          Ignore worst match
-        </label>
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Search</span>
           <Input
@@ -266,13 +220,6 @@ export function RankingPage() {
         </label>
       </div>
 
-      {filtered && (
-        <p className="text-xs text-muted-foreground">
-          {needsScript
-            ? 'Needs the new script in the Sheet (paste the latest Code.gs and redeploy) before this can be worked out.'
-            : `${window === 'all' ? 'All scouted matches' : `Only the last ${window} scouted match${window === '1' ? '' : 'es'} of each team`} count${dropBest || dropWorst ? `, leaving out each team's ${[dropBest && 'best', dropWorst && 'worst'].filter(Boolean).join(' and ')} match (by points, never a team's only match)` : ''}. Last means the highest match numbers (the order played in, not the order entered). The Matches column shows how many each team has left.`}
-        </p>
-      )}
 
       <p className="text-xs text-muted-foreground">
         {list.length} of {rows.length} teams. Click a heading to sort, click
@@ -284,12 +231,11 @@ export function RankingPage() {
         <TeamMatchesChart
           team={selected}
           name={teams.find(t => t.number === selected)?.name ?? ''}
-          bars={matchBars(data.teams[String(selected)]?.perMatch ?? [], {
-            last: window === 'all' ? Infinity : Number(window),
-            dropBest,
-            dropWorst,
-          })}
-          needsScript={!data.teams[String(selected)]?.perMatch}
+          bars={matchBars(
+            raw?.teams[String(selected)]?.perMatch ?? [],
+            matchWindow,
+          )}
+          needsScript={!raw?.teams[String(selected)]?.perMatch}
           onBack={() => setSelected(null)}
         />
       ) : (

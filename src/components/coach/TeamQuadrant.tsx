@@ -1,7 +1,8 @@
 import { createContext, useContext, useMemo } from 'react';
 import { rowWinner } from '../../store/compare';
 import type { Side } from '../../store/compare';
-import { INTAKE_SPOTS, useCoachState, useStatsState } from '../../store/stats';
+import { useCoachData } from '../../store/coachData';
+import { INTAKE_SPOTS, useCoachState } from '../../store/stats';
 import type { CoachView, Expandable, TeamStats } from '../../store/stats';
 import { useTeamsState } from '../../store/teams';
 import { Button } from '../ui/button';
@@ -512,7 +513,7 @@ export function TeamQuadrant({ index }: { index: number }) {
   const hideFouls = useCoachState(s => !!s.hideFouls);
   const team = picks[index];
   const teams = useTeamsState(s => s.teams);
-  const data = useStatsState(s => s.data);
+  const { data } = useCoachData();
 
   const red = index % 2 === 0;
   const colour = red ? RED : BLUE;

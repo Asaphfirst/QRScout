@@ -132,6 +132,12 @@ interface CoachState {
   includePractice: boolean;
   /** Hide the Fouls table in the All tab, so Auto and Teleop get more room. Off by default. */
   hideFouls?: boolean;
+  /** Which matches count on the coach tabs: all, or each team's last 3, 2 or 1 (by match number). */
+  window?: 'all' | '3' | '2' | '1';
+  /** Leave out each team's best match among those counted. */
+  dropBest?: boolean;
+  /** Leave out each team's worst match among those counted. */
+  dropWorst?: boolean;
 }
 
 export const useCoachState = createStore<CoachState>(
